@@ -67,7 +67,6 @@ CREATE TABLE orders(
 		o_desc                        		VARCHAR2(100)		 NULL ,
 		o_date                        		DATE		 DEFAULT sysdate		 NULL ,
 		o_price                       		NUMBER(10)		 NULL ,
-		di_no                         		NUMBER(10)		 NULL ,
 		user_id                       		VARCHAR2(100)		 NULL ,
 		c_no                          		NUMBER(10)		 NULL 
 );
