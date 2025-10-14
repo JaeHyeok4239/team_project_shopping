@@ -50,7 +50,6 @@ CREATE SEQUENCE product_p_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
 CREATE TABLE cart(
 		c_no                          		NUMBER(10)		 NULL ,
-		userId                        		VARCHAR2(100)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL ,
 		c_qty                         		NUMBER(10)		 NULL ,
 		user_id                       		VARCHAR2(100)		 NULL 
@@ -68,7 +67,6 @@ CREATE TABLE orders(
 		o_desc                        		VARCHAR2(100)		 NULL ,
 		o_date                        		DATE		 DEFAULT sysdate		 NULL ,
 		o_price                       		NUMBER(10)		 NULL ,
-		userId                        		VARCHAR2(100)		 NULL ,
 		di_no                         		NUMBER(10)		 NULL ,
 		user_id                       		VARCHAR2(100)		 NULL ,
 		c_no                          		NUMBER(10)		 NULL 
