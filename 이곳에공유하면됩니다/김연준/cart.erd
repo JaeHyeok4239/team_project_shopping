@@ -355,8 +355,8 @@
             <constraint>
               <height>-1</height>
               <width>-1</width>
-              <x>722</x>
-              <y>127</y>
+              <x>720</x>
+              <y>136</y>
             </constraint>
             <sourceConnections>
               <net.java.amateras.db.visual.model.ForeignKeyModel reference="../../.."/>
