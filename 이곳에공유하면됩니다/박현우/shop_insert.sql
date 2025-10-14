@@ -2,6 +2,8 @@
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw9106','1234','박현우1','1995.06.15','010-7176-0282','남');
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw9106@naver.com','1234','박현우2','1995.06.15','010-7176-0282','남');
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw910615@naver.com','1234','박현우3','1995.06.15','010-7176-0282','남');
+insert into userinfo(user_id,password,name,birth,phone_no,gender) values('tjdtjq23456@naver.com','1674','박성서23','1967.06.15','010-7176-2882','남');
+
 
 /**********************product insert************************/
 insert into PRODUCT values(product_p_no_SEQ.NEXTVAL,'비글', 550000, 'bigle.png','기타 상세 정보 등...', 100,1);
