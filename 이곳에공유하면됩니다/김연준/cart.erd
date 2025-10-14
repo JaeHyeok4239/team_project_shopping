@@ -24,7 +24,7 @@
         <height>-1</height>
         <width>-1</width>
         <x>456</x>
-        <y>116</y>
+        <y>154</y>
       </constraint>
       <sourceConnections>
         <net.java.amateras.db.visual.model.ForeignKeyModel>
@@ -204,7 +204,7 @@
               <height>-1</height>
               <width>-1</width>
               <x>458</x>
-              <y>291</y>
+              <y>313</y>
             </constraint>
             <sourceConnections/>
             <targetConnections>
