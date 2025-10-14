@@ -78,15 +78,6 @@ DROP SEQUENCE delivery_info_di_no_SEQ;
 
 CREATE SEQUENCE delivery_info_di_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-CREATE TRIGGER delivery_info_di_no_TRG
-BEFORE INSERT ON delivery_info
-FOR EACH ROW
-BEGIN
-IF :NEW.di_no IS NOT NULL THEN
-  SELECT delivery_info_di_no_SEQ.NEXTVAL INTO :NEW.di_no FROM DUAL;
-END IF;
-END;
-
 
 CREATE TABLE delivery(
 		d_no                          		NUMBER(10)		 NULL ,
@@ -99,21 +90,13 @@ DROP SEQUENCE delivery_d_no_SEQ;
 
 CREATE SEQUENCE delivery_d_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-CREATE TRIGGER delivery_d_no_TRG
-BEFORE INSERT ON delivery
-FOR EACH ROW
-BEGIN
-IF :NEW.d_no IS NOT NULL THEN
-  SELECT delivery_d_no_SEQ.NEXTVAL INTO :NEW.d_no FROM DUAL;
-END IF;
-END;
 
 
 CREATE TABLE review(
 		review_no                     		NUMBER(10)		 NULL ,
 		review_name                   		VARCHAR2(100)		 NULL ,
 		review_content                		VARCHAR2(500)		 NULL ,
-		review_rating                 		NUMBER(10)		 DEFAULT sysdate		 NULL ,
+		review_rating                 		NUMBER(10)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL 
 );
 
