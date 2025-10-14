@@ -1,3 +1,4 @@
+DROP TABLE product_option CASCADE CONSTRAINTS;
 DROP TABLE review CASCADE CONSTRAINTS;
 DROP TABLE delivery CASCADE CONSTRAINTS;
 DROP TABLE delivery_info CASCADE CONSTRAINTS;
@@ -19,9 +20,15 @@ CREATE TABLE userinfo(
 
 
 CREATE TABLE category(
-		category_no                   		NUMBER(10)		 NULL ,
-		category_name                 		VARCHAR2(200)		 NULL 
+		cg_no                         		NUMBER(10)		 NULL ,
+		cg_name                       		VARCHAR2(200)		 NULL 
 );
+
+DROP SEQUENCE category_cg_no_SEQ;
+
+CREATE SEQUENCE category_cg_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 CREATE TABLE product(
@@ -31,18 +38,29 @@ CREATE TABLE product(
 		p_image                       		VARCHAR2(100)		 DEFAULT 'images/no_image.jpg'		 NOT NULL,
 		p_desc                        		VARCHAR2(200)		 NULL ,
 		p_cnt                         		NUMBER(10)		 NULL ,
-		p_option                      		VARCHAR2(50)		 NULL ,
-		category_no                   		NUMBER(10)		 NULL 
+		cg_no                         		NUMBER(10)		 NULL 
 );
+
+DROP SEQUENCE product_p_no_SEQ;
+
+CREATE SEQUENCE product_p_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 CREATE TABLE cart(
-		cart_no                       		NUMBER(10)		 NULL ,
+		c_no                          		NUMBER(10)		 NULL ,
 		userId                        		VARCHAR2(100)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL ,
-		cart_qty                      		NUMBER(10)		 NULL ,
+		c_qty                         		NUMBER(10)		 NULL ,
 		user_id                       		VARCHAR2(100)		 NULL 
 );
+
+DROP SEQUENCE cart_c_no_SEQ;
+
+CREATE SEQUENCE cart_c_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 CREATE TABLE orders(
@@ -53,8 +71,14 @@ CREATE TABLE orders(
 		userId                        		VARCHAR2(100)		 NULL ,
 		di_no                         		NUMBER(10)		 NULL ,
 		user_id                       		VARCHAR2(100)		 NULL ,
-		cart_no                       		NUMBER(10)		 NULL 
+		c_no                          		NUMBER(10)		 NULL 
 );
+
+DROP SEQUENCE orders_o_no_SEQ;
+
+CREATE SEQUENCE orders_o_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 CREATE TABLE order_item(
@@ -63,6 +87,12 @@ CREATE TABLE order_item(
 		o_no                          		NUMBER(10)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL 
 );
+
+DROP SEQUENCE order_item_oi_no_SEQ;
+
+CREATE SEQUENCE order_item_oi_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 CREATE TABLE delivery_info(
@@ -96,29 +126,51 @@ CREATE SEQUENCE delivery_d_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
 
 CREATE TABLE review(
-		review_no                     		NUMBER(10)		 NULL ,
-		review_name                   		VARCHAR2(100)		 NULL ,
-		review_content                		VARCHAR2(500)		 NULL ,
-		review_rating                 		NUMBER(10)		 NULL ,
+		re_no                         		NUMBER(10)		 NULL ,
+		re_name                       		VARCHAR2(100)		 NULL ,
+		re_content                    		VARCHAR2(500)		 NULL ,
+		re_rating                     		NUMBER(10)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL 
 );
+
+DROP SEQUENCE review_re_no_SEQ;
+
+CREATE SEQUENCE review_re_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
+
+
+CREATE TABLE product_option(
+		p_option                      		NUMBER(10)		 NULL ,
+		op1                           		NUMBER(10)		 NULL ,
+		op2                           		NUMBER(10)		 NULL ,
+		op3                           		NUMBER(10)		 NULL ,
+		op4                           		NUMBER(10)		 NULL ,
+		p_no                          		NUMBER(10)		 NULL 
+);
+
+DROP SEQUENCE product_option_p_option_SEQ;
+
+CREATE SEQUENCE product_option_p_option_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
+
+
 
 
 
 ALTER TABLE userinfo ADD CONSTRAINT IDX_userinfo_PK PRIMARY KEY (user_id);
 
-ALTER TABLE category ADD CONSTRAINT IDX_category_PK PRIMARY KEY (category_no);
+ALTER TABLE category ADD CONSTRAINT IDX_category_PK PRIMARY KEY (cg_no);
 
 ALTER TABLE product ADD CONSTRAINT IDX_product_PK PRIMARY KEY (p_no);
-ALTER TABLE product ADD CONSTRAINT IDX_product_FK0 FOREIGN KEY (category_no) REFERENCES category (category_no);
+ALTER TABLE product ADD CONSTRAINT IDX_product_FK0 FOREIGN KEY (cg_no) REFERENCES category (cg_no);
 
-ALTER TABLE cart ADD CONSTRAINT IDX_cart_PK PRIMARY KEY (cart_no);
+ALTER TABLE cart ADD CONSTRAINT IDX_cart_PK PRIMARY KEY (c_no);
 ALTER TABLE cart ADD CONSTRAINT IDX_cart_FK0 FOREIGN KEY (p_no) REFERENCES product (p_no);
 ALTER TABLE cart ADD CONSTRAINT IDX_cart_FK1 FOREIGN KEY (user_id) REFERENCES userinfo (user_id);
 
 ALTER TABLE orders ADD CONSTRAINT IDX_orders_PK PRIMARY KEY (o_no);
 ALTER TABLE orders ADD CONSTRAINT IDX_orders_FK0 FOREIGN KEY (user_id) REFERENCES userinfo (user_id);
-ALTER TABLE orders ADD CONSTRAINT IDX_orders_FK1 FOREIGN KEY (cart_no) REFERENCES cart (cart_no);
+ALTER TABLE orders ADD CONSTRAINT IDX_orders_FK1 FOREIGN KEY (c_no) REFERENCES cart (c_no);
 
 ALTER TABLE order_item ADD CONSTRAINT IDX_order_item_PK PRIMARY KEY (oi_no);
 ALTER TABLE order_item ADD CONSTRAINT IDX_order_item_FK0 FOREIGN KEY (o_no) REFERENCES orders (o_no);
@@ -130,5 +182,9 @@ ALTER TABLE delivery ADD CONSTRAINT IDX_delivery_PK PRIMARY KEY (d_no);
 ALTER TABLE delivery ADD CONSTRAINT IDX_delivery_FK0 FOREIGN KEY (o_no) REFERENCES orders (o_no);
 ALTER TABLE delivery ADD CONSTRAINT IDX_delivery_FK1 FOREIGN KEY (di_no) REFERENCES delivery_info (di_no);
 
+ALTER TABLE review ADD CONSTRAINT IDX_review_PK PRIMARY KEY (re_no);
 ALTER TABLE review ADD CONSTRAINT IDX_review_FK0 FOREIGN KEY (p_no) REFERENCES product (p_no);
+
+ALTER TABLE product_option ADD CONSTRAINT IDX_product_option_PK PRIMARY KEY (p_option);
+ALTER TABLE product_option ADD CONSTRAINT IDX_product_option_FK0 FOREIGN KEY (p_no) REFERENCES product (p_no);
 
