@@ -51,8 +51,8 @@
             <constraint>
               <height>-1</height>
               <width>-1</width>
-              <x>665</x>
-              <y>84</y>
+              <x>558</x>
+              <y>108</y>
             </constraint>
             <sourceConnections>
               <net.java.amateras.db.visual.model.ForeignKeyModel>
@@ -218,8 +218,8 @@
                               <constraint>
                                 <height>-1</height>
                                 <width>-1</width>
-                                <x>104</x>
-                                <y>362</y>
+                                <x>113</x>
+                                <y>341</y>
                               </constraint>
                               <sourceConnections>
                                 <net.java.amateras.db.visual.model.ForeignKeyModel>
@@ -263,8 +263,8 @@
                                     <constraint>
                                       <height>-1</height>
                                       <width>-1</width>
-                                      <x>135</x>
-                                      <y>555</y>
+                                      <x>147</x>
+                                      <y>513</y>
                                     </constraint>
                                     <sourceConnections>
                                       <net.java.amateras.db.visual.model.ForeignKeyModel reference="../../.."/>
@@ -293,8 +293,8 @@
                                           <constraint>
                                             <height>-1</height>
                                             <width>-1</width>
-                                            <x>471</x>
-                                            <y>505</y>
+                                            <x>613</x>
+                                            <y>496</y>
                                           </constraint>
                                           <sourceConnections>
                                             <net.java.amateras.db.visual.model.ForeignKeyModel reference="../../.."/>
@@ -910,12 +910,12 @@
             <supportSize>true</supportSize>
             <type>2</type>
           </columnType>
-          <size>10</size>
+          <size>1000</size>
           <notNull>false</notNull>
           <primaryKey>false</primaryKey>
           <description></description>
           <autoIncrement>false</autoIncrement>
-          <defaultValue></defaultValue>
+          <defaultValue>0</defaultValue>
         </net.java.amateras.db.visual.model.ColumnModel>
         <net.java.amateras.db.visual.model.ColumnModel>
           <columnName>gender</columnName>
