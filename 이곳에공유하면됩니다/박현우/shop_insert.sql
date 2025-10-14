@@ -2,6 +2,8 @@
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw9106','1234','박현우1','1995.06.15','010-7176-0282','남');
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw9106@naver.com','1234','박현우2','1995.06.15','010-7176-0282','남');
 insert into userinfo(user_id,password,name,birth,phone_no,gender) values('hw910615@naver.com','1234','박현우3','1995.06.15','010-7176-0282','남');
+insert into userinfo(user_id,password,name,birth,phone_no,gender) values('tjdtjq23456@naver.com','1674','박성서23','1967.06.15','010-7176-2882','남');
+
 
 /**********************product insert************************/
 
