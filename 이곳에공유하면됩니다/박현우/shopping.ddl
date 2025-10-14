@@ -1,3 +1,4 @@
+DROP TABLE product_option CASCADE CONSTRAINTS;
 DROP TABLE review CASCADE CONSTRAINTS;
 DROP TABLE delivery CASCADE CONSTRAINTS;
 DROP TABLE delivery_info CASCADE CONSTRAINTS;
@@ -31,7 +32,6 @@ CREATE TABLE product(
 		p_image                       		VARCHAR2(100)		 DEFAULT 'images/no_image.jpg'		 NOT NULL,
 		p_desc                        		VARCHAR2(200)		 NULL ,
 		p_cnt                         		NUMBER(10)		 NULL ,
-		p_option                      		VARCHAR2(50)		 NULL ,
 		category_no                   		NUMBER(10)		 NULL 
 );
 
@@ -79,6 +79,8 @@ DROP SEQUENCE delivery_info_di_no_SEQ;
 CREATE SEQUENCE delivery_info_di_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
 
+
+
 CREATE TABLE delivery(
 		d_no                          		NUMBER(10)		 NULL ,
 		d_date                        		DATE		 NULL ,
@@ -97,6 +99,16 @@ CREATE TABLE review(
 		review_name                   		VARCHAR2(100)		 NULL ,
 		review_content                		VARCHAR2(500)		 NULL ,
 		review_rating                 		NUMBER(10)		 NULL ,
+		p_no                          		NUMBER(10)		 NULL 
+);
+
+
+CREATE TABLE product_option(
+		p_option                      		NUMBER(10)		 NULL ,
+		option1                       		NUMBER(10)		 NULL ,
+		option2                       		NUMBER(10)		 NULL ,
+		option3                       		NUMBER(10)		 NULL ,
+		option4                       		NUMBER(10)		 NULL ,
 		p_no                          		NUMBER(10)		 NULL 
 );
 
@@ -128,4 +140,7 @@ ALTER TABLE delivery ADD CONSTRAINT IDX_delivery_FK0 FOREIGN KEY (o_no) REFERENC
 ALTER TABLE delivery ADD CONSTRAINT IDX_delivery_FK1 FOREIGN KEY (di_no) REFERENCES delivery_info (di_no);
 
 ALTER TABLE review ADD CONSTRAINT IDX_review_FK0 FOREIGN KEY (p_no) REFERENCES product (p_no);
+
+ALTER TABLE product_option ADD CONSTRAINT IDX_product_option_PK PRIMARY KEY (p_option);
+ALTER TABLE product_option ADD CONSTRAINT IDX_product_option_FK0 FOREIGN KEY (p_no) REFERENCES product (p_no);
 
