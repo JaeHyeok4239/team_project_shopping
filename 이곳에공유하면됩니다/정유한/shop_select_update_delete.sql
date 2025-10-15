@@ -17,9 +17,6 @@ update cart set c_qty=3 where c_no=1;
 --guard1 멤버한사람의 카트아이템리스트
 select * from cart c join product p on c.p_no=p.p_no where c.user_id='guard1';
 
---guard1님 주문1개삭제
-delete from userinfo where user_id='guard1';
-
 --guard1님 카트아이템1개삭제
 delete from cart where c_no=1;
 
@@ -28,10 +25,10 @@ delete from cart where user_id='guard1';
 
 /********************************주문*********************************/
 --1. 멤버 한사람의 주문전체목록
---select * from orders where userid='guard1';
+select * from orders where user_id='guard1';
 
 --2. 주문한개(멤버 한사람의) 
---select * from orders where o_no=1;
+select * from orders where o_no=1;
 
 
 --3. 주문한개의  주문상세 여러개(주문상세)
