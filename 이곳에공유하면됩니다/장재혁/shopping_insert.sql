@@ -1,6 +1,4 @@
--- ======================================
--- 🛍 SHOPPINGMALL SAMPLE DATA INSERT
--- ======================================
+
 
 -- USERINFO (회원)
 INSERT INTO userinfo (user_id, password, name, birth, phone_no, gender)
@@ -78,7 +76,3 @@ VALUES (review_re_no_SEQ.NEXTVAL, '장혁', '배터리 오래가고 음질 좋�
 
 -- 커밋
 COMMIT;
-
--- ======================================
--- ✅ SAMPLE DATA INSERT 완료
--- ======================================
