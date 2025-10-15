@@ -23,8 +23,8 @@
       <constraint>
         <height>-1</height>
         <width>-1</width>
-        <x>35</x>
-        <y>275</y>
+        <x>38</x>
+        <y>236</y>
       </constraint>
       <sourceConnections>
         <net.java.amateras.db.visual.model.ForeignKeyModel>
@@ -51,7 +51,7 @@
             <constraint>
               <height>-1</height>
               <width>-1</width>
-              <x>41</x>
+              <x>54</x>
               <y>34</y>
             </constraint>
             <sourceConnections/>
@@ -108,8 +108,8 @@
                         <constraint>
                           <height>-1</height>
                           <width>-1</width>
-                          <x>532</x>
-                          <y>295</y>
+                          <x>524</x>
+                          <y>256</y>
                         </constraint>
                         <sourceConnections>
                           <net.java.amateras.db.visual.model.ForeignKeyModel>
@@ -218,8 +218,8 @@
                               <constraint>
                                 <height>-1</height>
                                 <width>-1</width>
-                                <x>301</x>
-                                <y>374</y>
+                                <x>302</x>
+                                <y>319</y>
                               </constraint>
                               <sourceConnections>
                                 <net.java.amateras.db.visual.model.ForeignKeyModel>
