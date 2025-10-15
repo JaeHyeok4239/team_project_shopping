@@ -1,0 +1,75 @@
+/* sony-camera.css
+   Extracted from the mockup HTML — save as 'sony-camera.css' and place next to the HTML file
+*/
+:root{
+  --bg:#f6f7f8;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0b69ff; /* Sony-ish blue */
+  --radius:14px;
+  --shadow: 0 6px 18px rgba(11,22,40,0.06);
+  --glass: rgba(255,255,255,0.6);
+  --layout-max:1200px;
+  --gap:20px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#111827}
+
+.container{max-width:var(--layout-max);margin:30px auto;padding:0 20px}
+
+/* Header */
+header.site-header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0b69ff,#00a3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+.logo .title{font-weight:600}
+
+nav.top-nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+nav.top-nav a{color:var(--muted);text-decoration:none;font-weight:500}
+
+/* Search */
+.search-box{display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:var(--shadow);gap:8px}
+.search-box input{border:0;outline:0;background:transparent;font-size:14px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:var(--gap);align-items:start}
+
+/* Sidebar */
+aside.sidebar{background:transparent}
+.panel{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+.panel h4{margin:0 0 12px 0;font-size:15px}
+.filter-list label{display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--muted);cursor:pointer}
+
+/* Product grid */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card .thumb{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#eef2ff,#f8fafc);display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{display:flex;flex-direction:column;gap:4px}
+.meta .title{font-weight:600;font-size:15px}
+.meta .subtitle{font-size:13px;color:var(--muted)}
+.meta .price{margin-top:6px;font-weight:700}
+.card .actions{margin-top:auto;display:flex;gap:8px}
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn.secondary{background:transparent;border:1px solid #e6e7eb;color:var(--muted)}
+.btn.primary{background:var(--accent);color:white}
+
+/* Quick view badge */
+.badge{background:rgba(11,105,255,0.08);color:var(--accent);padding:6px 8px;border-radius:999px;font-weight:600;font-size:12px}
+
+/* Footer */
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.sidebar{order:2}
+  .mobile-filters{display:flex;gap:10px;margin-bottom:14px}
+  .logo .title{display:none}
+}
+
+/* small helpers */
+.flex{display:flex;align-items:center}
+.space{height:16px}
