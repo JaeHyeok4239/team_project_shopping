@@ -24,14 +24,22 @@ CREATE TABLE orders(
 		o_desc                        		VARCHAR2(100)		 NULL ,
 		o_date                        		DATE		 DEFAULT sysdate		 NULL ,
 		o_price                       		NUMBER(10)		 NULL ,
-		user_id                       		VARCHAR2(100)		 NULL 
+		user_id                       		VARCHAR2(100)		 NULL ,
+		address                       		VARCHAR2(200)		 NULL 
 );
 
 DROP SEQUENCE orders_o_no_SEQ;
 
 CREATE SEQUENCE orders_o_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER orders_o_no_TRG
+BEFORE INSERT ON orders
+FOR EACH ROW
+BEGIN
+IF :NEW.o_no IS NOT NULL THEN
+  SELECT orders_o_no_SEQ.NEXTVAL INTO :NEW.o_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE category(
@@ -43,7 +51,14 @@ DROP SEQUENCE category_cg_no_SEQ;
 
 CREATE SEQUENCE category_cg_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER category_cg_no_TRG
+BEFORE INSERT ON category
+FOR EACH ROW
+BEGIN
+IF :NEW.cg_no IS NOT NULL THEN
+  SELECT category_cg_no_SEQ.NEXTVAL INTO :NEW.cg_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE product(
@@ -60,7 +75,14 @@ DROP SEQUENCE product_p_no_SEQ;
 
 CREATE SEQUENCE product_p_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER product_p_no_TRG
+BEFORE INSERT ON product
+FOR EACH ROW
+BEGIN
+IF :NEW.p_no IS NOT NULL THEN
+  SELECT product_p_no_SEQ.NEXTVAL INTO :NEW.p_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE order_item(
@@ -74,7 +96,14 @@ DROP SEQUENCE order_item_oi_no_SEQ;
 
 CREATE SEQUENCE order_item_oi_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER order_item_oi_no_TRG
+BEFORE INSERT ON order_item
+FOR EACH ROW
+BEGIN
+IF :NEW.oi_no IS NOT NULL THEN
+  SELECT order_item_oi_no_SEQ.NEXTVAL INTO :NEW.oi_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE delivery_info(
@@ -90,7 +119,14 @@ DROP SEQUENCE delivery_info_di_no_SEQ;
 
 CREATE SEQUENCE delivery_info_di_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER delivery_info_di_no_TRG
+BEFORE INSERT ON delivery_info
+FOR EACH ROW
+BEGIN
+IF :NEW.di_no IS NOT NULL THEN
+  SELECT delivery_info_di_no_SEQ.NEXTVAL INTO :NEW.di_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE delivery(
@@ -104,7 +140,14 @@ DROP SEQUENCE delivery_d_no_SEQ;
 
 CREATE SEQUENCE delivery_d_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER delivery_d_no_TRG
+BEFORE INSERT ON delivery
+FOR EACH ROW
+BEGIN
+IF :NEW.d_no IS NOT NULL THEN
+  SELECT delivery_d_no_SEQ.NEXTVAL INTO :NEW.d_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE review(
@@ -119,7 +162,14 @@ DROP SEQUENCE review_re_no_SEQ;
 
 CREATE SEQUENCE review_re_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER review_re_no_TRG
+BEFORE INSERT ON review
+FOR EACH ROW
+BEGIN
+IF :NEW.re_no IS NOT NULL THEN
+  SELECT review_re_no_SEQ.NEXTVAL INTO :NEW.re_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE cart(
@@ -133,7 +183,14 @@ DROP SEQUENCE cart_c_no_SEQ;
 
 CREATE SEQUENCE cart_c_no_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER cart_c_no_TRG
+BEFORE INSERT ON cart
+FOR EACH ROW
+BEGIN
+IF :NEW.c_no IS NOT NULL THEN
+  SELECT cart_c_no_SEQ.NEXTVAL INTO :NEW.c_no FROM DUAL;
+END IF;
+END;
 
 
 CREATE TABLE product_option(
@@ -149,7 +206,14 @@ DROP SEQUENCE product_option_p_option_SEQ;
 
 CREATE SEQUENCE product_option_p_option_SEQ NOMAXVALUE NOCACHE NOORDER NOCYCLE;
 
-
+CREATE TRIGGER product_option_p_option_TRG
+BEFORE INSERT ON product_option
+FOR EACH ROW
+BEGIN
+IF :NEW.p_option IS NOT NULL THEN
+  SELECT product_option_p_option_SEQ.NEXTVAL INTO :NEW.p_option FROM DUAL;
+END IF;
+END;
 
 
 
