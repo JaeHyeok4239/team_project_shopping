@@ -29,9 +29,9 @@ insert into review(re_no,re_name,re_content,re_rating,p_no) values (review_re_no
 
 
 --product_option
-insert into product_option values(product_option_p_option_SEQ.nextval,1,1,1,1,1);
-insert into product_option values(product_option_p_option_SEQ.nextval,2,2,2,2,2);
-insert into product_option values(product_option_p_option_SEQ.nextval,3,3,3,3,3);
+insert into product_option values(product_option_p_option_SEQ.nextval,'검정','빨강','노랑','흰색',1);
+insert into product_option values(product_option_p_option_SEQ.nextval,2,'1000사이즈','500사이즈','100사이즈',2);
+insert into product_option values(product_option_p_option_SEQ.nextval,3,'고성능','중간성능','작은성능',3);
 
 --cart
 insert into cart(c_no,p_no,c_qty,user_id) values(cart_c_no_SEQ.nextval,1,1,'rlatjsgur');
@@ -39,9 +39,9 @@ insert into cart(c_no,p_no,c_qty,user_id) values(cart_c_no_SEQ.nextval,2,2,'dltj
 insert into cart(c_no,p_no,c_qty,user_id) values(cart_c_no_SEQ.nextval,3,3,'dhgusrud');
 
 --orders
-insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'rlatjsgur',1);
-insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'dltjsrud',2);
-insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'dhgusrud',3);
+insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'rlatjsgur');
+insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'dltjsrud');
+insert into orders values(orders_o_no_SEQ.nextval,'구매합니다.',sysdate,13000,'dhgusrud');
 
 --order_item
 insert into order_item values(order_item_oi_no_SEQ.nextval,2,1,1);

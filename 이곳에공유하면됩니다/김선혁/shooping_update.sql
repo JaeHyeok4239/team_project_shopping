@@ -23,3 +23,5 @@ UPDATE category
 SET cg_name = '소화기'
 WHERE cg_no = 3;
 
+
+
