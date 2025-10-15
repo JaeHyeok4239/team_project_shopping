@@ -31,6 +31,7 @@
 		<mapper class="com.itwill.shopping.mapper.CartMapper"/>
 		<mapper class="com.itwill.shopping.mapper.UserMapper"/>
 		<mapper class="com.itwill.shopping.mapper.ProductMapper"/>
+		<mapper class="com.itwill.shopping.mapper.OrderMapper"/>
 	</mappers>
 </configuration>
 
