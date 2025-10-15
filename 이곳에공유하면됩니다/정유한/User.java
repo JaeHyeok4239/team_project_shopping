@@ -1,4 +1,4 @@
-package com.itwill.shoping.vo;
+package com.itwill.shopping.vo;
 
 import java.util.List;
 
