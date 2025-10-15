@@ -27,11 +27,11 @@ public class UserService {
 
 	}
 	
-	public User login(String userId, String password) throws Exception {
+	public User login(String user_id, String password) throws Exception {
 		// 1.아이디존재여부
-		User user = userDao.findUser(userId);
+		User user = userDao.findUser(user_id);
 		if (user == null) {
-			throw new UserNotFoundException(userId + " 는 존재하지않는 아이디 입니다.");
+			throw new UserNotFoundException(user_id + " 는 존재하지않는 아이디 입니다.");
 		}
 		// 2.패쓰워드일치여부
 		if (!user.isMatchPassword(password)) {
@@ -42,8 +42,8 @@ public class UserService {
 	/*
 	 * 회원상세보기
 	 */
-	public User findUser(String userId)throws Exception{
-		return userDao.findUser(userId);
+	public User findUser(String user_id)throws Exception{
+		return userDao.findUser(user_id);
 	}
 	/*
 	 * 회원수정
@@ -55,11 +55,11 @@ public class UserService {
 	/*
 	 * 회원탈퇴
 	 */
-	public int remove(String userId)throws Exception{
-		return userDao.delete(userId);
+	public int remove(String user_id)throws Exception{
+		return userDao.delete(user_id);
 	}
-	public boolean isDuplicateId(String userId) throws Exception {
-		int count=userDao.countByUserId(userId);
+	public boolean isDuplicateId(String user_id) throws Exception {
+		int count=userDao.countByUserId(user_id);
 		boolean isExist = false;
 		if(count>0) {
 			isExist=true;
