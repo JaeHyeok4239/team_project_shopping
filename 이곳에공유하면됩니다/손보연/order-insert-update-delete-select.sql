@@ -1,9 +1,11 @@
+--/order_create_form.jsp
 --cartService.getCartItemByUserId(sUserId);
 select c.*,p.* from cart c join product p on c.p_no=p.p_no where user_id='hw9106';
 --cartService.getCartItemByCartNo(cart_no);
 select * from cart c join product p on c.p_no=p.p_no where c_no=1;
 -- productService.productDetail(Integer.parseInt(p_noStr));
 select * from product where p_no=4;
+----/order_create_action.jsp
 --orderService.create(order)
 --//orderMapper.insert(order);
 select orders_o_no_SEQ.nextval from dual;
