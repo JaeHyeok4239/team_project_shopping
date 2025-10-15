@@ -18,7 +18,7 @@ update cart set c_qty=3 where c_no=1;
 select * from cart c join product p on c.p_no=p.p_no where c.user_id='guard1';
 
 --guard1님 주문1개삭제
-delete from orders where o_no=1;
+delete from userinfo where user_id='guard1';
 
 --guard1님 카트아이템1개삭제
 delete from cart where c_no=1;
