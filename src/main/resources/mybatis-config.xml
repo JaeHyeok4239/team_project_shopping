@@ -31,11 +31,7 @@
 		<mapper class="com.itwill.shopping.mapper.CartMapper"/>
 		<mapper class="com.itwill.shopping.mapper.ProductMapper"/>
 		<mapper class="com.itwill.shopping.mapper.OrderMapper"/>
-<<<<<<< HEAD
-		<mapper class="com.itwill.shopping.mapper.ReviewMapper"/>
-=======
 		<mapper class="com.itwill.shopping.mapper.UserMapper"/>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 	</mappers>
 </configuration>
 
