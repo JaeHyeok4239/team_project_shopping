@@ -35,7 +35,7 @@ int tot_price = 0;
 int oi_tot_count = 0;
 String[] cart_noStr_array = new String[]{};
 Order order = new Order();
-String sUserId = "sonyfan01";
+String sUserId = "hw9106";
 //User loginUser=userService.findUser(sUserId);
 
 if (buyType.equals("cart")) {

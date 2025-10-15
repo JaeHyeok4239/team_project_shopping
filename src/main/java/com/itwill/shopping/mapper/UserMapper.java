@@ -21,13 +21,13 @@ public interface UserMapper {
 	@Delete("delete userinfo where userid=#{user_id}")
 	public int delete(String userId) throws Exception;
 
-	@Select("select user_id, password, name, birth, phone_no, gender from userinfo where userid=#{user_id}")
+	@Select("select user_id, password, name, birth, phone_no, gender from userinfo where user_id=#{user_id}")
 	public User findUser(@Param("user_id") String user_id);
 
 	@Select("select user_id, password, name, birth, phone_no, gender from userinfo")
 	public List<User> findUserList();
 
-	@Select("select count(*) cnt from userinfo where userid=#{user_id}")
+	@Select("select count(*) cnt from userinfo where user_id=#{user_id}")
 	int countByUserId(@Param("user_id") String user_id) throws Exception;
 
 }

@@ -63,7 +63,7 @@ aside.sidebar{background:transparent}
 footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
 
 /* Responsive */
-@media(max-width:900px){
+@media(max-width:2200px){
   .layout{grid-template-columns:1fr}
   aside.sidebar{order:2}
   .mobile-filters{display:flex;gap:10px;margin-bottom:14px}
