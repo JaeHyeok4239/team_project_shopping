@@ -29,6 +29,7 @@
 	<mappers>
 				<!-- 이곳에 mapper 작성하시면 됩니다.  -->
 		<mapper class="com.itwill.shopping.mapper.CartMapper"/>
+		<mapper class="com.itwill.shopping.mapper.UserMapper"/>
 		<mapper class="com.itwill.shopping.mapper.ProductMapper"/>
 	</mappers>
 </configuration>
