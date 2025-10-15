@@ -1,8 +1,8 @@
-package com.itwill.shop.service;
+package com.itwill.shopping.user;
 
-import com.itwill.shop.dao.UserDao;
-import com.itwill.shop.dao.UserDaoImpl;
-import com.itwill.shop.vo.User;
+import com.itwill.shopping.user.exception.ExistedUserException;
+import com.itwill.shopping.user.exception.PasswordMismatchException;
+import com.itwill.shopping.user.exception.UserNotFoundException;
 
 /*
  * - 회원관리 업무(비즈니스로직,예외처리,트랜젝션,보안,로깅)을 수행하는 클래스
@@ -13,58 +13,37 @@ public class UserService {
 	
 	private UserDao userDao;
 	public UserService() throws Exception{
-		userDao=new UserDaoImpl();
-		
+		userDao=new UserDaoImplMyBatis();
 	}
 	/*
 	 * 회원가입
 	 */
-	public int create(User user)throws Exception{
-		/*
-		 * -1:아이디중복
-		 *  1:회원가입성공
-		 */
-		
-		if(userDao.countByUserId(user.getUserId())==1) {
-			//아이디중복
-			return -1;
-		}else {
-			//아이디안중복
-			//회원가입
-			userDao.insert(user);
-			return 1;
+	public int create(User user) throws Exception {
+		// 1.아이디중복체크
+		if (userDao.countByUserId(user.getUserId())>0) {
+			throw new ExistedUserException(user.getUserId() + " 는 이미존재하는 아이디입니다.");
 		}
+		return userDao.insert(user);
+
 	}
-	/*
-	 * 회원로그인
-	 *  0:아이디존재안함
-	 * 	1:패쓰워드 불일치
-	 * 	2:로그인성공(세션)
-	 */
-	public int login(String userId,String password) throws Exception{
-		int result=-1;
-		//1.아이디존재여부
-		User user = userDao.findUser(userId);
-		if(user==null) {
-			//아이디존재안함
-			result=0;
-		}else {
-			//아이디존재함
-			if(user.getPassword().equals(password)) {
-				//패쓰워드일치
-				result=2;
-			}else {
-				//패쓰워드불일치
-				result=1;
-			}
+	
+	public User login(String user_id, String password) throws Exception {
+		// 1.아이디존재여부
+		User user = userDao.findUser(user_id);
+		if (user == null) {
+			throw new UserNotFoundException(user_id + " 는 존재하지않는 아이디 입니다.");
 		}
-		return result;
+		// 2.패쓰워드일치여부
+		if (!user.isMatchPassword(password)) {
+			throw new PasswordMismatchException("패쓰워드가 일치하지않습니다.");
+		}
+		return user;
 	}
 	/*
 	 * 회원상세보기
 	 */
-	public User findUser(String userId)throws Exception{
-		return userDao.findUser(userId);
+	public User findUser(String user_id)throws Exception{
+		return userDao.findUser(user_id);
 	}
 	/*
 	 * 회원수정
@@ -76,11 +55,19 @@ public class UserService {
 	/*
 	 * 회원탈퇴
 	 */
-	public int remove(String userId)throws Exception{
-		return userDao.delete(userId);
+	public int remove(String user_id)throws Exception{
+		return userDao.delete(user_id);
 	}
-	
+	public boolean isDuplicateId(String user_id) throws Exception {
+		int count=userDao.countByUserId(user_id);
+		boolean isExist = false;
+		if(count>0) {
+			isExist=true;
+		}
+		return isExist;
+	}
 }
+
 
 
 

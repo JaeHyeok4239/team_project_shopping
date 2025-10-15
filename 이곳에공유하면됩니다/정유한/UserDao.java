@@ -1,8 +1,6 @@
-package com.itwill.shopping.dao;
+package com.itwill.shopping.user;
 
 import java.util.List;
-
-import com.itwill.shop.vo.User;
 
 public interface UserDao {
 
