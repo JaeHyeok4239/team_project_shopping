@@ -1,4 +1,4 @@
-package com.itwill.shop.dao;
+package com.itwill.shopping.user;
 
 import java.util.List;
 
@@ -7,15 +7,14 @@ import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
-import com.itwill.shop.dao.mapper.UserMapper;
-import com.itwill.shop.vo.User;
+import com.itwill.shop.mapper.UserMapper;
 
 
-public class UserDaoImpl implements UserDao {
+public class UserDaoImplMyBatis implements UserDao {
 
 	private SqlSessionFactory sqlSessionFactory;
 
-	public UserDaoImpl() throws Exception {
+	public UserDaoImplMyBatis() throws Exception {
 		this.sqlSessionFactory = new SqlSessionFactoryBuilder()
 				.build(Resources.getResourceAsStream("mybatis-config.xml"));
 	}
@@ -65,7 +64,7 @@ public class UserDaoImpl implements UserDao {
 		//System.out.println("#### UserDaoImplMyBatis : delete() 호출  ");
 		SqlSession sqlSession= sqlSessionFactory.openSession(true);
 		UserMapper userMapper=sqlSession.getMapper(UserMapper.class);
-		int rowCount=userMapper.delete(userId);
+		int rowCount=userMapper.delete(user_id);
 		sqlSession.close();
 		return rowCount;
 	}
