@@ -8,7 +8,7 @@
 	pageEncoding="UTF-8"%>
 
 <%
-String sUserId = "cameraPro";
+String sUserId = "hw9106";
 OrderService orderService = new OrderService();
 List<Order> orderList = orderService.orderList(sUserId);
 %>

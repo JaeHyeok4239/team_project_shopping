@@ -8,9 +8,7 @@
 
 <%
       CartService cartService=new CartService();
-
-      List<Cart> cartList = cartService.getCartItemByUserId("gamer22");
-
+      List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 %>    
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
