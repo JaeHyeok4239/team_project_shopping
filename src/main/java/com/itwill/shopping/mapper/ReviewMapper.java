@@ -1,0 +1,14 @@
+package com.itwill.shopping.mapper;
+
+import java.util.List;
+
+import com.itwill.shopping.review.Review;
+
+public interface ReviewMapper {
+	public int insertByReview(Review review);
+	public int deleteByReviewNo(int re_no);
+	public int updateByReviewNo(Review review);
+	public List<Review> selectByAll();
+	public List<Review> findByProduct(int p_no);
+	public List<Review> findByNo(int re_no);
+}

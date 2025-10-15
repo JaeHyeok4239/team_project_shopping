@@ -3,8 +3,11 @@ package com.itwill.shopping.review;
 import java.util.List;
 
 import org.apache.ibatis.io.Resources;
+import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
+
+import com.itwill.shopping.mapper.ReviewMapper;
 
 public class ReviewDaoImplMybatis implements ReviewDao{
 	
@@ -19,38 +22,55 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 	
 	@Override
 	public int insertByReview(Review review) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		int rowCount = reviewMapper.insertByReview(review);
+		sqlSession.close();
+		return rowCount;
 	}
 
 	@Override
 	public int deleteByReviewNo(int re_no) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		int rowCount = reviewMapper.deleteByReviewNo(re_no);
+		sqlSession.close();
+		return rowCount;
 	}
 
 	@Override
 	public int updateByReviewNo(Review review) throws Exception {
-		// TODO Auto-generated method stub
-		return 0;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		int rowCount = reviewMapper.updateByReviewNo(review);
+		sqlSession.close();
+		return rowCount;
 	}
 
 	@Override
 	public List<Review> selectByAll() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		List<Review> reviewList = reviewMapper.selectByAll();
+		sqlSession.close();
+		return reviewList;
 	}
 
 	@Override
 	public List<Review> findByProduct(int p_no) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		List<Review> reviewList = reviewMapper.findByProduct(p_no);
+		sqlSession.close();
+		return reviewList;
 	}
 
 	@Override
 	public List<Review> findByNo(int re_no) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		SqlSession sqlSession = sqlSessionFactory.openSession(true);
+		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
+		List<Review> reviewList = reviewMapper.findByNo(re_no);
+		sqlSession.close();
+		return reviewList;
 	}
-
 }
