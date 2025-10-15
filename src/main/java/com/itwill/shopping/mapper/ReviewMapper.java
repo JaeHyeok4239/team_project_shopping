@@ -2,6 +2,8 @@ package com.itwill.shopping.mapper;
 
 import java.util.List;
 
+import org.apache.ibatis.annotations.Select;
+
 import com.itwill.shopping.review.Review;
 
 public interface ReviewMapper {
@@ -10,5 +12,8 @@ public interface ReviewMapper {
 	public int updateByReviewNo(Review review);
 	public List<Review> selectByAll();
 	public List<Review> findByProduct(int p_no);
-	public List<Review> findByNo(int re_no);
+	
+	
+	@Select("select * from review where re_no =#{re_no}")
+	public Review findByNo(int re_no);
 }
