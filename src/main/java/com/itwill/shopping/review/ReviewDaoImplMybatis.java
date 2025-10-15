@@ -28,7 +28,7 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 		sqlSession.close();
 		return rowCount;
 	}
-
+/*
 	@Override
 	public int deleteByReviewNo(int re_no) throws Exception {
 		SqlSession sqlSession = sqlSessionFactory.openSession(true);
@@ -46,6 +46,7 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 		sqlSession.close();
 		return rowCount;
 	}
+	*/
 
 	@Override
 	public List<Review> selectByAll() throws Exception {
@@ -55,7 +56,7 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 		sqlSession.close();
 		return reviewList;
 	}
-
+/*
 	@Override
 	public List<Review> findByProduct(int p_no) throws Exception {
 		SqlSession sqlSession = sqlSessionFactory.openSession(true);
@@ -72,5 +73,7 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 		Review review = reviewMapper.findByNo(re_no);
 		sqlSession.close();
 		return review;
+		
 	}
+	*/
 }

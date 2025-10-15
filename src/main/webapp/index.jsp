@@ -7,7 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
- <h1>jsp 테스트용입니다.</h1>
+ <form action=""></form>
  <img src="images/penguin1.gif">
 </body>
 </html>
