@@ -19,14 +19,14 @@ update cart set c_qty=c_qty+1 where user_Id='hw9106' and p_no=4;
 update cart set c_qty=c_qty+3 where user_Id='hw9106' and p_no=3;
 
 --guard1 카트에 있는 cart_no 1번의 수량3개 수정
-update cart set c_qty=3 where c_no=7;
+update cart set c_qty=1 where c_no=1;
 
 --guard1 멤버한사람의 카트아이템리스트
 
 select * from cart c join product p on c.p_no=p.p_no where c.user_Id='hw9106';
 
 --guard1님 카트아이템1개삭제
-delete from cart where c_no=7;
+delete from cart where c_no=1;
 --guard1님 카트아이템모두삭제
 delete from cart where user_Id='hw9106';
 
@@ -45,7 +45,7 @@ delete from cart where user_Id='hw9106';
 select * from orders  o join order_item oi on o.o_no=oi.o_no join product p on oi.p_no=p.p_no where o.user_Id='hw9106';
 --5. 주문한개삭제(주문1개삭제,주문상세삭제)
 --on delete cascade
-delete from order_item where o_no=7;
+delete from order_item where o_no=1;
 delete from orders where o_no=1;
 --rollback;
 --6. 멤버한사람의 주문내역전체삭제
