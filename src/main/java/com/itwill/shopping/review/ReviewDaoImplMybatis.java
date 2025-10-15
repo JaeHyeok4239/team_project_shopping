@@ -15,7 +15,7 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 	
 	public ReviewDaoImplMybatis() throws Exception{
 		this.sqlSessionFactory = new SqlSessionFactoryBuilder()
-				.build(Resources.getResourceAsStream("mybais-config.xml"));
+				.build(Resources.getResourceAsStream("mybatis-config.xml"));
 	}
 
 	

@@ -19,6 +19,15 @@ List<Review> reviewList = reviewService.reviewList();
 <title>Insert title here</title>
 </head>
 <body>
-	<h1>테스트용입니다.</h1>
+	 <%
+    for(Review review : reviewList) {
+%>
+    <p><%= review.getRe_name() %> - <%= review.getRe_content() %></p>
+<%
+    }
+%>
+	 
+		
+	
 </body>
 </html>
