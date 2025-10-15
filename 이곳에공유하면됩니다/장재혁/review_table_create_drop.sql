@@ -1,11 +1,7 @@
--- ===============================
--- REVIEW 테이블 삭제
--- ===============================
+
 DROP TABLE review CASCADE CONSTRAINTS;
 
--- ===============================
--- REVIEW 테이블 생성
--- ===============================
+
 CREATE TABLE review (
     review_no        NUMBER(10)       PRIMARY KEY,     -- 리뷰 번호
     review_name      VARCHAR2(100),                   -- 작성자 이름
@@ -16,9 +12,9 @@ CREATE TABLE review (
         REFERENCES product(p_no)
 );
 
--- ===============================
+
 -- REVIEW 시퀀스 생성
--- ===============================
+
 DROP SEQUENCE review_review_no_SEQ;
 
 CREATE SEQUENCE review_review_no_SEQ
