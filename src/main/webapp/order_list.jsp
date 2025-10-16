@@ -8,7 +8,7 @@
 	pageEncoding="UTF-8"%>
 
 <%
-String sUserId = "hw9106";
+String sUserId = "gamer22";
 OrderService orderService = new OrderService();
 List<Order> orderList = orderService.orderList(sUserId);
 %>
