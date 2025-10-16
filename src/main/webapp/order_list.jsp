@@ -6,9 +6,8 @@
 <%@page import="com.itwill.shopping.order.OrderService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-
+<%@ include file="login_check.jspf"%>
 <%
-String sUserId = "hw9106";
 OrderService orderService = new OrderService();
 List<Order> orderList = orderService.orderList(sUserId);
 %>

@@ -27,7 +27,7 @@
 	/********************세션으로부터 주문데이타뽑기***********************/
 	Order order=(Order)session.getAttribute("order");
 	if(order==null){
-		response.sendRedirect("shop_main.jsp");
+		response.sendRedirect("product_list.jsp");
 		return;
 	}
 	/*********************************************************************/
