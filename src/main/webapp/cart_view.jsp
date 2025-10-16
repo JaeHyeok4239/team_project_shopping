@@ -5,9 +5,11 @@
 <%@page import="com.itwill.shopping.cart.CartService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+    <%@include file="login_check.jspf"%>        
+    
 
 <%
-		String sUserId="gamer22";
+		
       CartService cartService=new CartService();
       List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 %>    
