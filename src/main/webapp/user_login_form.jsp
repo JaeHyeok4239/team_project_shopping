@@ -27,8 +27,9 @@ if(fuser==null){
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/login_style.css">
+    <link rel="stylesheet" href="css/login_style.css">
+    <!-- 로그인 페이지처럼 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
  
 <script type="text/javascript">
 	function userCreate() {
