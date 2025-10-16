@@ -13,4 +13,6 @@ public interface ProductDao {
 	 * selectAll : 상품전체검색
 	 */
 	List<Product> findAll() throws Exception;
+	
+	List<Product> findbyFK(int cg_no) throws Exception;
 }

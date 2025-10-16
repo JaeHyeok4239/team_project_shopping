@@ -33,6 +33,7 @@
 		<mapper class="com.itwill.shopping.mapper.OrderMapper"/>
 		<mapper class="com.itwill.shopping.mapper.UserMapper"/>
 		<mapper class="com.itwill.shopping.mapper.ReviewMapper"/>
+		<mapper class="com.itwill.shopping.mapper.CategoryMapper"/>
 	</mappers>
 </configuration>
 

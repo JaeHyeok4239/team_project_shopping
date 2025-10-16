@@ -12,8 +12,13 @@ public class CartService {
 	 */
 	public int addCart(String sUserId,int p_no,int c_qty)throws Exception {
 		if(cartDao.countByProductNo(sUserId, p_no) > 0) {
+			System.out.println(sUserId);
+			System.out.println(p_no);
 			return cartDao.updateByProductNo(sUserId, p_no, c_qty);
+			
 		}else {
+			System.out.println(sUserId);
+			System.out.println(p_no);
 			return cartDao.insert(sUserId, p_no, c_qty);
 		}
 	}
