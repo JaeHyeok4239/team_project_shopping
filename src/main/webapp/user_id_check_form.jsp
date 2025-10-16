@@ -6,7 +6,7 @@
 	boolean isDuplicate=false;	
 	String msg="";
 	//request.setCharacterEncoding("UTF-8");
-	String userId = request.getParameter("userId");
+	String userId = request.getParameter("user_id");
 	if(userId==null|| userId.equals("")){
 		//최초윈도우를 띄울때
 		userId="";
