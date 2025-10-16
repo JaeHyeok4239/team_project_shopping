@@ -5,8 +5,14 @@
 <%@page import="com.itwill.shopping.cart.CartService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<<<<<<< HEAD
 <%@include file="login_check.jspf"%>
+=======
+<%@include file="login_check.jsp" %>
+
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 <%
+<<<<<<< HEAD
 <<<<<<< HEAD
  
 
@@ -20,6 +26,8 @@ if (sUserId == null) {
     List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 =======
 		String sUserId="gamer22";
+=======
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
       CartService cartService=new CartService();
       List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 >>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
