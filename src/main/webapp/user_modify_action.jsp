@@ -5,7 +5,7 @@
 <%@ include file="login_check.jspf" %>     
 <%
 	if(request.getMethod().equals("GET")){
-		response.sendRedirect("user_main.jsp");
+		response.sendRedirect("user_modify_form.jsp");
 		return;
 	}
 	try{
