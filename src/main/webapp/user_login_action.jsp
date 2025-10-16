@@ -19,7 +19,7 @@
 		User loginUser = userService.login(userId, password);
 		session.setAttribute("sUserId", userId);
 		session.setAttribute("sUser", loginUser);
-		response.sendRedirect("product_list.jsp");
+		response.sendRedirect("shopping_main.jsp");
 		
 	}catch(UserNotFoundException e){
 		/*********************case3[forward]****************/
