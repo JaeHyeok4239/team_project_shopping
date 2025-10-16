@@ -13,7 +13,7 @@
 <%@page import="java.util.ArrayList"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-
+<%@ include file="login_check.jspf"%>
 <%
 /*
 if (request.getMethod().equalsIgnoreCase("GET")) {
@@ -35,10 +35,7 @@ int tot_price = 0;
 int oi_tot_count = 0;
 String[] cart_noStr_array = new String[]{};
 Order order = new Order();
- 
-String sUserId = "gamer22";
-
-//User loginUser=userService.findUser(sUserId);
+User loginUser=userService.findUser(sUserId);
 
 if (buyType.equals("cart")) {
 	/*
