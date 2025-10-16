@@ -7,6 +7,7 @@
     pageEncoding="UTF-8"%>
 
 <%
+	String sUserId="gamer22";
       CartService cartService=new CartService();
       List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 %>    
