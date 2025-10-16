@@ -145,14 +145,7 @@ if (product == null) {
 												<option value="9">9
 												<option value="10">10
 											</select> 마리<br><br>
-											옵션 :
-											<!-- 
-											 <input type=text name="cart_qty" value=1 size=4 class=TXTFLD>  
-											-->
-											<select name="cart_qty">
-												<option value="1">검정
-												<option value="2">흰색
-												
+																						
 											</select> <br> 
 												<input width=40px height=40px type=image src='image/cart.png' value="장바구니담기[장바구니보여주기]" title="장바구니담기[장바구니보여주기]" style="font-size: 6pt;"/> 
 												<a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]"><img src='image/cart25.png' style="margin-bottom: 5px "></a>
