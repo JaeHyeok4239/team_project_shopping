@@ -1,0 +1,404 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Montserrat', sans-serif;
+    background-color: #121212; /* 다크 모드 기본 배경색 */
+    color: #e0e0e0; /* 밝은 회색 텍스트 */
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 헤더 - 이전 페이지들과 통일 */
+.main-header {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    padding: 1rem 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #BB86FC; /* 시그니처 보라색 로고 */
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+.nav-links a,
+.user-actions a {
+    color: #a0a0a0;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.user-actions a:hover {
+    color: #BB86FC;
+}
+
+.user-actions a {
+    margin-left: 1.5rem;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.product-detail-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* 반응형을 위해 줄바꿈 허용 */
+    gap: 3rem; /* 이미지와 정보 간격 */
+    background-color: #1a1a1a; /* 섹션 배경 */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    padding: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+/* 제품 이미지 갤러리 */
+.product-image-gallery {
+    flex: 1 1 45%; /* 유연한 너비 설정 */
+    min-width: 300px; /* 최소 너비 */
+    text-align: center;
+}
+
+.main-product-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    margin-bottom: 1.5rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.thumbnail-images {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.thumbnail:hover, .thumbnail.active {
+    border-color: #61DAFB; /* 활성/호버 썸네일 강조 */
+    transform: scale(1.05);
+}
+
+/* 제품 정보 */
+.product-info {
+    flex: 1 1 50%; /* 유연한 너비 설정 */
+    min-width: 300px; /* 최소 너비 */
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    color: #F0F0F0;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.product-brand {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+    margin-bottom: 1.5rem;
+}
+
+.product-price {
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.original-price {
+    font-size: 1.4rem;
+    color: #707070;
+    text-decoration: line-through; /* 취소선 */
+}
+
+.discount-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #61DAFB; /* 강조하는 가격은 아쿠아 블루 */
+}
+
+/* 옵션 선택 */
+.product-options {
+    margin-bottom: 2.5rem;
+}
+
+.option-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.option-group label {
+    font-size: 1.1rem;
+    color: #cccccc;
+    margin-right: 1rem;
+    min-width: 70px; /* 라벨 너비 고정 */
+}
+
+.option-group select,
+.option-group input[type="number"] {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    color: #f0f0f0;
+    font-size: 1rem;
+    appearance: none; /* 기본 select 스타일 제거 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.option-group select:focus,
+.option-group input[type="number"]:focus {
+    border-color: #BB86FC; /* 포커스 시 보라색 테두리 */
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(187, 134, 252, 0.3);
+}
+
+
+/* 액션 버튼 */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap; /* 버튼도 반응형으로 */
+}
+
+.action-buttons button {
+    flex: 1 1 auto; /* 버튼들이 유연하게 공간 차지 */
+    padding: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    min-width: 150px; /* 버튼 최소 너비 */
+}
+
+.btn-add-to-cart {
+    background-color: #BB86FC; /* 장바구니는 시그니처 보라색 */
+    color: #ffffff;
+}
+.btn-add-to-cart:hover {
+    background-color: #9c27b0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(187, 134, 252, 0.4);
+}
+
+.btn-buy-now {
+    background-color: #61DAFB; /* 바로 구매는 아쿠아 블루 */
+    color: #121212; /* 글씨는 어둡게 */
+}
+.btn-buy-now:hover {
+    background-color: #00bcd4;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(97, 218, 251, 0.4);
+}
+
+.btn-wishlist {
+    background-color: #444444; /* 위시리스트는 약간 어두운 회색 */
+    color: #F0F0F0;
+}
+.btn-wishlist:hover {
+    background-color: #555555;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 상품 상세 설명 */
+.product-description {
+    background-color: #1e1e1e; /* 설명 배경 */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+.product-description h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #61DAFB;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.product-description p,
+.product-description ul {
+    font-size: 1.05rem;
+    color: #cccccc;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.product-description ul {
+    list-style-type: disc; /* 리스트 점 */
+    padding-left: 20px;
+}
+
+.product-description li {
+    margin-bottom: 0.5rem;
+}
+
+
+/* 함께 보면 좋은 상품 */
+.related-products {
+    margin-top: 5rem;
+    text-align: center;
+}
+
+.related-products h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    color: #BB86FC; /* 보라색 제목 */
+    margin-bottom: 3rem;
+}
+
+.product-grid-small {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* 작은 그리드 */
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.product-card-small {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    padding: 1.2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card-small:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+
+.product-card-small img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.product-card-small h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    color: #f0f0f0;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-small p {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #BB86FC;
+}
+
+
+/* 푸터 - 이전 페이지들과 통일 */
+.main-footer {
+    background-color: #1e1e1e;
+    color: #a0a0a0;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 5rem; /* 상단 여백 추가 */
+    font-size: 0.9rem;
+}
+
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .product-detail-wrapper {
+        flex-direction: column; /* 작은 화면에서는 세로로 정렬 */
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .product-info {
+        padding-left: 0; /* 패딩 제거 */
+        text-align: center; /* 가운데 정렬 */
+    }
+    
+    .product-name {
+        font-size: 2rem;
+    }
+
+    .product-price {
+        justify-content: center; /* 가격 가운데 정렬 */
+    }
+
+    .action-buttons {
+        flex-direction: column; /* 버튼도 세로로 정렬 */
+        align-items: center; /* 가운데 정렬 */
+    }
+    
+    .action-buttons button {
+        width: 80%; /* 버튼 너비 조절 */
+    }
+
+    .product-image-gallery {
+        max-width: 100%;
+    }
+
+    .thumbnail-images {
+        flex-wrap: wrap; /* 썸네일도 줄바꿈 허용 */
+        gap: 0.5rem;
+    }
+}
