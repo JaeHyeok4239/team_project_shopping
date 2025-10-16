@@ -82,11 +82,11 @@ public class CartDaoImplMyBatis implements CartDao {
 	 * cart update(카트리스트에서 수정)
 	 */
 	@Override
-	public int updateByCartNo(int cart_no, int c_qty) throws Exception {
+	public int updateByCartNo(int c_no, int c_qty) throws Exception {
 		SqlSession sqlSession= 
 				sqlSessionFactory.openSession(true);
 		CartMapper cartMapper=sqlSession.getMapper(CartMapper.class);
-		int rowCount = cartMapper.updateByCartNo(cart_no, c_qty);
+		int rowCount = cartMapper.updateByCartNo(c_no, c_qty);
 		sqlSession.close();
 		return rowCount;
 	}

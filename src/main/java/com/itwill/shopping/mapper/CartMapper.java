@@ -22,7 +22,7 @@ public interface CartMapper {
 	 */
 	//@Insert("insert into cart(cart_no,cart_qty,p_no,userid) values(cart_cart_no_SEQ.nextval,#{cart_qty},#{p_no},#{userid})")
 	//int insert(Cart cart) throws Exception;
-	@Insert("insert into cart(c_no,c_qty,p_no,user_id) values(cart_cart_no_SEQ.nextval,#{c_qty},#{p_no},#{user_id})")
+	@Insert("insert into cart(c_no,c_qty,p_no,user_id) values(cart_c_no_SEQ.nextval,#{c_qty},#{p_no},#{user_id})")
 	int insert(@Param("user_id") String sUserId, @Param("p_no")  int p_no,@Param("c_qty")  int c_qty) throws Exception;
 	/*
 	 * cart add update(상품에서카트추가시update)
@@ -60,6 +60,6 @@ public interface CartMapper {
 	
 	@ResultMap("cartResultMap")
 	@Select("select * from cart c join product p on c.p_no=p.p_no where c_no=#{c_no}")
-	Cart findByCartNo(@Param("c_no") int cart_no) throws Exception;
+	Cart findByCartNo(@Param("c_no") int c_no) throws Exception;
 
 }
