@@ -28,7 +28,7 @@ public interface OrderMapper {
 	/*
 	 * 주문생성
 	 */
-	@Insert("insert into orders(o_no,o_desc,o_date,o_price,user_id) values (#{o_no},#{o_desc},sysdate,#{o_price},#{userid})")
+	@Insert("insert into orders(o_no,o_desc,o_date,o_price,user_id, address) values (#{o_no},#{o_desc},sysdate,#{o_price},#{userid},#{o_address})")
 	@SelectKey(before = true,keyProperty ="o_no",statement = "select orders_o_no_SEQ.nextval from dual",resultType = Integer.class)
 	int insert(Order order) throws Exception;
 	

@@ -13,7 +13,7 @@
 <%@page import="java.util.ArrayList"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-
+<%@ include file="login_check.jspf"%>
 <%
 /*
 if (request.getMethod().equalsIgnoreCase("GET")) {
@@ -35,10 +35,7 @@ int tot_price = 0;
 int oi_tot_count = 0;
 String[] cart_noStr_array = new String[]{};
 Order order = new Order();
- 
-String sUserId = "gamer22";
-
-//User loginUser=userService.findUser(sUserId);
+User loginUser=userService.findUser(sUserId);
 
 if (buyType.equals("cart")) {
 	/*
@@ -114,6 +111,21 @@ form > table tr td{
 }
 */
 </style>
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+    //본 예제에서는 도로명 주소 표기 방식에 대한 법령에 따라, 내려오는 데이터를 조합하여 올바른 주소를 구성하는 방법을 설명합니다.
+    function sample4_execDaumPostcode() {
+        new daum.Postcode({
+            oncomplete: function(data) {
+    			console.log(data);
+    			console.log(data.address);
+    			
+    			document.order_create_form.address.value=data.address;
+    			
+            }
+        }).open();
+    }
+</script>
 <script type="text/javascript">
 	/*
 	 * 주문
@@ -185,8 +197,8 @@ form > table tr td{
 									</tr>
 									<tr>
 										<td width=112 height=26 align=left bgcolor="ffffff" class=t1>&nbsp;&nbsp;주소</td>
-										<td width=456 height=26 align=left bgcolor="ffffff" class=t1><input type="text" name="address" style="width:300px;margin-left:5px"></td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1></td>
+										<td width=456 height=26 align=left bgcolor="ffffff" class=t1><input type="text" name="address" style="width:300px;margin-left:5px" onclick="sample4_execDaumPostcode()"><input type="button" onclick="sample4_execDaumPostcode()" value="우편번호 찾기"></td>
+										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>	</td>
 									</tr>
 								</table>
 								<br />
