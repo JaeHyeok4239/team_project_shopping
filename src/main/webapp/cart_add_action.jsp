@@ -13,6 +13,7 @@
        	*/
        	try{
        	String cart_qtyStr=request.getParameter("c_qty");
+       	String cart_qty2Str=request.getParameter("c_qty");
        	String p_noStr=request.getParameter("p_no");
        	CartService cartService=new CartService();
        	cartService.addCart(sUserId,Integer.parseInt(p_noStr),Integer.parseInt(cart_qtyStr));
