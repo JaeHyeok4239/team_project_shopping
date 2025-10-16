@@ -74,7 +74,7 @@ if (product == null) {
 		}
 	}
 	function productList() {
-		location.href = 'product_list.jsp?Cg_no=1';
+		ocation.href = 'product_list.jsp?Cg_no=1';
 	}
 </script>
 </head>
@@ -139,7 +139,7 @@ if (product == null) {
                     </div>
                 </div>
                 <div class="action-buttons">
-                           	<a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
+                   	<a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
 					<input type="hidden" name=p_no value="<%=product.getP_no()%>">					
                   	<input type="button" value="주문하기[주문폼]"
 										onClick="order_create_form();">
