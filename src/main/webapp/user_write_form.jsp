@@ -33,9 +33,9 @@ if(fuser==null)fuser = new User("","","","","","");
 </style>
 <script type="text/javascript">
 	function userCreate() {
-		if (document.f.userId.value == "") {
+		if (document.f.user_id.value == "") {
 			alert("사용자 아이디를 입력하십시요.");
-			document.f.userId.focus();
+			document.f.user_id.focus();
 			return;
 		}
 		if (document.f.password.value == "") {
@@ -53,9 +53,19 @@ if(fuser==null)fuser = new User("","","","","","");
 			f.name.focus();
 			return;
 		}
+		if (document.f.birth.value == "") {
+			alert("생년월일을 입력하십시요.");
+			f.birth.focus();
+			return;
+		}
+		if (document.f.phone_no.value == "") {
+			alert("전화번호를 입력하십시요.");
+			f.phone_no.focus();
+			return;
+		}
 		if (document.f.gender.value == "") {
 			alert("성별을 입력하십시요.");
-			f.email.focus();
+			f.gender.focus();
 			return;
 		}
 		if (document.f.password.value != f.password2.value) {
@@ -80,16 +90,12 @@ if(fuser==null)fuser = new User("","","","","","");
 	<div id="container">
 		<!-- header start -->
 		<div id="header">
-			<!-- include_common_top.jsp start-->
-			<jsp:include page="include_common_top.jsp"/>
-			<!-- include_common_top.jsp end-->
+
 		</div>
 		<!-- header end -->
 		<!-- navigation start-->
 		<div id="navigation">
-			<!-- include_common_left.jsp start-->
-			<jsp:include page="include_common_left.jsp"/>
-			<!-- include_common_left.jsp end-->
+
 		</div>
 		<!-- navigation end-->
 		<!-- wrapper start -->
@@ -116,7 +122,7 @@ if(fuser==null)fuser = new User("","","","","","");
 										<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
 											아이디</td>
 										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="userId"
+											<input type="text" style="width: 150px" name="user_id"
 											value="<%=fuser.getUser_id()%>">&nbsp;&nbsp;<font color="red"><%=msg %></font>
 										</td>
 									</tr>
@@ -140,6 +146,20 @@ if(fuser==null)fuser = new User("","","","","","");
 										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
 											<input type="text" style="width: 150px" name="name"
 											value="<%=fuser.getName()%>">
+										</td>
+									</tr>
+									<tr>
+										<td width=100 align=center bgcolor="E6ECDE" height="22">생년월일</td>
+										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
+											<input type="text" style="width: 150px" name="birth"
+											value="<%=fuser.getBirth()%>">
+										</td>
+									</tr>
+									<tr>
+										<td width=100 align=center bgcolor="E6ECDE" height="22">전화번호</td>
+										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
+											<input type="text" style="width: 150px" name="phone_no"
+											value="<%=fuser.getPhone_no()%>">
 										</td>
 									</tr>
 									<tr>
@@ -171,9 +191,7 @@ if(fuser==null)fuser = new User("","","","","","");
 		</div>
 		<!--wrapper end-->
 		<div id="footer">
-			<!-- include_common_bottom.jsp start-->
-			<jsp:include page="include_common_bottom.jsp"/>
-			<!-- include_common_bottom.jsp end-->
+
 		</div>
 	</div>
 	<!--container end-->
