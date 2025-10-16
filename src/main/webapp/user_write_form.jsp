@@ -83,6 +83,11 @@ if(fuser==null)fuser = new User("","","","","","");
 	function userMain() {
 		location.href='user_main.jsp';
 	}
+	
+	function openIdCheck(){
+		
+		let idCheckWindow = window.open("user_id_check_form.jsp","checkForm","width=430,height=200,resizable = no,location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+	}
 </script>
 </head>
 <body>
@@ -91,7 +96,9 @@ if(fuser==null)fuser = new User("","","","","","");
         <form class="register-form" name="f">
             <div class="input-group">
                 <label for="username">아이디</label>
-                <input type="text" id="user_id" name="user_id" placeholder="사용하실 아이디를 입력하세요" value="<%=fuser.getUser_id()%>"><font color="red"><%=msg %></font>
+                <input type="text"  onclick="openIdCheck();" style="width: 150px" name="user_id" value="" readonly="readonly">&nbsp;&nbsp;
+				<input type="button"  onclick="openIdCheck();" value="아이디중복검사">
+				<font color="red"><%=msg%></font>
             </div>
             <div class="input-group">
                 <label for="password">비밀번호</label>
