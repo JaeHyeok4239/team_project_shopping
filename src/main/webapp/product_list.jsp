@@ -1,14 +1,24 @@
+<%@page import="com.itwill.shopping.category.Category"%>
 <%@page import="java.util.List"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.itwill.shopping.product.Product"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
+<%@page import="com.itwill.shopping.category.CategoryService" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 	
 <%
+CategoryService categoryService  = new CategoryService();
 ProductService productService = new ProductService();
+String cg_no1=request.getParameter("Cg_no");
+
 List<Product> productList = productService.productList();
+List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
+
+
+
+
 %>
 
 
@@ -55,9 +65,9 @@ List<Product> productList = productService.productList();
         <section class="products" id="productGrid">
           <!-- 반복되는 카드: 실제로는 서버/JS로 동적 생성 -->
           <%
-			int product_size=productList.size();			
-			for (int i=0;i<productList.size();i++) {
-			Product product=productList.get(i);
+          int product_size=findbyFK.size();			
+			for (int i=0;i<findbyFK.size();i++) {
+			Product product=findbyFK.get(i);
 			%>
           <article class="card">
             <div class="thumb">
@@ -84,28 +94,6 @@ List<Product> productList = productService.productList();
     </div>
   </div>
 
-  <script>
-    // 간단한 검색/필터 동작(실제 데이터 연동시 API 콜로 대체)
-    function onSearch(){
-      const q = document.getElementById('q').value.trim().toLowerCase();
-      const cards = document.querySelectorAll('#productGrid .card');
-      cards.forEach(card => {
-        const title = card.querySelector('.title').textContent.toLowerCase();
-        const subtitle = card.querySelector('.subtitle').textContent.toLowerCase();
-        const match = q === '' || title.includes(q) || subtitle.includes(q);
-        card.style.display = match ? 'flex' : 'none';
-      });
-    }
-
-    // 모바일에서 필터 토글 예시
-    (function(){
-      function updateMobile(){
-        const mf = document.querySelector('.mobile-filters');
-        if(window.innerWidth <= 900) mf.style.display = 'flex'; else mf.style.display = 'none';
-      }
-      window.addEventListener('resize', updateMobile);
-      updateMobile();
-    })();
-  </script>
+ 
 </body>
 </html>

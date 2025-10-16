@@ -54,4 +54,15 @@ public class ProductDaoImplMyBatis implements ProductDao {
 		List<Product> productList=productMapper.findAll();
 		return productList;
 	}
+
+
+
+
+	@Override
+	public List<Product> findbyFK(int cg_no) throws Exception {
+		SqlSession sqlSession= sqlSessionFactory.openSession(true);
+		ProductMapper productMapper=sqlSession.getMapper(ProductMapper.class);
+		List<Product> productCategoryList = productMapper.findbyFK(cg_no);
+		return productCategoryList;
+	}
 }

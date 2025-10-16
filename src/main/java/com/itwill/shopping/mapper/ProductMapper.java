@@ -21,5 +21,8 @@ public interface ProductMapper {
 	 */
 	@Select("select * from product")
 	List<Product> findAll() throws Exception;
+	
+	@Select("select * from product where cg_no=#{cg_no}")
+	List<Product> findbyFK(@Param("cg_no") int cg_no) throws Exception;
 
 }
