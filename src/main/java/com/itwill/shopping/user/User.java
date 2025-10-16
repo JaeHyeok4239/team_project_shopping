@@ -29,9 +29,7 @@ public class User {
 	private String phone_no;
 	private String gender;
 	
-	// 필요하면 가져와야함
-	private List<Order> orderList;
-	private List<Cart> cartList;
+
 	public User() {
 		// TODO Auto-generated constructor stub
 	}
@@ -108,28 +106,6 @@ public class User {
 	public void setGender(String gender) {
 		this.gender = gender;
 	}
-
-
-	public List<Order> getOrderList() {
-		return orderList;
-	}
-
-
-	public void setOrderList(List<Order> orderList) {
-		this.orderList = orderList;
-	}
-
-
-	public List<Cart> getCartList() {
-		return cartList;
-	}
-
-
-	public void setCartList(List<Cart> cartList) {
-		this.cartList = cartList;
-	}
-
-
 	/*
 	 *패쓰워드 일치여부 검사 
 	 */
@@ -145,8 +121,7 @@ public class User {
 	@Override
 	public String toString() {
 		return "User [user_id=" + user_id + ", password=" + password + ", name=" + name + ", birth=" + birth
-				+ ", phone_no=" + phone_no + ", gender=" + gender + ", orderList=" + orderList + ", cartList="
-				+ cartList + "]";
+				+ ", phone_no=" + phone_no + ", gender=" + gender + " ]";
 	}
 	
 	

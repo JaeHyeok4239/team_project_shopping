@@ -20,6 +20,7 @@ List<Product> productList = productService.productList();
   <title>Sony Store</title>
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
   <link rel="stylesheet" href="css/sony_camera.css" type="text/css">
+ 
 </head>
 <body>
   <div class="container">
@@ -46,8 +47,9 @@ List<Product> productList = productService.productList();
 
       <main>
         <div class="mobile-filters" style="display:none">
-          <button class="btn secondary">필터</button>
+          <button class="btn secondary" >필터</button>
           <button class="btn secondary">정렬</button>
+          
         </div>
 
         <section class="products" id="productGrid">

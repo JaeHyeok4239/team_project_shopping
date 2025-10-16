@@ -28,11 +28,54 @@ if (product == null) {
 <head>
 <title>쇼핑몰</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css">
+
 <style type="text/css" media="screen">
 </style>
-
+<script type="text/javascript">
+	function add_cart(){
+		if (<%=!isLogin%>) {
+			alert('로그인 하세요');
+			location.href = 'user_login_form.jsp';
+			return false;
+		}
+		return true;
+	}
+	function add_cart_popup_window(){
+		if (<%=!isLogin%>) {
+			alert('로그인 하세요');
+			location.href = 'user_login_form.jsp';
+		} else {
+			
+			var left = Math.ceil(( window.screen.width)/5);
+			var top = Math.ceil(( window.screen.height)/3); 
+			console.log(left);
+			console.log(top);
+			var cartWin = window.open("about:blank","cartForm","width=260,height=130,top="+top+",left="+0+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+			document.add_cart_form.action = 'cart_add_action_popup_window.jsp';
+			document.add_cart_form.target = 'cartForm';
+			document.add_cart_form.method = 'POST';
+			document.add_cart_form.submit();
+		}
+	}
+	/*
+	제품상세보기에서주문
+	*/
+	function order_create_form() {
+		if (<%=!isLogin%>) {
+			alert('로그인 하세요');
+			location.href = 'user_login_form.jsp';
+		} else {
+			document.product_detail_form.p_qty.value =
+			document.add_cart_form.cart_qty.options[document.add_cart_form.cart_qty.selectedIndex].text;
+			document.product_detail_form.method = 'POST';
+			document.product_detail_form.action = 'order_create_form.jsp';
+			document.product_detail_form.submit();
+		}
+	}
+	function productList() {
+		location.href = 'product_list.jsp';
+	}
+</script>
 </head>
 <body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
 	marginwidth=0 marginheight=0>
