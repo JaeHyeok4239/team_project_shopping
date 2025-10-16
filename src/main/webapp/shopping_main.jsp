@@ -1,4 +1,18 @@
+<%@page import="java.util.List"%>
+<%@page import="com.itwill.shopping.category.CategoryService"%>
+<%@page import="com.itwill.shopping.category.Category"%>
+<%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
+
+<%
+
+CategoryService categoryService  = new CategoryService();
+List<Category> categoryList = categoryService.categoryList();
+
+
+
+%>
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -234,7 +248,18 @@
     <nav>
         <ul>
             <li><a href="#">홈</a></li>
-            <li><a href="#">제품</a></li>
+            <li ><a href="#" >제품</a></li>
+   <aside class="sidebar" >
+        <div class="panel">
+          <h4>카테고리</h4>
+          <div class="filter-list">
+          	 <%for(Category  category : categoryList){ %>
+            <div><a href="product_list.jsp?Cg_no=<%=category.getCg_no()%>">
+             <input type="button" checked value="<%=category.getCg_name() %>"/></a></div>
+			<% } %>
+          </div>
+        </div>
+	</aside>
             <li><a href="#">지원</a></li>
             <li><a href="#">이벤트</a></li>
             <li><a href="#">고객센터</a></li>

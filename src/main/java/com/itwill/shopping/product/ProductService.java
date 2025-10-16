@@ -5,6 +5,7 @@ package com.itwill.shopping.product;
  * - Dao를 이용해서 데이타베이스를 조작작업(CRUD)하는 클래스
  */
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductService {
@@ -24,6 +25,12 @@ public class ProductService {
 	 */
 	public Product productDetail(int p_no) throws Exception{
 		return productDao.findByPrimaryKey(p_no);
+	}
+	
+	public List<Product> findbyFK(int cg_no) throws Exception{
+		List<Product> productCategoryList = new ArrayList<Product>();
+		productCategoryList = productDao.findbyFK(cg_no);
+		return productCategoryList;
 	}
 	
 }

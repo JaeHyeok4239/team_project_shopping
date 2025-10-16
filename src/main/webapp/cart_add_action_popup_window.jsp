@@ -18,6 +18,9 @@
 	String p_noStr=request.getParameter("p_no");
 	CartService cartService=new CartService();
 	cartService.addCart(sUserId,Integer.parseInt(p_noStr),Integer.parseInt(cart_qtyStr));
+
+
+
 %>
 
 <!DOCTYPE html>
