@@ -1,0 +1,187 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #121212; /* 아주 어두운 배경 */
+    color: #e0e0e0; /* 밝은 회색 텍스트 */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 헤더 */
+.main-header {
+    background-color: #1e1e1e; /* 헤더도 어둡게 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4); /* 어두운 그림자 */
+    padding: 1rem 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #90CAF9; /* 다크 모드에 어울리는 밝은 파란색 로고 */
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+.nav-links a,
+.user-actions a {
+    color: #a0a0a0; /* 메뉴 링크는 약간 흐린 색으로 */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.user-actions a:hover {
+    color: #BB86FC; /* 호버 시 강조되는 보라색 */
+}
+
+.user-actions a {
+    margin-left: 1.5rem;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* 히어로 섹션 */
+.hero-section {
+    background: linear-gradient(135deg, #2a2a2a, #4a4a4a); /* 어두운 그라데이션 */
+    color: #f0f0f0; /* 밝은 텍스트 */
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 10px;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5); /* 진한 그림자 */
+}
+
+.hero-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #61DAFB; /* 시원한 아쿠아 블루 계열 제목 */
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #cccccc; /* 보조 설명은 밝은 회색 */
+}
+
+.btn-shop-now {
+    display: inline-block;
+    background-color: #BB86FC; /* 다크 모드에서 빛나는 보라색 버튼 */
+    color: #121212; /* 버튼 안의 글자는 어둡게 */
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.btn-shop-now:hover {
+    background-color: #9c27b0; /* 호버 시 약간 어두워지는 보라색 */
+}
+
+/* 제품 그리드 */
+.product-grid h3 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: #61DAFB; /* 강조되는 아쿠아 블루 */
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 반응형 그리드 */
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: #2a2a2a; /* 카드 배경도 어둡게 */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* 카드의 그림자 */
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5); /* 호버 시 그림자 강조 */
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.product-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #f0f0f0; /* 카드 제목은 밝게 */
+}
+
+.product-card .price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #BB86FC; /* 가격은 강조되는 보라색으로 */
+    margin-bottom: 1rem;
+}
+
+.btn-add-cart {
+    display: inline-block;
+    background-color: #BB86FC; /* '담기' 버튼도 보라색 */
+    color: #121212; /* 버튼 글씨는 어둡게 */
+    padding: 0.6rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-add-cart:hover {
+    background-color: #9c27b0; /* 호버 시 약간 어두워지는 보라색 */
+}
+
+/* 푸터 */
+.main-footer {
+    background-color: #1e1e1e; /* 푸터도 어둡게 */
+    color: #a0a0a0; /* 푸터 텍스트는 약간 흐린 색 */
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+}
