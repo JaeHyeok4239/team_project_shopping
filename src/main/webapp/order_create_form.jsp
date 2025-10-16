@@ -185,8 +185,8 @@ form > table tr td{
 									</tr>
 									<tr>
 										<td width=112 height=26 align=left bgcolor="ffffff" class=t1>&nbsp;&nbsp;주소</td>
-										<td width=456 height=26 align=left bgcolor="ffffff" class=t1><input type="text" name="address" style="width:300px;margin-left:5px"></td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1></td>
+										<td width=456 height=26 align=left bgcolor="ffffff" class=t1><input type="text" name="address" style="width:300px;margin-left:5px"><input type="button" onclick="sample4_execDaumPostcode()" value="우편번호 찾기"></td>
+										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>	</td>
 									</tr>
 								</table>
 								<br />
