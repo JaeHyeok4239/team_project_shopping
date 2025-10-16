@@ -13,20 +13,20 @@ public interface CartDao {
 	 * cart insert(cart)
 	 */
 
-	int insert(String sUserId, int p_no, int cart_qty) throws Exception;
+	int insert(String sUserId, int p_no, int c_qty) throws Exception;
 	//int insert(Cart cart) throws Exception;
 
 	/*
 	 * cart add update(상품에서카트추가시update)
 	 */
-	int updateByProductNo(String sUserId, int p_no, int cart_qty) throws Exception;
+	int updateByProductNo(String sUserId, int p_no, int c_qty) throws Exception;
 
 	//int updateByProductNo(Cart cart) throws Exception;
 
 	/*
 	 * cart update(카트리스트에서 수정)
 	 */
-	int updateByCartNo(int cart_no, int cart_qty) throws Exception;
+	int updateByCartNo(int c_no, int c_qty) throws Exception;
 
 	//int updateByCartNo(Cart cart) throws Exception;
 
@@ -38,12 +38,12 @@ public interface CartDao {
 	/*
 	 * cart pk delete
 	 */
-	int deleteByCartNo(int cart_no) throws Exception;
+	int deleteByCartNo(int c_no) throws Exception;
 	/*
 	 * cart  delete
 	 */
 	int deleteByUserId(String sUserId) throws Exception;
 
-	Cart findByCartNo(int cart_no) throws Exception;
+	Cart findByCartNo(int c_no) throws Exception;
 
 }

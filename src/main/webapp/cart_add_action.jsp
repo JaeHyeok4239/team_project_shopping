@@ -1,7 +1,7 @@
 <%@page import="com.itwill.shopping.cart.CartService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@include file="login_check.jspf"%>       
+<%@include file="login_check.jsp"%>       
 <%
        if(request.getMethod().equalsIgnoreCase("GET")){
        		response.sendRedirect("product_list.jsp");
@@ -12,8 +12,7 @@
        	2.장바구니에 제품을담고 cart_view.jsp로redirection
        	*/
        	try{
-       	String cart_qtyStr=request.getParameter("c_qty");
-       	String cart_qty2Str=request.getParameter("c_qty");
+       	String cart_qtyStr=request.getParameter("cart_qty");
        	String p_noStr=request.getParameter("p_no");
        	CartService cartService=new CartService();
        	cartService.addCart(sUserId,Integer.parseInt(p_noStr),Integer.parseInt(cart_qtyStr));
