@@ -15,10 +15,10 @@ public interface UserMapper {
 	@Insert("insert into userinfo(user_id, password, name, birth, phone_no, gender) values(#{user_id},#{password},#{name}, #{birth}, #{phone_no}, #{gender})")
 	public int insert(User user);
 
-	@Update("update  userinfo set password=#{password}, name=#{name}, #{phone_no}, gender=#{gender} where userid=#{user_id}")
+	@Update("update  userinfo set password=#{password}, name=#{name}, birth=#{birth}, phone_no=#{phone_no}, gender=#{gender} where user_id=#{user_id}")
 	public int update(User user);
 
-	@Delete("delete userinfo where userid=#{user_id}")
+	@Delete("delete userinfo where user_id=#{user_id}")
 	public int delete(String userId) throws Exception;
 
 	@Select("select user_id, password, name, birth, phone_no, gender from userinfo where user_id=#{user_id}")

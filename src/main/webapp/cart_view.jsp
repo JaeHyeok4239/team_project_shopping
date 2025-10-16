@@ -5,11 +5,9 @@
 <%@page import="com.itwill.shopping.cart.CartService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-    <%@include file="login_check.jspf"%>        
-    
+<%@include file="login_check.jsp" %>
 
 <%
-		
       CartService cartService=new CartService();
       List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
 %>    
@@ -92,6 +90,8 @@
 											 >강아지 이름</font></td>
 										<td width=112 height=25 align="center" bgcolor="E6ECDE" class=t1><font
 											 >수 량</font></td>
+										<td width=50 height=25 align="center" bgcolor="E6ECDE" class=t1><font
+											 >옵 션</font></td>	 
 										<td width=146 height=25 align="center" bgcolor="E6ECDE" class=t1><font
 											 >가 격</font></td>
 										<td width=50 height=25 align="center" bgcolor="E6ECDE" class=t1><font
@@ -120,7 +120,7 @@
 									<%}%>
 									<!-- cart item end -->
 									<tr>
-										<td width=640 colspan=6 height=26 class=t1 bgcolor="ffffff">
+										<td width=640 colspan=7 height=26 class=t1 bgcolor="ffffff">
 											<p align=right>
 												<br/>
 												<span id="tot_order_price" style="color: red">총주문금액 : <%=new DecimalFormat("#,##0").format(tot_price)%>원</span>

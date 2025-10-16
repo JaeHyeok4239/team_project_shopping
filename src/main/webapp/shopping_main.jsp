@@ -234,7 +234,7 @@
     <nav>
         <ul>
             <li><a href="#">홈</a></li>
-            <li><a href="#">제품</a></li>
+            <li><a href="product_list.jsp">제품</a></li>
             <li><a href="#">지원</a></li>
             <li><a href="#">이벤트</a></li>
             <li><a href="#">고객센터</a></li>

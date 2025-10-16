@@ -27,8 +27,9 @@ if(fuser==null)fuser = new User("","","","","","");
 <head>
 <title>사용자 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/user.css" type="text/css">
+   <link rel="stylesheet" href="css/register_style.css">
+    <!-- 로그인 페이지처럼 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <style type="text/css" media="screen">
 </style>
 <script type="text/javascript">
@@ -82,118 +83,52 @@ if(fuser==null)fuser = new User("","","","","","");
 	function userMain() {
 		location.href='user_main.jsp';
 	}
+	
+	function openIdCheck(){
+		
+		let idCheckWindow = window.open("user_id_check_form.jsp","checkForm","width=430,height=200,resizable = no,location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+	}
 </script>
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	<!-- container start-->
-	<div id="container">
-		<!-- header start -->
-		<div id="header">
-
-		</div>
-		<!-- header end -->
-		<!-- navigation start-->
-		<div id="navigation">
-
-		</div>
-		<!-- navigation end-->
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table width=0 border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td>
-							<!--contents--> <br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>사용자 관리
-											- 회원 가입</b></td>
-								</tr>
-							</table> 
-							<!-- write Form  -->
-							<form name="f">
-								<table border="0" cellpadding="0" cellspacing="1" width="590"
-									bgcolor="BBBBBB">
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
-											아이디</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="user_id"
-											value="<%=fuser.getUser_id()%>">&nbsp;&nbsp;<font color="red"><%=msg %></font>
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="password" style="width: 150px" name="password"
-											value="<%=fuser.getPassword()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호
-											확인</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="password" style="width: 150px" name="password2"
-											value="<%=fuser.getPassword()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">이름</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="name"
-											value="<%=fuser.getName()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">생년월일</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="birth"
-											value="<%=fuser.getBirth()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">전화번호</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="phone_no"
-											value="<%=fuser.getPhone_no()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">
-											성별</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<input type="text" style="width: 150px" name="gender"
-											value="<%=fuser.getGender()%>">
-										</td>
-									</tr>
-								</table>
-							</form> <br />
-
-							<table border=0 cellpadding=0 cellspacing=1>
-								<tr>
-									<td align=center>
-									<input type="button" value="회원 가입" onclick="userCreate();"> &nbsp; 
-									<input type="button" value="메인" onClick="userMain()">
-									</td>
-								</tr>
-							</table>
-
-						</td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		<div id="footer">
-
-		</div>
-	</div>
-	<!--container end-->
+<body>
+    <div class="register-container">
+        <h2 class="register-title">회원가입</h2>
+        <form class="register-form" name="f">
+            <div class="input-group">
+                <label for="username">아이디</label>
+                <input type="text"  onclick="openIdCheck();" style="width: 150px" name="user_id" value="" readonly="readonly">&nbsp;&nbsp;
+				<input type="button"  onclick="openIdCheck();" value="아이디중복검사">
+				<font color="red"><%=msg%></font>
+            </div>
+            <div class="input-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요 (8자 이상)" value="<%=fuser.getPassword()%>">
+            </div>
+            <div class="input-group">
+                <label for="password2">비밀번호 확인</label>
+                <input type="password" id="password2" name="password2" placeholder="비밀번호를 다시 입력하세요" value="<%=fuser.getPassword()%>">
+            </div>
+            <div class="input-group">
+                <label for="name">이름</label>
+                <input type="text" id="name" name="name" placeholder="이름을 입력하세요" value="<%=fuser.getName()%>">
+            </div>
+            <div class="input-group">
+                <label for="birth">생년월일</label>
+                <input type="text" id="birth" name="birth" placeholder="생년월일을 입력하세요" value="<%=fuser.getBirth()%>">
+            </div>
+            <div class="input-group">
+                <label for="birth">전화번호</label>
+                <input type="text" id="phone_no" name="phone_no" placeholder="전화번호를 입력하세요" value="<%=fuser.getPhone_no()%>">
+            </div>
+            <div class="input-group">
+                <label for="gender">성별</label>
+                <input type="text" id="gender" name="gender" placeholder="성별을 입력하세요" value="<%=fuser.getGender()%>">
+            </div>
+            <input type="button" class="register-button" value="가입하기" onClick="userCreate();">
+        </form>
+        <div class="login-link">
+            이미 계정이 있으신가요? <a href="user_login_form.jsp" class="go-to-login">로그인</a>
+        </div>
+    </div>
 </body>
 </html>
