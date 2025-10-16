@@ -7,11 +7,22 @@
     pageEncoding="UTF-8"%>
 <%@include file="login_check.jspf"%>
 <%
+<<<<<<< HEAD
  
 
-	//String sUserId="gamer22";
+String sUserId = (String)session.getAttribute("sUserId");
+if (sUserId == null) {
+    // 로그인하지 않은 경우 로그인 페이지로 이동
+    response.sendRedirect("user_login_form.jsp");
+    return;
+}
     CartService cartService=new CartService();
     List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
+=======
+		String sUserId="gamer22";
+      CartService cartService=new CartService();
+      List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 %>    
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">

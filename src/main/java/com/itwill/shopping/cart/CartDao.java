@@ -1,53 +1,49 @@
 package com.itwill.shopping.cart;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface CartDao {
 
-    /**
-     * (userId, productNo) 레코드 존재 여부
-     * @return true(존재), false(없음)
-     */
-    boolean existsByUserIdAndProductNo(String user_id, int p_no);
+	/*
+	 * cart제품 존재여부
+	 */
+	int countByProductNo(String sUserId, int p_no) throws Exception;
 
-    /**
-     * 행 추가(신규 담기)
-     * @return 영향 행 수 (보통 1)
-     */
-    int insert(String user_id, int p_no, int c_qty);
+	/*
+	 * cart insert(cart)
+	 */
 
-    /**
-     * 수량 가산 (상품 상세에서 "추가" 의미라면)
-     * @return 영향 행 수 (보통 1)
-     */
-    int increaseQtyByProductNo(String user_id, int p_no, int c_qty);
+	int insert(String sUserId, int p_no, int cart_qty) throws Exception;
+	//int insert(Cart cart) throws Exception;
 
-    /**
-     * 수량 설정 (카트 화면에서 직접 수량 입력/수정 시)
-     * @return 영향 행 수 (보통 1)
-     */
-    int updateQtyByCartNo(int c_no, int c_qty);
+	/*
+	 * cart add update(상품에서카트추가시update)
+	 */
+	int updateByProductNo(String sUserId, int p_no, int cart_qty) throws Exception;
 
-    /**
-     * 사용자 장바구니 목록 (정렬 기준: cartNo ASC)
-     */
-    List<Cart> findByUserId(String user_id);
+	//int updateByProductNo(Cart cart) throws Exception;
 
-    /**
-     * PK로 단건 조회
-     */
-    Optional<Cart> findByCartNo(int c_no);
+	/*
+	 * cart update(카트리스트에서 수정)
+	 */
+	int updateByCartNo(int cart_no, int cart_qty) throws Exception;
 
-    /**
-     * 단품 삭제
-     */
-    int deleteByCartNo(int c_no);
+	//int updateByCartNo(Cart cart) throws Exception;
 
-    /**
-     * 사용자 장바구니 비우기
-     */
-    int deleteByUserId(String user_id);
+	/*
+	 * cart list
+	 */
+	List<Cart> findByUserId(String userId) throws Exception;
 
-	int countByProductNo(String sUserId, int p_no);
+	/*
+	 * cart pk delete
+	 */
+	int deleteByCartNo(int cart_no) throws Exception;
+	/*
+	 * cart  delete
+	 */
+	int deleteByUserId(String sUserId) throws Exception;
+
+	Cart findByCartNo(int cart_no) throws Exception;
+
 }
