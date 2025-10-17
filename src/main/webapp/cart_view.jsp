@@ -220,10 +220,9 @@
             <% } %>
             </tbody>
         </table>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
+
   <main class="wrap">
     <!-- 페이지 헤더 -->
     <section class="page-head">
@@ -237,15 +236,14 @@
         <button type="button" class="btn btn-danger" onclick="clearCart()">비우기</button>
       </div>
     </section>
-=======
-<<<<<<< HEAD
-=======
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
+
+
+
+
         <div class="totals">
             총 주문 금액: <%=new DecimalFormat("#,##0").format(tot_price)%> 원
         </div>
-<<<<<<< HEAD
-=======
+
 			<!-- include_content.jsp start-->
 			<div id="content">
 				<table border=0 cellpadding=0 cellspacing=0>
