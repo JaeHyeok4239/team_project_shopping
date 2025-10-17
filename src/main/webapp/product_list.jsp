@@ -1,3 +1,5 @@
+<%@page import="com.itwill.shopping.review.Review"%>
+<%@page import="com.itwill.shopping.review.ReviewService"%>
 <%@page import="com.itwill.shopping.category.Category"%>
 <%@page import="java.util.List"%>
 <%@page import="java.text.DecimalFormat"%>
@@ -16,6 +18,10 @@ String cg_no1=request.getParameter("Cg_no");
 List<Product> productList = productService.productList();
 List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
 
+ReviewService reviewService = new ReviewService();
+List<Review> reviewList = reviewService.reviewList();
+
+
 
 
 
@@ -29,7 +35,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sony Store</title>
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
-  <link rel="stylesheet" href="css/sony_camera.css" type="text/css">
+  <link rel="stylesheet" href="css/product_list.css" type="text/css">
   <link rel="stylesheet" href="css/main.css">
  	
 </head>
@@ -37,10 +43,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
 <body>
 <jsp:include page="header.jsp" />
   <div class="container">
-  
     <div class="layout">
-
-
       <main>
         <section class="products" id="productGrid">
           <!-- 반복되는 카드: 실제로는 서버/JS로 동적 생성 -->
@@ -70,9 +73,14 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
 
         <div class="space"></div>
        
+       
+       
+       
       </main>
     </div>
   </div>
+
+<jsp:include page="footer.jsp" />
 
 </body>
 </html>

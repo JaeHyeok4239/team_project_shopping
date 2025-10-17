@@ -3,6 +3,7 @@ package com.itwill.shopping.mapper;
 import java.util.List;
 
 import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import com.itwill.shopping.review.Review;
@@ -23,7 +24,8 @@ public interface ReviewMapper {
 	
 	
 	
-	public List<Review> selectByProductNo(int p_no);
+	@Select("select * from review where p_no = #{p_no} ")
+	public List<Review> selectByProductNo(@Param("p_no") int p_no);
 	
 	
 	
