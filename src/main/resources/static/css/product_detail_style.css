@@ -116,6 +116,7 @@ ul {
 
 .thumbnail {
 
+
 	background: #fff;
 
     width:100%;
@@ -287,16 +288,25 @@ ul {
 
 }
 .images_box_detail {
+
 	 width: -webkit-fill-available;
 	 margin: 0 auto;
 	 
 	
 }
 .images_box_detail img{
-	 width: 100%;
-	 width: -webkit-fill-available;
+
+
+   width: -webkit-fill-available;
     margin: 0 auto;
     
+   
+}
+
+
+
+.images_box_detail img{
+    width: 100%;
    
 }
 

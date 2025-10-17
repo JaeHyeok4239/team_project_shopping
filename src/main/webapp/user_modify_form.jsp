@@ -6,10 +6,6 @@
 <%@ include file="login_check.jsp" %>  
 
 <%
-<<<<<<< HEAD
-
-=======
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 	UserService userService=new UserService();
 	User user=userService.findUser(sUserId);
 %>    
@@ -124,6 +120,6 @@
 		
 	</div>
 	<!--container end-->
-	<jsp:include page="footer.jsp" />
+	
 </body>
 </html>

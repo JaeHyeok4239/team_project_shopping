@@ -165,19 +165,16 @@ for (Review r : reviews) {
 
 <jsp:include page="header.jsp" />
   
-<<<<<<< HEAD
 	<form name="product_detail_form">
 		<input type="hidden" name="p_no" value="<%=product.getP_no()%>">
 		<input type="hidden" name="p_qty" value="1"> <input
 			type="hidden" name="buyType" value="direct">
 	</form>
-=======
    <form name="product_detail_form">
       <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
       <input type="hidden" name="p_qty" value="1"> <input
          type="hidden" name="buyType" value="direct">
    </form>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
     <main class="main-content">
         <div class="product-detail-wrapper">
             <div class="product-image-gallery">
