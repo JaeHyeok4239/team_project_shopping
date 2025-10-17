@@ -6,10 +6,6 @@
 <%@ include file="login_check.jsp" %>
 
 <%
-	if(request.getMethod().equalsIgnoreCase("GET")){
-		response.sendRedirect("shopping_main.jsp");
-		return;
-	}
 	UserService userService=new UserService();
 	User user=userService.findUser(sUserId);
 %>    
