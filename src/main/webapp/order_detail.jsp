@@ -17,7 +17,7 @@
     OrderService orderService=new OrderService();
     Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
     if(order==null) {
-        response.sendRedirect("product_list.jsp");
+        response.sendRedirect("product_list.jsp?Cg_no=1");
         return;
     }
 %>     
@@ -26,10 +26,12 @@
 <head>
 <meta charset="UTF-8" />
 <title>쇼핑몰 관리 - 주문 상세 내역</title>
+<link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/dark_order_detail.css" />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <main class="main-content">
         <h2 class="page-title">주문 상세 내역</h2>
         <form name="f" method="post" action="order_delete_action.jsp">
@@ -83,7 +85,7 @@
                     </div>
                     <div class="info-row address-row">
                         <span class="label">주소</span>
-                        <span class="value"><%=order.getO_address()%></span>
+                        <span class="value"><%=order.getO_address() %></span>
                     </div>
                 </section>
 
@@ -97,21 +99,16 @@
                 </section>
 
                 <!-- 삭제 버튼 -->
-                <div class="order-action-btns">
-                    <button type="submit" class="btn btn-delete">주문 삭제</button>
-                </div>
-            </div>
-        </form>
-
-        <!-- 하단 네비게이션 버튼 -->
-        <div class="order-status-actions">
-            <a href="order_list.jsp" class="btn btn-secondary">주문 목록</a>
-            <a href="product_list.jsp?Cg_no=1" class="btn btn-primary">계속 쇼핑하기</a>
-        </div>
+                <div class="order-buttons">
+    <form name="f" method="post" action="order_delete_action.jsp" style="display: inline;">
+        <input type="hidden" name="o_no" value="<%=order.getO_no()%>" />
+        <button type="submit" class="btn btn-delete">주문 삭제</button>
+    </form>
+    
+    <a href="order_list.jsp" class="btn btn-secondary">주문 목록</a>
+    <a href="product_list.jsp?Cg_no=1" class="btn btn-primary">계속 쇼핑하기</a>
+</div>
     </main>
-
-    <footer class="main-footer">
-        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
-    </footer>
+<jsp:include page="footer.jsp" />
 </body>
 </html>

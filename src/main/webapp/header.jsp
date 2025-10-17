@@ -12,7 +12,7 @@
     <div class="logo"><a href="shopping_main.jsp"><img width="88px" height="65px" src="https://store.sony.co.kr/static/media/logo.cae2c042.svg" border="0"></a></div>
     <nav>
         <ul>
-            <li><a href="shopping_main.jsp">홈</a></li>
+            <li><a href="<%=request.getContextPath()%>/shopping_main.jsp">홈</a></li>
 
             <!-- ▼ 제품 드롭다운 -->
             <li class="dropdown">
@@ -27,14 +27,27 @@
                     <% } %>
                 </ul>
             </li>
-            <li><a href="#">고객게시판</a></li>
+            <li><a href="board_list.jsp">고객게시판</a></li>
         </ul>
    	
     </nav>
     	<div class="login_cart">
    			<ul>
-   			<li><a href="user_login_form.jsp">로그인</a></li>
-   			<li><a href="cart_view.jsp">장바구니</a></li>
+   			<%
+   				String sUserId = (String)session.getAttribute("sUserId");
+   				if(sUserId == null) {
+   			%>
+   					<li><a href="<%=request.getContextPath()%>/user_login_form.jsp">로그인</a></li>
+   			<%
+   				} else {
+   			%>
+   					<li><a href="<%=request.getContextPath()%>/user_modify_form.jsp">내정보</a></li>
+   					<li><a href="<%=request.getContextPath()%>/user_logout_action.jsp">로그아웃</a></li>
+   			<%
+   				}
+   			%>
+   					<li><a href="<%=request.getContextPath()%>/cart_view.jsp">장바구니</a></li>
+   			
    			</ul>		
    		</div>
 

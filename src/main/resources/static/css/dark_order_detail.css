@@ -70,6 +70,17 @@ a:hover {
     color: #4caf50; /* 녹색: 배송 완료 */
 }
 
+.order-buttons {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+.order-buttons form {
+    margin: 0;
+}
 /* 상품 목록 */
 .product-list {
     background-color: #292929;

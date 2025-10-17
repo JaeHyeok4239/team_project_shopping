@@ -94,6 +94,7 @@ if (product == null) {
 		<!-- navigation start-->
 		<div id="navigation">
 
+
 		</div>
 		<!-- navigation end-->
 		<!-- wrapper start -->
@@ -168,6 +169,51 @@ if (product == null) {
 							</table> <!-- 
 							</form>
 							-->
+
+                <div class="product-options">
+                    <div class="option-group">
+                        <label for="color-select">색상:</label>
+                        <select id="color-select">
+                            <option value="black">블랙</option>
+                            <option value="silver">실버</option>
+                            <option value="gold">골드</option>
+                        </select>
+                    </div>
+                    <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">                    
+                    <div class="option-group">
+                        <label for="quantity-input">수량:</label>
+                  <select name="cart_qty">
+                     <option value="1">1
+                     <option value="2">2
+                     <option value="3">3
+                     <option value="4">4
+                     <option value="5">5
+                     <option value="6">6
+                     <option value="7">7 
+                     <option value="8">8
+                     <option value="9">9
+                     <option value="10">10
+                  </select>                          
+                    </div>
+                </div>
+				<div class="action-buttons">
+					<input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
+				    <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+				    
+				    <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
+				    
+				    <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
+				</div>
+                
+            </form>
+                <div class="product-description">
+                    <h3>상품 상세 설명</h3>
+                    <p><%=product.getP_desc()%> </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
 
 
 							<table border="0" cellpadding="0" cellspacing="1">
