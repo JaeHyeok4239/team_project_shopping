@@ -1,12 +1,17 @@
 <%@page import="java.util.List"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.itwill.shopping.product.Product"%>
+<%@page import="com.itwill.shopping.category.CategoryService"%>
+<%@page import="com.itwill.shopping.category.Category"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <%
 ProductService productService = new ProductService();
 List<Product> productList = productService.productList();
+
+CategoryService categoryService = new CategoryService();
+List<Category> categoryList = categoryService.categoryList();
 
 %>
 <!DOCTYPE html>
@@ -30,18 +35,14 @@ List<Product> productList = productService.productList();
 </section>
 
 <section class="categories">
-    <div class="category-card" onclick="location.href='product_list.jsp?Cg_no=2'">
-        <img src="images/헤드셋2.png" alt="헤드폰">
-        <h3>헤드폰 & 이어폰</h3>
-    </div>
-    <div class="category-card" onclick="location.href='product_list.jsp?Cg_no=3'">
-        <img src="images/카메라2.png" alt="카메라">
-        <h3>카메라 & 액세서리</h3>
-    </div>
-    <div class="category-card" onclick="location.href='product_list.jsp?Cg_no=4'">
-        <img src="images/TV2.png" alt="TV">
-        <h3>오디오</h3>
-    </div>
+	<% for (Category category : categoryList) { %>
+    	<div class="category-card" onclick="location.href='<%=request.getContextPath()%>/product_list.jsp?category.getCg_no()%>'">
+        	<img src="images/헤드셋2.png" alt="<%=category.getCg_name() %>">
+        	<h3><%=category.getCg_name() %></h3>
+    	</div>
+   
+    <% } %>
+    
 </section>
 
 <section class="products-section">
