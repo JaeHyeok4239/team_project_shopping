@@ -45,90 +45,69 @@ BoardListPageMakerDto boardListPage
 <head>
 <title>게시판</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css"> 
+<link rel=stylesheet href="css/board_list.css" type="text/css"> 
 <script type="text/javascript">
 	function boardCreate() {
 		location.href = "board_write.jsp";
 	}
 </script>
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	<!-- container start-->
-	<div id="container">
-		
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
-			<!-- include_content.jsp start-->
+<body>
+    <!-- container start -->
+    <div class="container">
+        
+        <!-- wrapper start -->
+        <div class="wrapper">
+            <!-- content start -->
+            <div class="content">
+                <div class="board-info">
+                    <b>게시판 리스트</b>
+                    <div class="board-stats">
+                        ♠ 총 <span class="count"><%=boardListPage.pageMaker.getTotCount()%></span> 건 | 현재페이지 <span class="current-page"><%=boardListPage.pageMaker.getCurPage()%></span> / <span class="total-pages"><%=boardListPage.pageMaker.getTotPage()%></span>
+                    </div>
+                </div>
 
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp; <b>게시판-리스트</b>
-									</td>
-								</tr>
-								<tr bgcolor="#FFFFFF">
-									<td height="20" class="t1" align="right" valign="bottom">♠
-										총 <font color="#FF0000"><%=boardListPage.pageMaker.getTotCount()%></font>
-										건 | 현재페이지( <font color="#FF0000"><%=boardListPage.pageMaker.getCurPage()%></font>
-										/ <font color="#0000FF"><%=boardListPage.pageMaker.getTotPage()%></font>
-										)
-									</td>
-								</tr>
-							</table>  <!-- list -->
-							<form name="f" method="post" action="">
-								<table border="0" cellpadding="0" cellspacing="1" width="590"
-									bgcolor="BBBBBB">
+                <!-- 게시물 목록 -->
+                <table class="board-table">
+<%
+	if(boardListPage.itemList.size()==0){
+%>
+                        <tr>
+                            <td colspan='3'>게시물이 없습니다</td>
+                        </tr>
+<%		
+	}
+	else{
+%>
+                    <thead>
+                        <tr>
+                            <th>제목</th>
+                            <th>글쓴이</th>
+                            <th>작성일</th>
+                            <th>조회수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<%
+	for (Board board : boardListPage.itemList) {
+%>                    
+                        <tr>
+                            <td><a href='board_view.jsp?boardno=<%=board.getBoardNo()%>&pageno=<%=boardListPage.pageMaker.getCurPage()%>'>
+								<%=this.getTitleString(board)%></a></td>
+                            <td><%=board.getWriter()%></td>
+                            <td><%=board.getRegDate().toString().substring(0, 10)%></td>
+                            <td><%=board.getReadCount()%></td>
+                        </tr>
+<%
+	}
+	}
+%>                        
+                        <!-- 추가 게시물 -->
+                    </tbody>
+                </table>
 
-									<tr>
-										<td width=280 align=center bgcolor="E6ECDE">제목</td>
-										<td width=120 align=center bgcolor="E6ECDE">글쓴이</td>
-										<td width=120 align=center bgcolor="E6ECDE">글쓴날</td>
-										<td width=70 align=center bgcolor="E6ECDE">본횟수</td>
-									</tr>
-									<%
-										for (Board board : boardListPage.itemList) {
-									%>
-									<tr>
-										<td width=280 bgcolor="ffffff" style="padding-left: 10px" align="left">
-										<a href='board_view.jsp?boardno=<%=board.getBoardNo()%>&pageno=<%=boardListPage.pageMaker.getCurPage()%>'>
-										<%=this.getTitleString(board)%>
-										</a>
-										</td>
-										<td width=120 align=center bgcolor="ffffff"><%=board.getWriter()%>
-										</td>
-										<td width=120 bgcolor="ffffff" style="padding-left: 10px" align="left">
-											<%=board.getRegDate().toString().substring(0, 10)%>
-										</td>
-										<td width=70 align=center bgcolor="ffffff" align="left"><%=board.getReadCount()%>
-										</td>
-									</tr>
-									<!-- 
-									<tr>
-										<td width=280 bgcolor="ffffff" style="padding-left: 10"><a
-											href='board_view.jsp?boardno=532&pageno=6'>게시판타이틀514</a></td>
-										<td width=120 align=center bgcolor="ffffff">김경호514</td>
-										<td width=120 bgcolor="ffffff" style="padding-left: 10">2014-12-23
-										</td>
-										<td width=70 align=center bgcolor="ffffff">0</td>
-									</tr>
-									 -->
-									<%
-										}
-									%>
-								</table>
-								<!-- /list -->
-							</form> 
-						
-							<table border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align="center">
+                <!-- 페이지네이션 -->
+                <div class="pagination">
 							     		 <%if(boardListPage.pageMaker.getCurBlock() > 1) {%>    
 											<a href="./board_list.jsp?pageno=<%=boardListPage.pageMaker.getPrevGroupStartPage()%>">◀◀</a>&nbsp;
 										 <%}%>
@@ -141,9 +120,9 @@ BoardListPageMakerDto boardListPage
 											for (int i = boardListPage.pageMaker.getBlockBegin(); i <= boardListPage.pageMaker.getBlockEnd(); i++) {
 										 	if (boardListPage.pageMaker.getCurPage() == i) {
 										%>
-										 <font color='red'><strong><%=i%></strong></font>&nbsp;
+										 <span class="current-page"><%= i %></span>&nbsp;
 										<%} else {%>
-										<a href="./board_list.jsp?pageno=<%=i%>"><strong><%=i%></strong></a>&nbsp;
+										<a href="./board_list.jsp?pageno=<%=i%>"> <%= i %></a>&nbsp;
 										<%
 										   }
 										  }%>
@@ -154,26 +133,18 @@ BoardListPageMakerDto boardListPage
 										 <%}%>
 										 <%if(boardListPage.pageMaker.getTotBlock() > boardListPage.pageMaker.getCurBlock()){%>
 										  <a href="./board_list.jsp?pageno=<%=boardListPage.pageMaker.getNextGroupStartPage()%>">▶▶&nbsp;</a>
-										 <%}%>
-										
-									</td>
-								</tr>
-							</table> <!-- button -->
-							<table border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align="right"><input type="button" value="게시물 생성"
-										onclick="boardCreate();" /></td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
+										 <%}%>                
+                </div>
+                <!-- 게시물 생성 버튼 -->
+                <div class="board-create-btn">
+                    <button onclick="boardCreate();">게시물 생성</button>
+                </div>
+            </div>
+            <!-- content end -->
+        </div>
+        <!-- wrapper end -->
 
-	</div>
-	<!--container end-->
+    </div>
+    <!-- container end -->
 </body>
 </html>
