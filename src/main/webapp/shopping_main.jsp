@@ -52,14 +52,14 @@
             </div>
         </div>
         <div class="product-card" onclick="location.href='#'">
-            <img src="https://cdn.sony.com/image/sony-bravia-tv.jpg" alt="BRAVIA TV">
+            <img src="images/TV1.jpg" alt="BRAVIA TV">
             <div class="product-info">
                 <div class="product-title">BRAVIA 4K 스마트 TV</div>
                 <div class="product-price">₩1,500,000</div>
             </div>
         </div>
         <div class="product-card" onclick="location.href='#'">
-            <img src="https://cdn.sony.com/image/sony-playstation5.jpg" alt="PlayStation 5">
+            <img src="images/플스5.png" alt="PlayStation 5">
             <div class="product-info">
                 <div class="product-title">PlayStation 5 콘솔</div>
                 <div class="product-price">₩650,000</div>
