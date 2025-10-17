@@ -60,6 +60,6 @@ public interface CartMapper {
 	
 	@ResultMap("cartResultMap")
 	@Select("select * from cart c join product p on c.p_no=p.p_no where c_no=#{c_no}")
-	Cart findByCartNo(@Param("c_no") int cart_no) throws Exception;
+	Cart findByCartNo(@Param("c_no") int c_no) throws Exception;
 
 }
