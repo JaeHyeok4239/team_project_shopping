@@ -90,7 +90,7 @@
 				<div id="msg" style="font-size: 7pt;margin:7px;text-align: left;color:red;font-weight: bold"><%=msg %></div>
 				<input id="useBtn"  type="button"  disabled="disabled" value="사용"  style="font-size: 7pt;" onclick="sendCheckValue()" >
 			<%} %>
-				<input id="cancelBtn" type="button" class = "register-button" value="취소"  style="font-size: 7pt" onclick="window.close();"> 
+				<input id="cancelBtn" type="button" value="취소"  style="font-size: 7pt" onclick="window.close();"> 
 		</div>
 	</div>
 </body>
