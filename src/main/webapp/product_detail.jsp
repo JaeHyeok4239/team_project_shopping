@@ -1,26 +1,26 @@
 <%@page import="com.itwill.shopping.product.Product"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+   pageEncoding="UTF-8"%>
 <%
 String p_noStr = request.getParameter("p_no");
 if (p_noStr == null || p_noStr.equals("")) {
-	response.sendRedirect("product_list.jsp");
-	return;
+   response.sendRedirect("product_list.jsp");
+   return;
 }
 boolean isLogin = false;
 if (session.getAttribute("sUserId") != null) {
-	isLogin = true;
+   isLogin = true;
 }
 
 ProductService productService = new ProductService();
 Product product = productService.productDetail(Integer.parseInt(p_noStr));
 if (product == null) {
-	out.println("<script>");
-	out.println("alert('매진된상품입니다.');");
-	out.println("location.href='product_list.jsp';");
-	out.println("</script>");
-	return;
+   out.println("<script>");
+   out.println("alert('매진된상품입니다.');");
+   out.println("location.href='product_list.jsp';");
+   out.println("</script>");
+   return;
 }
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -33,49 +33,49 @@ if (product == null) {
     <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <script type="text/javascript">
-	function add_cart(){
-		if (<%=!isLogin%>) {
-			alert('로그인 하세요');
-			location.href = 'user_login_form.jsp';
-			return false;
-		}
-		return true;
-	}
-	function add_cart_popup_window(){
-		if (<%=!isLogin%>) {
-			alert('로그인 하세요');
-			location.href = 'user_login_form.jsp';
-		} else {
-			
-			var left = Math.ceil(( window.screen.width)/5);
-			var top = Math.ceil(( window.screen.height)/3); 
-			console.log(left);
-			console.log(top);
-			var cartWin = window.open("about:blank","cartForm","width=260,height=130,top="+top+",left="+0+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
-			document.add_cart_form.action = 'cart_add_action_popup_window.jsp';
-			document.add_cart_form.target = 'cartForm';
-			document.add_cart_form.method = 'POST';
-			document.add_cart_form.submit();
-		}
-	}
-	/*
-	제품상세보기에서주문
-	*/
-	function order_create_form() {
-		if (<%=!isLogin%>) {
-			alert('로그인 하세요');
-			location.href = 'user_login_form.jsp';
-		} else {
-			document.product_detail_form.p_qty.value =
-			document.add_cart_form.cart_qty.options[document.add_cart_form.cart_qty.selectedIndex].text;
-			document.product_detail_form.method = 'POST';
-			document.product_detail_form.action = 'order_create_form.jsp';
-			document.product_detail_form.submit();
-		}
-	}
-	function productList() {
-		ocation.href = 'product_list.jsp?Cg_no=1';
-	}
+   function add_cart(){
+      if (<%=!isLogin%>) {
+         alert('로그인 하세요');
+         location.href = 'user_login_form.jsp';
+         return false;
+      }
+      return true;
+   }
+   function add_cart_popup_window(){
+      if (<%=!isLogin%>) {
+         alert('로그인 하세요');
+         location.href = 'user_login_form.jsp';
+      } else {
+         
+         var left = Math.ceil(( window.screen.width)/5);
+         var top = Math.ceil(( window.screen.height)/3); 
+         console.log(left);
+         console.log(top);
+         var cartWin = window.open("about:blank","cartForm","width=260,height=130,top="+top+",left="+0+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+         document.add_cart_form.action = 'cart_add_action_popup_window.jsp';
+         document.add_cart_form.target = 'cartForm';
+         document.add_cart_form.method = 'POST';
+         document.add_cart_form.submit();
+      }
+   }
+   /*
+   제품상세보기에서주문
+   */
+   function order_create_form() {
+      if (<%=!isLogin%>) {
+         alert('로그인 하세요');
+         location.href = 'user_login_form.jsp';
+      } else {
+         document.product_detail_form.p_qty.value =
+         document.add_cart_form.cart_qty.options[document.add_cart_form.cart_qty.selectedIndex].text;
+         document.product_detail_form.method = 'POST';
+         document.product_detail_form.action = 'order_create_form.jsp';
+         document.product_detail_form.submit();
+      }
+   }
+   function productList() {
+      location.href = 'product_list.jsp?Cg_no=1';
+   }
 </script>
 </head>
 <body>
@@ -93,11 +93,11 @@ if (product == null) {
             </div>
         </nav>
     </header>
-	<form name="product_detail_form">
-		<input type="hidden" name="p_no" value="<%=product.getP_no()%>">
-		<input type="hidden" name="p_qty" value="1"> <input
-			type="hidden" name="buyType" value="direct">
-	</form>
+   <form name="product_detail_form">
+      <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
+      <input type="hidden" name="p_qty" value="1"> <input
+         type="hidden" name="buyType" value="direct">
+   </form>
     <main class="main-content">
         <div class="product-detail-wrapper">
             <div class="product-image-gallery">
@@ -124,30 +124,30 @@ if (product == null) {
                     <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">                    
                     <div class="option-group">
                         <label for="quantity-input">수량:</label>
-						<select name="cart_qty">
-							<option value="1">1
-							<option value="2">2
-							<option value="3">3
-							<option value="4">4
-							<option value="5">5
-							<option value="6">6
-							<option value="7">7 
-							<option value="8">8
-							<option value="9">9
-							<option value="10">10
-						</select>                          
+                  <select name="cart_qty">
+                     <option value="1">1
+                     <option value="2">2
+                     <option value="3">3
+                     <option value="4">4
+                     <option value="5">5
+                     <option value="6">6
+                     <option value="7">7 
+                     <option value="8">8
+                     <option value="9">9
+                     <option value="10">10
+                  </select>                          
                     </div>
                 </div>
                 <div class="action-buttons">
-                   	<a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
-					<input type="hidden" name=p_no value="<%=product.getP_no()%>">					
-                  	<input type="button" value="주문하기[주문폼]"
-										onClick="order_create_form();">
+                              <a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
+               <input type="hidden" name=p_no value="<%=product.getP_no()%>">               
+                     <input type="button" value="주문하기[주문폼]"
+                              onClick="order_create_form();">
                     <input type="button" value="상품리스트" onClick="productList();">
               
                 </div>
                 
-				</form>
+            </form>
                 <div class="product-description">
                     <h3>상품 상세 설명</h3>
                     <p><%=product.getP_desc()%> </p>

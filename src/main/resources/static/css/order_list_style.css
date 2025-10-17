@@ -1,0 +1,288 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Montserrat', sans-serif;
+    background-color: #121212; /* 다크 모드 기본 배경색 */
+    color: #e0e0e0; /* 밝은 회색 텍스트 */
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 헤더 - 이전 페이지들과 통일 */
+.main-header {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    padding: 1rem 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #BB86FC; /* 시그니처 보라색 로고 */
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+.nav-links a,
+.user-actions a {
+    color: #a0a0a0;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.user-actions a:hover {
+    color: #BB86FC;
+}
+
+.user-actions a {
+    margin-left: 1.5rem;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    max-width: 900px; /* 주문 목록은 좀 더 넓게 */
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    text-align: center;
+    color: #61DAFB; /* 페이지 제목 강조색 */
+    margin-bottom: 3.5rem;
+    font-weight: 700;
+}
+
+.order-list-container {
+    background-color: #1a1a1a; /* 컨테이너 배경 */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 주문 카드 간 간격 */
+}
+
+.order-card {
+    background-color: #1e1e1e; /* 각 주문 카드 배경 */
+    border-radius: 10px;
+    padding: 1.8rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed #333333;
+    font-size: 0.95rem;
+    color: #cccccc;
+}
+
+.order-number {
+    font-weight: 500;
+    color: #BB86FC; /* 주문번호 강조 */
+}
+
+.order-details-summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap; /* 작은 화면에서 줄바꿈 */
+}
+
+.order-details-summary img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    flex-shrink: 0; /* 이미지 크기 유지 */
+}
+
+.product-summary-text {
+    flex-grow: 1; /* 남은 공간 차지 */
+    text-align: left;
+}
+
+.product-summary-text h4 {
+    font-size: 1.2rem;
+    color: #f0f0f0;
+    margin-bottom: 0.5rem;
+}
+
+.order-total-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #61DAFB; /* 총 금액 강조 */
+}
+
+.order-status-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* 오른쪽 정렬 */
+    gap: 0.8rem;
+    min-width: 120px; /* 버튼과 상태 최소 너비 */
+}
+
+.order-status {
+    font-size: 0.95rem;
+    font-weight: bold;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+}
+
+.status-shipping {
+    background-color: #BB86FC; /* 보라색 */
+    color: #121212;
+}
+
+.status-completed {
+    background-color: #61DAFB; /* 아쿠아 블루 */
+    color: #121212;
+}
+
+.status-canceled {
+    background-color: #CF6679; /* 붉은색 */
+    color: #121212;
+}
+
+.btn-detail-view {
+    background-color: #444444;
+    color: #f0f0f0;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-detail-view:hover {
+    background-color: #555555;
+    transform: translateY(-2px);
+}
+
+.no-orders {
+    text-align: center;
+    padding: 3rem;
+    color: #a0a0a0;
+    font-size: 1.1rem;
+}
+.no-orders .btn-shop-now {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.9rem 2rem;
+    background-color: #BB86FC;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+.no-orders .btn-shop-now:hover {
+    background-color: #9c27b0;
+}
+
+
+/* 푸터 - 이전 페이지들과 통일 */
+.main-footer {
+    background-color: #1e1e1e;
+    color: #a0a0a0;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 5rem;
+    font-size: 0.9rem;
+}
+
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 0 1rem;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .order-list-container {
+        padding: 1.5rem;
+    }
+    
+    .order-card {
+        padding: 1.2rem;
+    }
+
+    .order-header {
+        flex-direction: column; /* 작은 화면에서 세로 정렬 */
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .order-details-summary {
+        flex-direction: column; /* 작은 화면에서 세로 정렬 */
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .order-status-actions {
+        width: 100%; /* 상태 및 버튼 전체 너비 */
+        align-items: flex-start; /* 왼쪽 정렬 */
+        margin-top: 1rem;
+    }
+    .btn-detail-view {
+        width: 100%; /* 버튼 전체 너비 */
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .navbar {
+        flex-direction: column;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    .main-header .logo, .main-header .nav-links, .main-header .user-actions {
+        margin-bottom: 0.5rem;
+    }
+    .main-header .nav-links li {
+        margin: 0 0.8rem;
+    }
+}
