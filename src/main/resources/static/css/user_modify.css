@@ -7,7 +7,14 @@
     background-color: #000;               /* 완전 블랙 */
     color: #e0e0e0;                       /* 본문 글자 */
     min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
+    
+  }
+  
+  /* ===== 본문 중앙정렬용 래퍼(헤더/푸터와 분리) ===== */
+  .main-section {
+  	max-width : 720px;
+  	margin : 96px auto 120px;
+  	padding : 0 16px;
   }
 
   /* ========== 테이블 폼 ========== */
@@ -15,6 +22,7 @@
     width: 100%;
     margin : 0 auto;
     max-width : 420px;
+    background-color : #111;
   }
   
 
