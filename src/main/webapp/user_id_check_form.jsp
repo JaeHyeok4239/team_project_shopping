@@ -26,7 +26,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/login_style.css">
+<link rel="stylesheet" href="css/user_id_check.css">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>아이디 중복 체크</title>
 
@@ -81,16 +81,16 @@
 		<div id="chk" style="margin-top: 10px">
 			<form id="checkForm" style="display: inline;">
 				<input type="text" name="user_id" id="user_id" value="<%=user_id%>"> <input
-					type="button" value="중복확인" onclick="idCheck()" style="font-size: 7pt">
+					type="button" class = "register-button" value="중복확인" onclick="idCheck()" style="font-size: 7pt">
 			</form>
 			<%if(!isDuplicate){ %>
 				<div id="msg" style="font-size: 7pt;margin:7px;text-align: left;color: blue;font-weight: bold"><%=msg %></div>
-				<input id="useBtn" type="button" value="사용"  style="font-size: 7pt" onclick="sendCheckValue()">
+				<input id="useBtn" type="button" class = "register-button" value="사용"  style="font-size: 7pt" onclick="sendCheckValue()">
 			<%}else{ %>
 				<div id="msg" style="font-size: 7pt;margin:7px;text-align: left;color:red;font-weight: bold"><%=msg %></div>
-				<input id="useBtn"  type="button" disabled="disabled" value="사용"  style="font-size: 7pt;" onclick="sendCheckValue()" >
+				<input id="useBtn"  type="button"  disabled="disabled" value="사용"  style="font-size: 7pt;" onclick="sendCheckValue()" >
 			<%} %>
-				<input id="cancelBtn" type="button" value="취소"  style="font-size: 7pt" onclick="window.close();"> 
+				<input id="cancelBtn" type="button" class = "register-button" value="취소"  style="font-size: 7pt" onclick="window.close();"> 
 		</div>
 	</div>
 </body>

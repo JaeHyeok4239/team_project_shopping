@@ -1,0 +1,139 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Roboto 폰트가 없다면 기본 폰트를 사용해요 */
+    background-color: #000000; /* 완전한 블랙 배경 */
+    display: flex;
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center; /* 세로 중앙 정렬 */
+    min-height: 100vh; /* 화면 전체 높이를 차지 */
+    color: #e0e0e0; /* 밝은 회색 텍스트 */
+}
+
+.register-container {
+    background-color: #1a1a1a; /* 회원가입 박스 배경은 아주 살짝 밝은 블랙 */
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); /* 깊이감을 주는 진한 그림자 */
+    width: 100%;
+    max-width: 450px; /* 로그인보다 조금 더 넓게 설정 */
+    text-align: center;
+}
+
+.register-title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #00A9FF; /* 강조되는 포인트 컬러 (세련된 스카이 블루) */
+    font-weight: 700;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left; /* 라벨과 인풋 왼쪽 정렬 */
+}
+
+.input-group label {
+    display: block; /* 라벨이 한 줄 전체 차지하도록 */
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    color: #cccccc; /* 라벨 색상 */
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid #333333; /* 어두운 테두리 */
+    border-radius: 8px;
+    background-color: #0a0a0a; /* 인풋 필드 배경도 어둡게 */
+    color: #f0f0f0; /* 인풋 글씨색은 밝게 */
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input[type="text"]::placeholder,
+.input-group input[type="email"]::placeholder,
+.input-group input[type="password"]::placeholder {
+    color: #888888; /* 플레이스홀더 색상 */
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: #00A9FF; /* 포커스 시 강조색 테두리 */
+    outline: none; /* 기본 아웃라인 제거 */
+    box-shadow: 0 0 0 3px rgba(0, 169, 255, 0.3); /* 포커스 시 부드러운 그림자 */
+}
+
+.checkbox-group {
+    display: flex; /* 체크박스와 라벨을 한 줄에 정렬 */
+    align-items: center; /* 세로 중앙 정렬 */
+    margin-top: 2rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px; /* 체크박스 크기 */
+    height: 18px;
+    margin-right: 0.8rem; /* 체크박스와 라벨 사이 간격 */
+    accent-color: #00A9FF; /* 체크박스 체크 색상 */
+    cursor: pointer;
+}
+
+.checkbox-group label a {
+    color: #00A9FF; /* 약관 링크 색상 */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.checkbox-group label a:hover {
+    color: #5dc6ff; /* 호버 시 약간 밝아지는 색상 */
+    text-decoration: underline;
+}
+
+
+.register-button {
+    width: auto;
+    padding: 1px, 6px;
+    background-color: #00A9FF; /* 가입 버튼은 스카이 블루 */
+    color: #ffffff; /* 버튼 글씨는 흰색 */
+    border: none;
+    border-radius: 0;
+    font-size: 7px;
+    font-weight: bold;
+    height : 20px;
+    line-height : 1.2;
+    vertical-align : middle;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.register-button:hover {
+    background-color: #0087cb; /* 호버 시 살짝 어두워지는 스카이 블루 */
+    box-shadow: 0 0 15px rgba(0, 169, 255, 0.5); /* 호버 시 버튼 그림자 강조 */
+}
+
+.login-link {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: #cccccc;
+}
+
+.login-link .go-to-login {
+    color: #00A9FF; /* '로그인' 링크 색상 */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.login-link .go-to-login:hover {
+    color: #5dc6ff; /* 호버 시 밝아지는 스카이 블루 */
+    text-decoration: underline;
+}
