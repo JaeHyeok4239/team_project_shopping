@@ -45,7 +45,7 @@ if (product == null) {
 ReviewService reviewService = new ReviewService();
 List<Review> reviews = new ArrayList<Review>();
 try {
-  List<Review> all = reviewService.reviewList();   // 프로젝트에 기본으로 있을 확률이 높은 메서드
+  List<Review> all = reviewService.reviewList();
   if (all != null) {
     for (Review rv : all) {
       try {
@@ -55,12 +55,10 @@ try {
       } catch(Throwable ig){}
     }
   }
-} catch(Throwable ig){
-  // 실패 시에도 reviews는 빈 리스트 유지
-}
+} catch(Throwable ig){}
 
 /* ===================== 집계/썸네일 ===================== */
-int[] bins = new int[6]; // 1~5 사용
+int[] bins = new int[6];
 int sum = 0;
 for (Review r : reviews) {
   if (r == null) continue;
@@ -73,7 +71,7 @@ for (Review r : reviews) {
 int total = reviews.size();
 double avg = (total==0) ? 0.0 : (double)sum/total;
 
-// 썸네일(VO에 메서드 유무 몰라도 동작: getImageUrls() 반사 호출 시도)
+// 썸네일(VO에 메서드 유무 몰라도 동작)
 List<String> thumbList = new ArrayList<String>();
 for (Review r : reviews) {
   if (r == null) continue;
@@ -98,15 +96,11 @@ for (Review r : reviews) {
 <head>
   <title>쇼핑몰</title>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
   <link rel="stylesheet" href="css/product_detail_style.css">
-  <link rel="stylesheet" href="css/review_nav_dark.css"><%-- 없으면 생략해도 동작 --%>
+  <link rel="stylesheet" href="css/review_nav_dark.css"><%-- 없으면 생략 가능 --%>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 
- 
-
   <script type="text/javascript">
-    // JSP/JS 혼용 최소화
     var IS_LOGIN = <%= isLogin ? "true" : "false" %>;
 
     function add_cart(){
@@ -117,13 +111,14 @@ for (Review r : reviews) {
       }
       return true;
     }
+
     function add_cart_popup_window(){
       if (!IS_LOGIN) {
         alert('로그인 하세요');
         location.href = 'user_login_form.jsp';
       } else {
-        var left = Math.ceil(( window.screen.width)/5);
-        var top = Math.ceil(( window.screen.height)/3);
+        var left = Math.ceil((window.screen.width)/5);
+        var top = Math.ceil((window.screen.height)/3);
         var feat = "width=260,height=130,top="+top+",left="+left+",location=no,directories=no,status=no,menubar=no,scrollbars=no,copyhistory=no";
         window.open("about:blank","cartForm", feat);
         document.add_cart_form.action = 'cart_add_action_popup_window.jsp';
@@ -132,6 +127,7 @@ for (Review r : reviews) {
         document.add_cart_form.submit();
       }
     }
+
     function order_create_form() {
       if (!IS_LOGIN) {
         alert('로그인 하세요');
@@ -144,7 +140,10 @@ for (Review r : reviews) {
         document.product_detail_form.submit();
       }
     }
-    function productList() { location.href = 'product_list.jsp?Cg_no=1'; }
+
+    function productList() {
+      location.href = 'product_list.jsp?Cg_no=1';
+    }
   </script>
 </head>
 
@@ -179,10 +178,9 @@ for (Review r : reviews) {
 
       <div class="product-info">
         <h2 class="product-name"><%=product.getP_name()%></h2>
-<div class="product-price">
-  <span class="discount-price"><%= new java.text.DecimalFormat("#,##0").format(product.getP_price()) %>원</span>
-</div>
-
+        <div class="product-price">
+          <span class="discount-price"><%=product.getP_price()%></span>
+        </div>
 
         <div class="product-options">
           <div class="option-group">
@@ -193,31 +191,25 @@ for (Review r : reviews) {
               <option value="gold">골드</option>
             </select>
           </div>
+
           <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">
             <div class="option-group">
               <label for="quantity-input">수량:</label>
               <select name="cart_qty">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
+                <% for(int i=1;i<=10;i++){ %>
+                  <option value="<%=i%>"><%=i%></option>
+                <% } %>
               </select>
             </div>
+
             <div class="action-buttons">
-             <button type="button" class="btn btn-primary" onclick="add_cart_popup_window()">
+<button type="button" class="btn btn-primary" onclick="add_cart_popup_window()">
   장바구니 담기(계속 쇼핑)
 </button>
               <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
 <button type="submit" class="btn">장바구니 담기</button>
 <button type="button" class="btn btn-accent" onclick="order_create_form()">주문하기</button>
 <button type="button" class="btn btn-outline" onclick="productList()">상품리스트</button>
-
             </div>
           </form>
         </div>
@@ -279,122 +271,105 @@ for (Review r : reviews) {
             </div>
           </div>
 
-        <div class="rv-list" id="rvList">
-  <% if (total == 0) { %>
-    <div class="rv-empty">아직 등록된 리뷰가 없습니다.</div>
-  <% } else {
-       for (Review r : reviews) {
-         int rating = 1; 
-         try { rating = Math.max(1, Math.min(5, r.getRe_rating())); } catch(Throwable ig){}
-         String name    = (r.getRe_name()!=null)    ? r.getRe_name()    : "익명";
-         String content = (r.getRe_content()!=null) ? r.getRe_content() : "";
+          <div class="rv-list" id="rvList">
+            <% if (total == 0) { %>
+              <div class="rv-empty">아직 등록된 리뷰가 없습니다.</div>
+            <% } else {
+                 for (Review r : reviews) {
+                   int rating = 1;
+                   try { rating = Math.max(1, Math.min(5, r.getRe_rating())); } catch(Throwable ig){}
+                   String name = (r.getRe_name()!=null) ? r.getRe_name() : "익명";
+                   String content = (r.getRe_content()!=null) ? r.getRe_content() : "";
 
-         // reNo 안전 추출
-         int reNo = 0; 
-         try { reNo = r.getRe_no(); } catch(Throwable ig){}
+                   int reNo = 0; try { reNo = r.getRe_no(); } catch(Throwable ig){}
+                   String dateStr = "";
+                   try {
+                     String[] dateMethods = {"getRe_date","getReDate","getDate","getCreatedAt","getRegDate"};
+                     for (int di=0; di<dateMethods.length; di++) {
+                       try {
+                         java.lang.reflect.Method dm = r.getClass().getMethod(dateMethods[di]);
+                         Object dv = dm.invoke(r);
+                         if (dv != null) { dateStr = String.valueOf(dv); break; }
+                       } catch (Exception ignoreInner) {}
+                     }
+                   } catch (Exception ignoreOuter) {}
 
-         // 날짜 문자열 안전 추출 (리플렉션: 여러 후보 메서드 시도)
-         String dateStr = "";
-         try {
-           String[] dateMethods = {"getRe_date","getReDate","getDate","getCreatedAt","getRegDate"};
-           for (int di=0; di<dateMethods.length; di++) {
-             try {
-               java.lang.reflect.Method dm = r.getClass().getMethod(dateMethods[di]);
-               Object dv = dm.invoke(r);
-               if (dv != null) { dateStr = String.valueOf(dv); break; }
-             } catch (Exception ignoreInner) {}
-           }
-         } catch (Exception ignoreOuter) {}
+                   java.util.List<String> imgs = new java.util.ArrayList<String>();
+                   try {
+                     java.lang.reflect.Method gm = r.getClass().getMethod("getImageUrls");
+                     Object res = gm.invoke(r);
+                     if (res instanceof java.util.List) {
+                       for (Object uo : (java.util.List<?>)res) {
+                         if (uo != null) imgs.add(String.valueOf(uo));
+                       }
+                     }
+                   } catch(Throwable ig){}
 
-         // 이미지 리스트 안전 추출
-         java.util.List<String> imgs = new java.util.ArrayList<String>();
-         try {
-           java.lang.reflect.Method gm = r.getClass().getMethod("getImageUrls");
-           Object res = gm.invoke(r);
-           if (res instanceof java.util.List) {
-             for (Object uo : (java.util.List<?>)res) {
-               if (uo != null) imgs.add(String.valueOf(uo));
-             }
-           }
-         } catch(Throwable ig){}
+                   String tags = null;
+                   try {
+                     String[] tagMethods = {"getTags","getRe_tags","getTagString","getTagList"};
+                     for (int ti=0; ti<tagMethods.length; ti++) {
+                       try {
+                         java.lang.reflect.Method tm = r.getClass().getMethod(tagMethods[ti]);
+                         Object tv = tm.invoke(r);
+                         if (tv != null) {
+                           if (tv instanceof java.util.List) {
+                             StringBuilder sb = new StringBuilder();
+                             for (Object o : (java.util.List<?>) tv) {
+                               if (o != null) { if (sb.length()>0) sb.append(","); sb.append(String.valueOf(o)); }
+                             }
+                             tags = sb.toString();
+                           } else { tags = String.valueOf(tv); }
+                           break;
+                         }
+                       } catch (Exception ignoreInner) {}
+                     }
+                   } catch (Exception ignoreOuter) {}
+            %>
 
-         // 태그 문자열 안전 추출 (문자열 or 리스트 모두 대응)
-         String tags = null;
-         try {
-           String[] tagMethods = {"getTags","getRe_tags","getTagString","getTagList"};
-           for (int ti=0; ti<tagMethods.length; ti++) {
-             try {
-               java.lang.reflect.Method tm = r.getClass().getMethod(tagMethods[ti]);
-               Object tv = tm.invoke(r);
-               if (tv != null) {
-                 if (tv instanceof java.util.List) {
-                   StringBuilder sb = new StringBuilder();
-                   for (Object o : (java.util.List<?>) tv) {
-                     if (o != null) { if (sb.length()>0) sb.append(","); sb.append(String.valueOf(o)); }
-                   }
-                   tags = sb.toString();
-                 } else {
-                   tags = String.valueOf(tv);
-                 }
-                 break;
-               }
-             } catch (Exception ignoreInner) {}
-           }
-         } catch (Exception ignoreOuter) {}
-  %>
+              <article class="rv-card" data-rating="<%=rating%>">
+                <div class="rv-meta">
+                  <div class="user"><%= esc(name) %></div>
+                  <div class="badge">TOP10</div>
+                  <div class="date"><%= esc(dateStr) %></div>
+                </div>
 
-    <article class="rv-card" data-rating="<%=rating%>">
-      <div class="rv-meta">
-        <div class="user"><%= esc(name) %></div>
-        <div class="badge">TOP10</div>
-        <div class="date"><%= esc(dateStr) %></div>
-      </div>
+                <div class="rv-starline">
+                  <span class="stars">
+                    <% for (int i=1;i<=5;i++){ %>
+                      <span class='<%= (i<=rating) ? "on" : "off" %>'>★</span>
+                    <% } %>
+                  </span>
+                </div>
 
-      <div class="rv-starline">
-        <span class="stars">
-          <% for (int i=1;i<=5;i++){ %>
-            <span class='<%= (i<=rating) ? "on" : "off" %>'>★</span>
-          <% } %>
-        </span>
-      </div>
+                <% if(!imgs.isEmpty()){ %>
+                  <div class="rv-photos">
+                    <% for(String u : imgs){ %>
+                      <a href="<%=u%>" target="_blank" class="ph"><img src="<%=u%>" alt="리뷰 이미지"></a>
+                    <% } %>
+                  </div>
+                <% } %>
 
-      <% if(!imgs.isEmpty()){ %>
-      <div class="rv-photos">
-        <% for(String u : imgs){ %>
-          <a href="<%=u%>" target="_blank" class="ph"><img src="<%=u%>" alt="리뷰 이미지"></a>
-        <% } %>
-      </div>
-      <% } %>
+                <div class="rv-text"><%= esc(content).replace("\n","<br/>") %></div>
 
-      <div class="rv-text"><%= esc(content).replace("\n","<br/>") %></div>
+                <div class="rv-tags">
+                  <% if (tags != null && tags.trim().length() > 0) {
+                       String[] parts = tags.split(",");
+                       for (String t : parts) { %>
+                    <span class="tag"><%= esc(t.trim()) %></span>
+                  <% } } %>
+                </div>
 
-      <div class="rv-tags">
-        <% 
-          if (tags != null && tags.trim().length() > 0) {
-            String[] parts = tags.split(",");
-            for (int ti=0; ti<parts.length; ti++) {
-              String t = parts[ti];
-        %>
-          <span class="tag"><%= esc(t.trim()) %></span>
-        <%   }
-          } 
-        %>
-      </div>
-
-      <div class="rv-actions">
-        <form method="post" action="review_helpful_action.jsp" class="help-form">
-          <input type="hidden" name="re_no" value="<%=reNo%>"/>
-          </form>
-      </div>
-    </article>
-
-  <%   } // end for
-     } // end else %>
-</div>
-
+                <div class="rv-actions">
+                  <form method="post" action="review_helpful_action.jsp" class="help-form">
+                    <input type="hidden" name="re_no" value="<%=reNo%>"/>
+                  </form>
+                </div>
+              </article>
+            <% } } %>
+          </div>
         </section>
         <!-- =================== /리뷰 섹션 =================== -->
-
       </div>
     </div>
   </main>
@@ -404,7 +379,6 @@ for (Review r : reviews) {
   </footer>
 
   <script type="text/javascript">
-    // 간단 정렬/검색/필터 (백틱/템플릿리터럴 사용 안 함)
     (function(){
       var root = document.getElementById('reviewRoot'); if(!root) return;
       var list = document.getElementById('rvList');
@@ -439,23 +413,4 @@ for (Review r : reviews) {
           }else{
             var ra = parseInt(a.getAttribute('data-rating')||'0',10);
             var rb = parseInt(b.getAttribute('data-rating')||'0',10);
-            return rb - ra;
-          }
-        });
-        arr.forEach(function(n){ list.appendChild(n); });
-      }
-      Array.prototype.forEach.call(btns,function(b){
-        b.addEventListener('click',function(){
-          Array.prototype.forEach.call(btns,function(x){ x.classList.remove('is-active'); });
-          b.classList.add('is-active');
-          sort(b.getAttribute('data-sort'));
-          apply();
-        });
-      });
-      if (search) search.addEventListener('input', apply);
-      if (filter) filter.addEventListener('change', apply);
-      sort('best'); apply();
-    })();
-  </script>
-</body>
-</html>
+            return rb
