@@ -32,6 +32,16 @@
         }
     </script>
     <link rel="stylesheet" href="css/main.css">
+    <style>
+  body {
+    color: white;
+    background-color: #111; /* 배경이 어두운 다크모드일 경우 */
+  }
+  a {
+    color: #66b3ff; /* 링크는 살짝 푸른색으로 */
+  }
+</style>
+    
 </head>
 <body>
 
@@ -89,6 +99,14 @@
         <div class="totals">
             총 주문 금액: <%=new DecimalFormat("#,##0").format(tot_price)%> 원
         </div>
+
+
+
+			<!-- content end -->
+		</div>
+		<!--wrapper end-->
+		<div id="footer">
+
 
         <div class="footer-buttons">
             <a href="product_list.jsp?Cg_no=1" class="btn btn-outline">계속 쇼핑하기</a>

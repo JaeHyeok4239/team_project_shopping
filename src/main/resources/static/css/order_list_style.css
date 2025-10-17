@@ -300,23 +300,3 @@ ul {
         margin: 0 0.8rem;
     }
 }
-/* 주문 전체삭제 버튼 스타일 */
-.btn-delete-all {
-    display: inline-block;
-    background-color: #CF6679; /* 붉은 계열로 경고 느낌 */
-    color: #121212;
-    font-weight: 700;
-    padding: 0.8rem 1.8rem;
-    border-radius: 8px;
-    cursor: pointer;
-    border: none;
-    font-size: 1rem;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    text-align: center;
-    margin-bottom: 1.5rem; /* 버튼 아래 여백 */
-}
-
-.btn-delete-all:hover {
-    background-color: #b94a5a; /* 좀 더 진한 붉은색 */
-    transform: translateY(-2px);
-}

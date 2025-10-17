@@ -34,7 +34,6 @@
 		<mapper class="com.itwill.shopping.mapper.UserMapper"/>
 		<mapper class="com.itwill.shopping.mapper.ReviewMapper"/>
 		<mapper class="com.itwill.shopping.mapper.CategoryMapper"/>
-		<mapper class="com.itwill.shopping.mapper.BoardMapper"/>
 	</mappers>
 </configuration>
 

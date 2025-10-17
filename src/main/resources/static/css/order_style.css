@@ -265,14 +265,6 @@ ul {
     margin-right: 0.5rem;
 }
 
-.address-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.address-group input#address1 {
-    flex-grow: 1;
-}
 
 /* 결제 정보 요약 */
 .payment-summary-row {

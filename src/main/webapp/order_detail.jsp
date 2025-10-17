@@ -17,7 +17,7 @@
     OrderService orderService=new OrderService();
     Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
     if(order==null) {
-        response.sendRedirect("product_list.jsp?Cg_no=1");
+        response.sendRedirect("product_list.jsp");
         return;
     }
 %>     
@@ -26,12 +26,10 @@
 <head>
 <meta charset="UTF-8" />
 <title>쇼핑몰 관리 - 주문 상세 내역</title>
-<link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/dark_order_detail.css" />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-<jsp:include page="header.jsp" />
     <main class="main-content">
         <h2 class="page-title">주문 상세 내역</h2>
         <form name="f" method="post" action="order_delete_action.jsp">
@@ -109,6 +107,9 @@
     <a href="product_list.jsp?Cg_no=1" class="btn btn-primary">계속 쇼핑하기</a>
 </div>
     </main>
-<jsp:include page="footer.jsp" />
+
+    <footer class="main-footer">
+        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
+    </footer>
 </body>
 </html>
