@@ -46,7 +46,17 @@
    			<%
    				}
    			%>
-   					<li><a href="<%=request.getContextPath()%>/cart_view.jsp">장바구니</a></li>
+   			
+   			<% if (sUserId == null) { %>
+   					<li><a href="<%=request.getContextPath()%>/user_login_form.jsp?redirect=<%= java.net.URLEncoder.encode(request.getContextPath() +"/cart_view.jsp","UTF-8") %>">
+   					장바구니</a>
+   					</li>
+   			<%
+   				} else {
+   			%>
+   				<li><a href = "<%=request.getContextPath()%>/cart_view.jsp">장바구니</a>
+   				</li>
+   			<% } %>
    			
    			</ul>		
    		</div>
