@@ -66,6 +66,7 @@ for (Order order : orderList) {
                     </div>
                     <div class="order-status-actions">
                         <span class="order-status status-shipping">주문완료</span>
+                        <div class="btn-detail-view" ><a href="review_insert_form.jsp">리뷰작성</a></div>
                         <div class="btn-detail-view" ><a href="order_detail.jsp?o_no=<%=order.getO_no()%>">주문 상세 보기</a></div>
                     </div>
                 </div>

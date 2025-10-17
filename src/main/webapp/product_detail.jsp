@@ -103,7 +103,7 @@ for (Review r : reviews) {
   <link rel="stylesheet" href="css/review_nav_dark.css"><%-- 없으면 생략해도 동작 --%>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 
-
+   <link rel="stylesheet" href="css/main.css">
   <script type="text/javascript">
     // JSP/JS 혼용 최소화
     var IS_LOGIN = <%= isLogin ? "true" : "false" %>;
@@ -149,30 +149,34 @@ for (Review r : reviews) {
    }
    
    function changeValue(){
-	   var price = <%=product.getP_price()%>;
-	   if(price==null|| price== "" || price==undefined)
-		   price = 0;
-	   var selectedQty = document.add_cart_form.cart_qty.value;
-		document.all.price.innerHTML = price * selectedQty;   
+      var price = <%=product.getP_price()%>;
+      if(price==null|| price== "" || price==undefined)
+         price = 0;
+      var selectedQty = document.add_cart_form.cart_qty.value;
+      document.all.price.innerHTML = price * selectedQty;   
    }
+
 </script>
 
 </head>
 
 <body>
-  <header class="main-header">
-    <nav class="navbar">
-      <h1 class="logo"><a href="#">SONY</a></h1>
-      <ul class="nav-links">
-        <li><a href="#">홈</a></li>
-        <li><a href="#">제품 목록</a></li>
-        <li><a href="#">문의</a></li>
-      </ul>
-      <div class="user-actions">
-        <% if(isLogin){ %><a href="cart_view.jsp">장바구니</a><% } else { %><a href="user_login_form.jsp">로그인</a><% } %>
-      </div>
-    </nav>
-  </header>
+ 
+
+<jsp:include page="header.jsp" />
+  
+   <form name="product_detail_form">
+      <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
+      <input type="hidden" name="p_qty" value="1"> <input
+         type="hidden" name="buyType" value="direct">
+   </form>
+    <main class="main-content">
+        <div class="product-detail-wrapper">
+            <div class="product-image-gallery">
+                <div class="thumbnail-images">
+                    <img src="images/<%= product.getP_image()%>" alt="썸네일 1" class="thumbnail active">
+                </div>
+            </div>
 
   <form name="product_detail_form">
     <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
@@ -180,30 +184,15 @@ for (Review r : reviews) {
     <input type="hidden" name="buyType" value="direct">
   </form>
 
-  <main class="main-content">
-    <div class="product-detail-wrapper">
-      <div class="product-image-gallery">
-        <div class="thumbnail-images">
-          <img src="https://via.placeholder.com/100x100/404040/F0F0F0?text=썸네일1" alt="썸네일 1" class="thumbnail active">
-
+  
         </div>
-      </div>
+   
 
     <div class="product-info">
                 <h2 class="product-name"><%=product.getP_name()%></h2>
                 <div class="product-price">
                     <span class="discount-price" id="price"><%=product.getP_price()%></span>
                 </div>
-
-                <div class="product-options">
-                    <div class="option-group">
-                        <label for="color-select">색상:</label>
-                        <select id="color-select">
-                            <option value="black">블랙</option>
-                            <option value="silver">실버</option>
-                            <option value="gold">골드</option>
-                        </select>
-                    </div>
                     <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">                    
                     <div class="option-group">
                         <label for="quantity-input">수량:</label>
@@ -221,21 +210,24 @@ for (Review r : reviews) {
                   </select>                          
                     </div>
                 </div>
-				<div class="action-buttons">
-					<input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
-				    <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
-				    
-				    <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
-				    
-				    <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
-				</div>
+            <div class="action-buttons">
+               <input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
+                <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+                
+                <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
+                
+                <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
+            </div>
                 
             </form>
-                <div class="product-description">
-                    <h3>상품 상세 설명</h3>
-                    <p><%=product.getP_desc()%> </p>
-                </div>
+              
             </div>
+
+             
+            </div>
+        </div>
+    </main>
+
 
         <!-- ===================== 리뷰 섹션 ===================== -->
         <section class="rv-wrap" id="reviewRoot" data-pno="<%=product.getP_no()%>">
@@ -411,9 +403,6 @@ for (Review r : reviews) {
     </div>
   </main>
 
-  <footer class="main-footer">
-    <p>&copy; 2025 SONY. All rights reserved.</p>
-  </footer>
 
   <script type="text/javascript">
     // 간단 정렬/검색/필터 (백틱/템플릿리터럴 사용 안 함)
@@ -469,5 +458,10 @@ for (Review r : reviews) {
       sort('best'); apply();
     })();
   </script>
+   <div class="product-description">
+                    <div>상품 상세 설명</div>
+                    <div class="images_box_detail"><img src="images/<%= product.getP_desc()%>" alt="썸네일 1" >
+                 </div>
+                 <jsp:include page="footer.jsp" />
 </body>
 </html>
