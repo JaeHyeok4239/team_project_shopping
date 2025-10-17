@@ -26,6 +26,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/login_style.css">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>아이디 중복 체크</title>
 

@@ -1,0 +1,107 @@
+/* 기본 배경 및 글자색 */
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 컨테이너 */
+#container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 헤더, 내비게이션, 푸터 */
+#header, #navigation, #footer {
+    background-color: #1e1e1e;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* 링크 */
+a {
+    color: #82c7ff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* 테이블 스타일 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #1f1f1f;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 테이블 캡션 */
+caption {
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 10px;
+    text-align: left;
+    color: #fff;
+}
+
+/* 테이블 헤더 */
+table tr:first-child td,
+table tr:first-child th {
+    background-color: #333333;
+    color: #ddd;
+    font-weight: 600;
+    border-bottom: 1px solid #444;
+}
+
+/* 테이블 셀 */
+td, th {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
+
+/* 홀수 행 배경 다크 톤 */
+table tr:nth-child(odd) {
+    background-color: #2a2a2a;
+}
+
+/* 짝수 행 배경 약간 밝게 */
+table tr:nth-child(even) {
+    background-color: #242424;
+}
+
+/* 버튼 스타일 */
+input[type="submit"] {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+input[type="submit"]:hover {
+    background-color: #ff2222;
+}
+
+/* 폰트 및 기타 */
+.t1 {
+    font-size: 14px;
+}
+
+/* 주문 금액 강조 */
+p[align="right"] font {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+/* form 내부 간격 조정 */
+form {
+    margin-top: 20px;
+}
