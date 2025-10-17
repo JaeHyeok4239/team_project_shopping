@@ -8,6 +8,7 @@
 <%
     CartService cartService = new CartService();
     List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
+    int tot_price = 0; // 선언 한 번만
 %>
 
 <!DOCTYPE html>
@@ -52,7 +53,6 @@
             </thead>
             <tbody>
             <% 
-                int tot_price = 0;
                 for (Cart cart : cartList) {
                     int itemPrice = cart.getProduct().getP_price() * cart.getC_qty();
                     tot_price += itemPrice;
@@ -75,99 +75,9 @@
             </tbody>
         </table>
 
-<<<<<<< HEAD
         <div class="totals">
             총 주문 금액: <%=new DecimalFormat("#,##0").format(tot_price)%> 원
         </div>
-=======
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td height="22">&nbsp;&nbsp;<b>쇼핑몰 - 장바구니 보기</b></td>
-								</tr>
-							</table> 
-							<!--form-->
-							<!-- 
-							<form name="f" method="post">
-							 -->
-							<div id='f'>
-							<table  align=center  width=80% border="0" cellpadding="0" cellspacing="1"  bgcolor="BBBBBB">
-									<tr>
-										<td width=60 height=25  align="center" bgcolor="E6ECDE" class=t1><font
-											 >선택</font></td>
-										<td width=40 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >이미지</font></td>
-										<td width=210 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >강아지 이름</font></td>
-										<td width=112 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >수 량</font></td>	 
-										<td width=146 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >가 격</font></td>
-										<td width=50 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >비 고</font></td>
-									</tr>
-									
-									<!-- cart item start -->
-									<%
-									int tot_price=0;
-									for(Cart cart:cartList){ 
-									tot_price+=cart.getProduct().getP_price()*cart.getC_qty();
-									%>
-									<tr>
-										<td width=60 height=26 align=center bgcolor="ffffff" class=t1></td>
-										<td width=40 height=26 align=center bgcolor="ffffff" class=t1><img src='image/<%=cart.getProduct().getP_image()%>' width="34" height="28"/></td>
-										<td width=210 height=26 align=center bgcolor="ffffff" class=t1><a href='product_detail.jsp?p_no=<%=cart.getProduct().getP_no()%>'><%=cart.getProduct().getP_name() %></a></td>
-										<td width=112 height=26 align=center bgcolor="ffffff" class=t1><%=cart.getC_qty()%></td>
-										<td width=146 height=26 align=center bgcolor="ffffff" class=t1><%=new DecimalFormat("#,##0").format(cart.getProduct().getP_price()*cart.getC_qty()) %></td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>
-											<form action="cart_delete_item_action.jsp" method="post">
-												<input type="hidden" name="cart_no" value="<%=cart.getC_no()%>">
-												<input type="submit" value="삭제">
-											</form>
-										</td>
-									</tr>
-									<%}%>
-									<!-- cart item end -->
-									<tr>
-										<td width=640 colspan=6 height=26 class=t1 bgcolor="ffffff">
-											<p align=right>
-												<br/>
-												<span id="tot_order_price" style="color: red">총주문금액 : <%=new DecimalFormat("#,##0").format(tot_price)%>원</span>
-											</p>
-										</td>
-									</tr>
-								</table>
-							</div>
-							<!-- 
-							</form> 
-							 -->
-							<br />
-							<table style="padding-left: 10px" border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align=center>&nbsp;&nbsp;
-									
-									<a href="product_list.jsp" class=m1>계속 구경하기</a>&nbsp;&nbsp;
-									<%if(cartList.size()>=1){ %>
-									<a href="javascript:cart_view_form_order_submit();" class=m1>총 <span style="font-weight: bold;" id="cart_item_select_count"><%=cartList.size() %></span>개 주문하기[주문폼]</a>
-									<a href="javascript:cart_delete_action();" class=m1>장바구니 비우기</a>&nbsp;&nbsp;
-									<%} %>
-									</td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		<div id="footer">
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
         <div class="footer-buttons">
             <a href="product_list.jsp" class="btn btn-outline">계속 쇼핑하기</a>
