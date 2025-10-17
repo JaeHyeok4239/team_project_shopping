@@ -120,6 +120,6 @@
 		
 	</div>
 	<!--container end-->
-	<jsp:include page="footer.jsp" />
+	
 </body>
 </html>
