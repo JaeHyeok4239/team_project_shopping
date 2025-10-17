@@ -32,7 +32,7 @@
 							<td height="10"></td>
 						</tr>
 						<tr>
-							<td>에로메세지:<%--=exception.getMessage()--%></td>
+							<td>에로메세지: 관리자 문의 바람<%--=exception.getMessage()--%></td>
 						</tr>
 						<tr>
 							<td></td>
