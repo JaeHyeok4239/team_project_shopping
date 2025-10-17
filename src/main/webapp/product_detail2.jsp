@@ -1,4 +1,4 @@
-<%@page import="com.itwill.shopping.product.Product"%>
+%@page import="com.itwill.shopping.product.Product"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>

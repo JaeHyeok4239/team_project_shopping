@@ -73,6 +73,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
       </main>
     </div>
   </div>
+<jsp:include page="footer.jsp" />
 
 </body>
 </html>
