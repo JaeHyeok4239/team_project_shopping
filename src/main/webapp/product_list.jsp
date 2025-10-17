@@ -30,7 +30,8 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
   <title>Sony Store</title>
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
   <link rel="stylesheet" href="css/sony_camera.css" type="text/css">
- 
+  <link rel="stylesheet" href="css/main.css">
+ 	<jsp:include page="header.jsp" />
 </head>
 <body>
   <div class="container">
@@ -89,11 +90,10 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
         </section>
 
         <div class="space"></div>
-        <footer>© Sony Store — 이 페이지는 모형(샘플)입니다. 실제 상점과는 다를 수 있습니다.</footer>
+       
       </main>
     </div>
   </div>
-
- 
+ <jsp:include page="footer.jsp" />
 </body>
 </html>
