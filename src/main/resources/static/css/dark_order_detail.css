@@ -83,10 +83,11 @@ a:hover {
 }
 /* 상품 목록 */
 .product-list {
-    background-color: #292929;
+     background-color: #292929;
     padding: 20px 30px;
     border-radius: 10px;
     box-shadow: inset 0 0 10px #000;
+    display: block;  /* flex 제거하고 block으로 설정 */
 }
 .section-title {
     font-weight: 700;
@@ -96,34 +97,58 @@ a:hover {
     padding-bottom: 6px;
     color: #82c7ff;
 }
-
+/* 상품 제목 */
+.product-list h3 {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #82c7ff;
+    padding-bottom: 6px;
+    color: #82c7ff;
+    display: block;  /* block으로 설정하여 수직 정렬 */
+}
 /* 상품 아이템 */
 .product-item {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+     display: flex;  /* 이미지와 텍스트는 수평으로 배치 */
+    align-items: center;  /* 세로 중앙 정렬 */
+    gap: 20px;  /* 이미지와 텍스트 간의 간격 */
     padding: 15px 0;
     border-bottom: 1px solid #444;
 }
 .product-item:last-child {
     border-bottom: none;
 }
+/* 상품 이미지 */
 .product-img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
+    width: 80px;  /* 이미지 크기 */
+    height: 80px; /* 이미지 크기 */
+    object-fit: contain;  /* 이미지 비율 유지 */
     border-radius: 8px;
     background-color: #222;
     box-shadow: 0 0 8px #000;
 }
+
+
+/* 상품 상세 텍스트 */
+.product-details-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+     margin-left: auto;
+    
+}
+
 .product-details-text h4 {
     margin: 0 0 8px 0;
     font-weight: 700;
     font-size: 1.1rem;
 }
+
 .product-details-text h4 a {
     color: #fff;
 }
+
 .product-details-text h4 a:hover {
     color: #82c7ff;
 }
@@ -245,8 +270,11 @@ a:hover {
         align-items: flex-start;
     }
     .product-img {
-        width: 100%;
-        max-width: 150px;
-        margin-bottom: 10px;
+            width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #222;
+    box-shadow: 0 0 8px #000;
     }
 }
