@@ -12,6 +12,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
+<link rel="stylesheet" href="css/user_modify.css">
 <title>내정보 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -59,57 +60,53 @@
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
 											아이디</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><%=user.getUser_id()%></td>
+										<td class="field">
+            								<input type="text" class="form-input readonly" value="<%=user.getUser_id()%>" >
+          								</td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="password" style="width: 150px"
-											name="password" value="<%=user.getPassword()%>"></td>
+										 <td class="field">
+            								<input type="password" name="password" class="form-input" value="<%=user.getPassword()%>" >
+         								 </td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호
 											확인</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="password" style="width: 150px"
-											name="password2" value="<%=user.getPassword()%>"></td>
+										<td class="field">
+         								   <input type="password" name="password2" class="form-input" value="<%=user.getPassword()%>">
+          								</td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">이름</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150px"
-											name="name" value="<%=user.getName()%>"></td>
+										<td>
+											<input type="text" name="name" class="form-input" value="<%=user.getName()%>" >
+										</td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">생년월일</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150px"
-											name="birth" value="<%=user.getBirth()%>"></td>
+										<td>
+											<input type="text" name="birth" class="form-input" value="<%=user.getBirth()%>">
+										</td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">전화번호</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150px"
-											name="phone_no" value="<%=user.getPhone_no()%>"></td>
+										<td>
+											 <input type="text" name="phone_no" class="form-input" value="<%=user.getPhone_no()%>">
+										</td>
 									</tr>
 									<tr>
 										<td width=100 align=center bgcolor="E6ECDE" height="22">
 											성별</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150px"
-											name="gender" value="<%=user.getGender()%>"></td>
+										<td>
+											<input type="text" name="gender" class="form-input" value="<%=user.getGender()%>" >
+										</td>
 									</tr>
 								</table>
+								<div class="btn-row">
+        							<button type="submit" class="btn-primary">내정보수정</button>
+      							</div>
 							</form> <br>
-
-							<table width=590 border=0 cellpadding=0 cellspacing=0>
-								<tr>
-									<td align=center><input type="button" value="내정보수정"
-										onClick="userModifyAction();"> &nbsp;</td>
-								</tr>
-							</table>
-
 						</td>
 					</tr>
 				</table>
