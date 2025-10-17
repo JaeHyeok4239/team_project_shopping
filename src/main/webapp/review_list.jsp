@@ -16,7 +16,7 @@ List<Review> reviewList = reviewService.reviewList();
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>상품 리뷰 목록</title>
 </head>
 <body>
 	 <%
