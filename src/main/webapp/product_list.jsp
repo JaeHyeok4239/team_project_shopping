@@ -21,12 +21,13 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
 ReviewService reviewService = new ReviewService();
 List<Review> reviewList = reviewService.reviewList();
 
-
-
-
-
 %>
-
+<%
+boolean isLogin = false;
+if (session.getAttribute("sUserId") != null) {
+	isLogin = true;
+}
+%>
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -37,7 +38,25 @@ List<Review> reviewList = reviewService.reviewList();
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
   <link rel="stylesheet" href="css/product_list.css" type="text/css">
   <link rel="stylesheet" href="css/main.css">
- 	
+ 	<script type="text/javascript">
+ 	function add_cart_popup_window(f){
+ 		if (<%=!isLogin%>) {
+ 			alert('로그인 하세요');
+ 			location.href = 'user_login_form.jsp';
+ 		} else {
+ 			var left = Math.ceil(( window.screen.width)/5);
+ 			var top = Math.ceil(( window.screen.height)/3); 
+ 			console.log(left);
+ 			console.log(top);
+ 			var cartWin = window.open("about:blank","cartForm","width=500px,height=600px,top="+top+",left="+left+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+ 			f.action = 'cart_add_action_popup_window.jsp';
+ 			f.target = 'cartForm';
+ 			f.method = 'POST';
+ 			f.submit();
+ 		}
+ 	}
+
+</script>
 </head>
 
 <body>
@@ -65,8 +84,13 @@ List<Review> reviewList = reviewService.reviewList();
             </div>
             <div class="actions">
              <a href="product_detail.jsp?p_no=<%=product.getP_no()%>"> <button class="btn secondary">상세보기</button></a>
-              <a href="product_detail.jsp?p_no=<%=product.getP_no()%>"><button class="btn primary">장바구니 담기</button></a>
-            </div>
+            <form style="display: inline;">
+				<input type="hidden" name="p_no" value="<%=product.getP_no()%>">
+				<input type="hidden" name="cart_qty" value="1">
+				<button class="btn primary" onclick="add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+         	</form>
+            
+               </div>
           </article>
  			<%}%>
         </section>
