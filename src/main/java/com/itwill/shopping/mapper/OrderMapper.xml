@@ -3,6 +3,7 @@
 <mapper namespace="com.itwill.shopping.mapper.OrderMapper">
 	<resultMap type="com.itwill.shopping.order.Order" id="orderResultMap" autoMapping="true">
 		<id column="o_no" property="o_no"/>
+		<result column="address" property="o_address"/>
 		<collection property="orderItemList" ofType="com.itwill.shopping.order.OrderItem" autoMapping="true">
 			<id column="oi_no"  property="oi_no"/>
 			<association property="product" javaType="com.itwill.shopping.product.Product" autoMapping="true">

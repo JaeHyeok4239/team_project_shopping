@@ -23,6 +23,9 @@ public interface ReviewMapper {
 	
 	
 	
+	public List<Review> selectByProductNo(int p_no);
+	
+	
 	
 	//@Select("select * from review where re_no =#{re_no}")
 	//public Review findByNo(int re_no);

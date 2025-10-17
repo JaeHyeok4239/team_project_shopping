@@ -21,6 +21,7 @@ ul {
     list-style: none;
 }
 
+
 /* 헤더 - 이전 페이지들과 통일 */
 .main-header {
     background-color: #1e1e1e;
@@ -186,18 +187,31 @@ ul {
 }
 
 .btn-detail-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 45px;
     background-color: #444444;
     color: #f0f0f0;
-    border: none;
-    padding: 0.8rem 1.2rem;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 500;
     transition: background-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
 }
-
+.btn-detail-view a {
+   display: block; /* inline -> block 변경 */
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    text-align: center;
+    line-height: 45px; /* 버튼 높이와 맞추기, 텍스트 수직 중앙 정렬 */
+    color: white;
+    text-decoration: none;
+}
 .btn-detail-view:hover {
-    background-color: #555555;
+     background-color: #555555;
     transform: translateY(-2px);
 }
 
