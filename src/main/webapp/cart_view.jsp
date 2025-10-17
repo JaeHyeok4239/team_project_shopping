@@ -96,13 +96,6 @@
             </tbody>
         </table>
 
-
-
-
-
-
-
-
         <div class="totals">
             총 주문 금액: <%=new DecimalFormat("#,##0").format(tot_price)%> 원
         </div>
