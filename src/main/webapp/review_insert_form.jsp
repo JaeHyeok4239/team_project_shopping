@@ -22,14 +22,17 @@ if (sUserId == null) {
     return;
 }
 
-OrderService orderService = new OrderService();
-List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
+String p_noStr = request.getParameter("p_no");
+if(p_noStr == null){
+	response.sendRedirect("order_list.jsp");
+}
+int p_no = Integer.parseInt(p_noStr);
 
-if(orderList == null || orderList.isEmpty()) {
-%>
-    <p>주문 내역이 없습니다.</p>
-<%
-    return;
+ProductService productService = new ProductService();
+Product product = productService.productDetail(p_no);
+
+if(product == null){
+	response.sendRedirect("order_list.jsp");
 }
 
 %>
@@ -38,7 +41,7 @@ if(orderList == null || orderList.isEmpty()) {
 <html>
 <head>
 <meta charset="UTF-8">
-<title>주문 상품별 리뷰 작성</title>
+<title>주문한 상품 리뷰</title>
 <style>
     body { background-color: #121212; color: #eee; font-family: Arial, sans-serif; }
     .product-review-form {
@@ -74,27 +77,9 @@ if(orderList == null || orderList.isEmpty()) {
 </head>
 <body>
 
-<h2>주문한 상품별 리뷰 작성</h2>
+<h2><%=product.getP_name() %> 리뷰 작성</h2>
 
-<%
-for(Order order : orderList) {
-	
-    List<OrderItem> orderItemList =  order.getOrderItemList();
- // 디버깅 출력 코드 삽입 시작
-    out.println("orderItemList size: " + (orderItemList != null ? orderItemList.size() : "null") + "<br>");
 
-    if(orderItemList == null || orderItemList.isEmpty()) {
-        continue; // 아이템 없으면 다음 주문으로
-    }
-    
-    	for(OrderItem  orderItem : orderItemList ){
-    	Product product = orderItem.getProduct();	
-    	 // 제품 이름 출력 (디버깅)
-        out.println("product: " + (product != null ? product.getP_name() : "null") + "<br>");
-    	
-    if(product == null) continue;
-    	
-%>
 
 <div class="product-review-form">
     <h3><%= product.getP_name() %></h3>
@@ -120,10 +105,7 @@ for(Order order : orderList) {
     </form>
 </div>
 
-<%
-    	}
-    	} // end for
-%>
+
 
 </body>
 </html>
