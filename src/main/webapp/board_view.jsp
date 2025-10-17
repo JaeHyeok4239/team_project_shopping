@@ -78,27 +78,26 @@
                     <table class="board-table">
                         <tr>
                             <td class="table-header">글쓴이</td>
-                            <td class="table-data">홍길동</td>
+                            <td class="table-data"><%=board.getWriter()%></td>
                         </tr>
                         <tr>
                             <td class="table-header">제목</td>
-                            <td class="table-data">게시물 제목</td>
+                            <td class="table-data"><%=board.getTitle()%></td>
                         </tr>
                         <tr>
                             <td class="table-header">내용</td>
                             <td class="table-data content">
-                                이곳에 게시물 내용이 들어갑니다. 내용은 여러 줄로 작성할 수 있으며, HTML 태그도 포함될 수 있습니다.
+                                <%=board.getContent().replace("\n","<br/>")%>
                             </td>
                         </tr>
                     </table>
                 </form>
 
                 <div class="form-buttons">
-                    <input type="button" value="글쓰기" onClick="window.location='board_write.html'">
-                    <input type="button" value="답글쓰기" onClick="window.location='board_reply.html'">
-                    <input type="button" value="수정" onClick="window.location='board_modify.html'">
-                    <input type="button" value="삭제" onClick="window.location='board_remove.html'">
-                    <input type="button" value="목록" onClick="window.location='board_list.html'">
+                    <input type="button" value="답글쓰기" onClick="boardReplyCreate()">
+                    <input type="button" value="수정" onClick="boardUpdate()">
+                    <input type="button" value="삭제" onClick="boardRemove()">
+                    <input type="button" value="목록" onClick="boardList()">
                 </div>
             </div>
         </div>
