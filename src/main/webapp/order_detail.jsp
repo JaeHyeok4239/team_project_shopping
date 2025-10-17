@@ -64,7 +64,6 @@
                             tot_price+=orderItem.getOi_qty()*orderItem.getProduct().getP_price();
                     %>
                     <div class="product-item">
-                        <!-- 다크 테마에 맞는 고화질 아이콘 or 이미지로 교체 -->
                         <img src="images/product_dark_placeholder.png" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
                         <div class="product-details-text">
                             <h4><a href="product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>"><%=orderItem.getProduct().getP_name()%></a></h4>
