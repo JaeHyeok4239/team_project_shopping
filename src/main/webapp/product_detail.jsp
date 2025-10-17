@@ -77,6 +77,7 @@ if (product == null) {
    function productList() {
       location.href = 'product_list.jsp?Cg_no=1';
    }
+   
 </script>
 </head>
 
