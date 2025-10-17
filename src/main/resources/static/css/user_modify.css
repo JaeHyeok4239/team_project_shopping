@@ -38,7 +38,7 @@
   /* ========== 인풋 공통 ========== */
   .form-input {
     width: 100%;
-    max-width: 280px;                      /* 너무 길게 안 늘어나게 */
+    max-width: 320px;                      /* 너무 길게 안 늘어나게 */
     padding: .7rem 1rem;
     border: 1px solid #333;
     border-radius: 8px;

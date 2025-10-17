@@ -6,6 +6,10 @@
 <%@ include file="login_check.jsp" %>  
 
 <%
+<<<<<<< HEAD
+
+=======
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 	UserService userService=new UserService();
 	User user=userService.findUser(sUserId);
 %>    
@@ -25,9 +29,11 @@
 	}
 
 </script>
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
 	marginwidth=0 marginheight=0>
+	<jsp:include page="header.jsp" />
 	<!-- container start-->
 	<div id="container">
 		<!-- header start -->
@@ -118,5 +124,6 @@
 		
 	</div>
 	<!--container end-->
+	<jsp:include page="footer.jsp" />
 </body>
 </html>

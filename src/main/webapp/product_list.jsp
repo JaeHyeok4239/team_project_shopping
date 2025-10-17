@@ -80,7 +80,7 @@ List<Review> reviewList = reviewService.reviewList();
     </div>
   </div>
 
-<jsp:include page="footer.jsp" />
+
 
 </body>
 </html>
