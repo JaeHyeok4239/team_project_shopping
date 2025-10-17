@@ -149,11 +149,11 @@ for (Review r : reviews) {
    }
    
    function changeValue(){
-	   var price = <%=product.getP_price()%>;
-	   if(price==null|| price== "" || price==undefined)
-		   price = 0;
-	   var selectedQty = document.add_cart_form.cart_qty.value;
-		document.all.price.innerHTML = price * selectedQty;   
+      var price = <%=product.getP_price()%>;
+      if(price==null|| price== "" || price==undefined)
+         price = 0;
+      var selectedQty = document.add_cart_form.cart_qty.value;
+      document.all.price.innerHTML = price * selectedQty;   
    }
 
 </script>
@@ -165,11 +165,19 @@ for (Review r : reviews) {
 
 <jsp:include page="header.jsp" />
   
+<<<<<<< HEAD
 	<form name="product_detail_form">
 		<input type="hidden" name="p_no" value="<%=product.getP_no()%>">
 		<input type="hidden" name="p_qty" value="1"> <input
 			type="hidden" name="buyType" value="direct">
 	</form>
+=======
+   <form name="product_detail_form">
+      <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
+      <input type="hidden" name="p_qty" value="1"> <input
+         type="hidden" name="buyType" value="direct">
+   </form>
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
     <main class="main-content">
         <div class="product-detail-wrapper">
             <div class="product-image-gallery">
@@ -210,14 +218,14 @@ for (Review r : reviews) {
                   </select>                          
                     </div>
                 </div>
-				<div class="action-buttons">
-					<input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
-				    <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
-				    
-				    <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
-				    
-				    <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
-				</div>
+            <div class="action-buttons">
+               <input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
+                <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+                
+                <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
+                
+                <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
+            </div>
                 
             </form>
               
