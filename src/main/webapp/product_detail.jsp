@@ -123,7 +123,7 @@ for (Review r : reviews) {
       } else {
         var left = Math.ceil(( window.screen.width)/5);
         var top = Math.ceil(( window.screen.height)/3);
-        var feat = "width=260,height=130,top="+top+",left="+left+",location=no,directories=no,status=no,menubar=no,scrollbars=no,copyhistory=no";
+        var feat = "width=500px,height=500px,top="+top+",left="+left+",location=no,directories=no,status=no,menubar=no,scrollbars=no,copyhistory=no";
         window.open("about:blank","cartForm", feat);
         document.add_cart_form.action = 'cart_add_action_popup_window.jsp';
         document.add_cart_form.target = 'cartForm';
