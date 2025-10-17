@@ -1,5 +1,5 @@
 <%@page import="java.net.URLEncoder"%>
-<%@page import="com.itwill.shop.user.exception.ExistedUserException"%>
+<%@page import="com.itwill.shopping.user.ExistedUserException"%>
 <%@page import="com.itwill.shopping.user.UserService"%>
 <%@page import="com.itwill.shopping.user.User"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"

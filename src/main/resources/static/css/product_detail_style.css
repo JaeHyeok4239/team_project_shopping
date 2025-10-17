@@ -115,11 +115,9 @@ ul {
 }
 
 .thumbnail {
-<<<<<<< HEAD
+
 	background: #fff;
-=======
-   background: #fff;
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
+
     width:100%;
     height: 100%;
     object-fit: cover;
@@ -289,7 +287,6 @@ ul {
 
 }
 .images_box_detail {
-<<<<<<< HEAD
 	 width: -webkit-fill-available;
 	 margin: 0 auto;
 	 
@@ -297,18 +294,12 @@ ul {
 }
 .images_box_detail img{
 	 width: 100%;
-	
-=======
-    width: -webkit-fill-available;
+	 width: -webkit-fill-available;
     margin: 0 auto;
     
    
 }
-.images_box_detail img{
-    width: 100%;
-   
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
-}
+
 .product-description p,
 .product-description ul {
     font-size: 1.05rem;
