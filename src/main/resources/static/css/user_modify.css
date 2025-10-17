@@ -10,29 +10,13 @@
     display: flex; align-items: center; justify-content: center;
   }
 
-  /* ========== 카드 컨테이너 ========== */
-  .card {
-    width: 100%;
-    max-width: 720px;                      /* 로그인보다 넓게 */
-    border-radius: 12px;
-    padding: 2rem 2rem 2.25rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,.7);
-  }
-
-  .card .title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #ffff80;                        /* 포인트 컬러 */
-    text-align: center;
-    margin-bottom: 1.25rem;
-  }
-
   /* ========== 테이블 폼 ========== */
   .form-table {
-    width: 70%;
+    width: 100%;
     margin : 0 auto;
-    max-width : 480px;
+    max-width : 420px;
   }
+  
 
   .form-table tr + tr td { border-top: 1px solid #222; }
 
@@ -82,9 +66,10 @@
   /* ========== 버튼 ========== */
   .btn-row {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     width : 100%;
-    margin-top : 2rem;
+    margin-top : 1.8rem;
+    max-width : 420px;
   }
 
   .btn-primary {
@@ -103,7 +88,7 @@
     background: #f0f06a;
     box-shadow: 0 0 15px rgba(136,0,238,.5);
   }
-  .btn-primary:active { transform: translateY(1px); }
+  .btn-primary:active { width : 220px; margin : 0; }
 
   /* ========== 상단/하단 여백 반응형 보정 ========== */
   @media (max-width: 520px) {
