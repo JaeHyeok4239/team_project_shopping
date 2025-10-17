@@ -1,3 +1,5 @@
+<%@page import="com.itwill.shopping.review.Review"%>
+<%@page import="com.itwill.shopping.review.ReviewService"%>
 <%@page import="com.itwill.shopping.category.Category"%>
 <%@page import="java.util.List"%>
 <%@page import="java.text.DecimalFormat"%>
@@ -15,6 +17,10 @@ String cg_no1=request.getParameter("Cg_no");
 
 List<Product> productList = productService.productList();
 List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
+
+ReviewService reviewService = new ReviewService();
+List<Review> reviewList = reviewService.reviewList();
+
 
 
 
@@ -69,6 +75,9 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
         </section>
 
         <div class="space"></div>
+       
+       
+       
        
       </main>
     </div>
