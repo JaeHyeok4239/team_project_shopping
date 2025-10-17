@@ -2,9 +2,17 @@
 <%@page import="com.itwill.shopping.order.Order"%>
 <%@page import="java.util.List"%>
 <%@page import="com.itwill.shopping.order.OrderService"%>
+<%@page import="com.itwill.shopping.review.Review"%>
+<%@page import="com.itwill.shopping.review.ReviewService"%>
 <%@page import="com.itwill.shopping.product.Product"%>
+<%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+
+
 <%@ include file="login_check.jsp" %>
+
+
 
 <%
 
@@ -59,6 +67,7 @@ if(orderList == null || orderList.isEmpty()) {
     }
     input[type=submit]:hover {
         background-color: #005fa3;
+        
     }
 </style>
 </head>
@@ -68,8 +77,7 @@ if(orderList == null || orderList.isEmpty()) {
 
 <%
 for(Order order : orderList) {
-	if(order.getUserid() != sUserId)
-		continue;
+	
     List<OrderItem> orderItemList =  order.getOrderItemList();
  // 디버깅 출력 코드 삽입 시작
     out.println("orderItemList size: " + (orderItemList != null ? orderItemList.size() : "null") + "<br>");
