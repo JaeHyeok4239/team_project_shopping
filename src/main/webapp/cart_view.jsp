@@ -32,6 +32,16 @@
         }
     </script>
     <link rel="stylesheet" href="css/main.css">
+    <style>
+  body {
+    color: white;
+    background-color: #111; /* 배경이 어두운 다크모드일 경우 */
+  }
+  a {
+    color: #66b3ff; /* 링크는 살짝 푸른색으로 */
+  }
+</style>
+    
 </head>
 <body>
 
@@ -89,21 +99,6 @@
 
 
 
-  <main class="wrap">
-    <!-- 페이지 헤더 -->
-    <section class="page-head">
-      <div>
-        <h2 class="title">장바구니</h2>
-        <p class="subtitle">주문 전 담아둔 상품을 확인하세요.</p>
-      </div>
-      <div class="actions">
-        <a href="product_list.jsp" class="btn btn-outline">계속 구경하기</a>
-        <button type="button" class="btn btn-primary" onclick="submitOrder()">주문하기</button>
-        <button type="button" class="btn btn-danger" onclick="clearCart()">비우기</button>
-      </div>
-    </section>
-
-
 
 
 
@@ -113,89 +108,7 @@
         </div>
 
 
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td height="22">&nbsp;&nbsp;<b>쇼핑몰 - 장바구니 보기</b></td>
-								</tr>
-							</table> 
-							<!--form-->
-							<!-- 
-							<form name="f" method="post">
-							 -->
-							<div id='f'>
-							<table  align=center  width=80% border="0" cellpadding="0" cellspacing="1"  bgcolor="BBBBBB">
-									<tr>
-										<td width=60 height=25  align="center" bgcolor="E6ECDE" class=t1><font
-											 >선택</font></td>
-										<td width=40 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >이미지</font></td>
-										<td width=210 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >강아지 이름</font></td>
-										<td width=112 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >수 량</font></td>	 
-										<td width=146 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >가 격</font></td>
-										<td width=50 height=25 align="center" bgcolor="E6ECDE" class=t1><font
-											 >비 고</font></td>
-									</tr>
-									
-									<!-- cart item start -->
-									<%
-									//int tot_price=0;
-									for(Cart cart:cartList){ 
-									tot_price+=cart.getProduct().getP_price()*cart.getC_qty();
-									%>
-									<tr>
-										<td width=60 height=26 align=center bgcolor="ffffff" class=t1></td>
-										<td width=40 height=26 align=center bgcolor="ffffff" class=t1><img src='image/<%=cart.getProduct().getP_image()%>' width="34" height="28"/></td>
-										<td width=210 height=26 align=center bgcolor="ffffff" class=t1><a href='product_detail.jsp?p_no=<%=cart.getProduct().getP_no()%>'><%=cart.getProduct().getP_name() %></a></td>
-										<td width=112 height=26 align=center bgcolor="ffffff" class=t1><%=cart.getC_qty()%></td>
-										<td width=146 height=26 align=center bgcolor="ffffff" class=t1><%=new DecimalFormat("#,##0").format(cart.getProduct().getP_price()*cart.getC_qty()) %></td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>
-											<form action="cart_delete_item_action.jsp" method="post">
-												<input type="hidden" name="cart_no" value="<%=cart.getC_no()%>">
-												<input type="submit" value="삭제">
-											</form>
-										</td>
-									</tr>
-									<%}%>
-									<!-- cart item end -->
-									<tr>
-										<td width=640 colspan=6 height=26 class=t1 bgcolor="ffffff">
-											<p align=right>
-												<br/>
-												<span id="tot_order_price" style="color: red">총주문금액 : <%=new DecimalFormat("#,##0").format(tot_price)%>원</span>
-											</p>
-										</td>
-									</tr>
-								</table>
-							</div>
-							<!-- 
-							</form> 
-							 -->
-							<br />
-							<table style="padding-left: 10px" border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align=center>&nbsp;&nbsp;
-									
-									<a href="product_list.jsp" class=m1>계속 구경하기</a>&nbsp;&nbsp;
-									<%if(cartList.size()>=1){ %>
-									<a href="javascript:cart_view_form_order_submit();" class=m1>총 <span style="font-weight: bold;" id="cart_item_select_count"><%=cartList.size() %></span>개 주문하기[주문폼]</a>
-									<a href="javascript:cart_delete_action();" class=m1>장바구니 비우기</a>&nbsp;&nbsp;
-									<%} %>
-									</td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
+
 			<!-- content end -->
 		</div>
 		<!--wrapper end-->

@@ -380,9 +380,7 @@ for (Review r : reviews) {
       <div class="rv-actions">
         <form method="post" action="review_helpful_action.jsp" class="help-form">
           <input type="hidden" name="re_no" value="<%=reNo%>"/>
-          <button type="submit" class="help">도움이 돼요</button>
-        </form>
-        <a class="report" href="review_report.jsp?re_no=<%=reNo%>">신고</a>
+          </form>
       </div>
     </article>
 
