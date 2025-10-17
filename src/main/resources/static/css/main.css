@@ -20,7 +20,7 @@ a:hover {
 
 /* 헤더 */
 header {
-	 position: relative;
+    position: relative;
     z-index: 1000;
     background-color: #000000;
     padding: 15px 30px;
@@ -251,7 +251,7 @@ nav ul li div {
     display: block;
 }
 .login_cart ul{
-	list-style: none;
+   list-style: none;
     display: flex;
 
     position: relative;
