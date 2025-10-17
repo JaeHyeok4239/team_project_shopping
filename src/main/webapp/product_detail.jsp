@@ -170,11 +170,7 @@ for (Review r : reviews) {
 		<input type="hidden" name="p_qty" value="1"> <input
 			type="hidden" name="buyType" value="direct">
 	</form>
-   <form name="product_detail_form">
-      <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
-      <input type="hidden" name="p_qty" value="1"> <input
-         type="hidden" name="buyType" value="direct">
-   </form>
+
     <main class="main-content">
         <div class="product-detail-wrapper">
             <div class="product-image-gallery">
@@ -183,11 +179,6 @@ for (Review r : reviews) {
                 </div>
             </div>
 
-  <form name="product_detail_form">
-    <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
-    <input type="hidden" name="p_qty" value="1">
-    <input type="hidden" name="buyType" value="direct">
-  </form>
 
   
         </div>
@@ -217,11 +208,11 @@ for (Review r : reviews) {
                 </div>
             <div class="action-buttons">
                <input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
-                <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+                <button type="button" class="btn-add-to-cart" onClick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
                 
-                <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
+                <button type="button" class="btn-buy-now" onClick="order_create_form();">주문하기</button>
                 
-                <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
+                <button type="button" class="btn-wishlist" onClick="productList();">상품 리스트</button>
             </div>
                 
             </form>
