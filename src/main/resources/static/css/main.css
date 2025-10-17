@@ -20,6 +20,8 @@ a:hover {
 
 /* 헤더 */
 header {
+	 position: relative;
+    z-index: 1000;
     background-color: #000000;
     padding: 15px 30px;
     display: flex;
@@ -224,7 +226,9 @@ footer {
     }
 }
 /* 기존 스타일은 그대로 두고 아래 부분 추가 */
-
+nav {
+    position: static; /* 혹시 relative로 되어 있으면 제거 */
+}
 nav ul {
     list-style: none;
     display: flex;
@@ -246,40 +250,121 @@ nav ul li div {
     padding: 10px 15px;
     display: block;
 }
-/* ▼▼ 드롭다운 메뉴 ▼▼ */
+.login_cart ul{
+	list-style: none;
+    display: flex;
+
+    position: relative;
+}
+.login_cart ul li {
+    position: relative;
+}
+.login_cart ul li a {
+    color: white;
+    font-size: 12px;
+    padding: 5px 10px;
+    display: block;
+}
+
+/* ▼▼ 드롭다운 메뉴 (Mega Menu 스타일 완성 버전) ▼▼ */
+.dropdown {
+    position: static; /* nav 내부 기준을 제거 — header 전체 기준으로 */
+}
+
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 45px;
-    left: 0;
-    background-color: #111;
-    min-width: 180px;
-    border-radius: 6px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    top: 100%; /* 헤더 바로 아래 위치 */
+    left: 50%; /* 수평 중앙 기준 */
+    transform: translateX(-50%); /* 가운데 정렬 */
+    width: calc(100vw - 60px); /* 화면 전체 폭에서 좌우 여백 확보 */
+    background-color: #1b1b1b;
+    padding: 40px 80px;
+    border-radius: 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
     z-index: 999;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px 40px;
     animation: fadeIn 0.25s ease-in-out;
+    border-top: 1px solid rgba(255,255,255,0.08);
 }
+
+/* hover 시 표시 */
+.dropdown:hover .dropdown-menu {
+    display: grid;
+}
+
+/* 카테고리 아이템 */
 .dropdown-menu li {
-    width: 100%;
+    list-style: none;
 }
 .dropdown-menu li a {
-    color: #fff;
-    padding: 12px 15px;
-    font-size: 15px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: block;
+    color: #e0e0e0;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 0;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 .dropdown-menu li a:hover {
-    background-color: #0072ce;
+    color: #0b84ff;
+    border-bottom: 1px solid #0b84ff;
 }
 
-/* hover 시 보이기 */
-.dropdown:hover .dropdown-menu {
-    display: flex;
-}
-
-/* 부드러운 등장 효과 */
+/* 등장 애니메이션 */
 @keyframes fadeIn {
     from {opacity: 0; transform: translateY(-8px);}
     to {opacity: 1; transform: translateY(0);}
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .dropdown-menu {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        padding: 30px 40px;
+        width: 100vw;
+    }
+}
+@media (max-width: 600px) {
+    .dropdown-menu {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        padding: 20px;
+        width: 100vw;
+    }
+}
+
+/* ▼▼ 드롭다운 메뉴 자연스러운 아래로 슬라이드 ▼▼ */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    width: 100vw;
+    background-color: #1b1b1b;
+    padding: 40px 100px;
+    border-radius: 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px 40px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s ease;
+}
+
+/* hover 시 부드럽게 아래로 펼쳐짐 */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* hover 해제 시 자연스럽게 사라짐 */
+.dropdown:not(:hover) .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px);
 }
