@@ -62,7 +62,15 @@
                     <td class="cart-item-name">
                         <a href="product_detail.jsp?p_no=<%=cart.getProduct().getP_no()%>"><%=cart.getProduct().getP_name()%></a>
                     </td>
-                    <td><%=cart.getC_qty()%></td>
+                   <td>
+   					 <form action="cart_update_item_action.jsp" method="post" class="qty-form">
+      				  <input type="hidden" name="cart_no" value="<%=cart.getC_no()%>">
+       				 <button type="submit" name="cart_qty" value="<%=cart.getC_qty() - 1 %>" class="qty-btn">-</button>
+      				  <span class="qty-value"><%=cart.getC_qty()%></span>
+       				 <button type="submit" name="cart_qty" value="<%=cart.getC_qty() + 1 %>" class="qty-btn">+</button>
+    				</form>
+				</td>
+
                     <td><%=new DecimalFormat("#,##0").format(itemPrice)%> 원</td>
                     <td>
                         <form action="cart_delete_item_action.jsp" method="post" style="margin:0;">

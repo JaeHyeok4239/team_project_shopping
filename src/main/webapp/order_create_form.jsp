@@ -102,15 +102,9 @@ session.setAttribute("order", order);
 <head>
 <title>쇼핑몰 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css">
-<style type="text/css" media="screen">
-/*
-form > table tr td{
-	border: 0.1px solid black;
-}
-*/
-</style>
+    <link rel="stylesheet" href="css/order_style.css">
+    <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
     //본 예제에서는 도로명 주소 표기 방식에 대한 법령에 따라, 내려오는 데이터를 조합하여 올바른 주소를 구성하는 방법을 설명합니다.
@@ -120,7 +114,7 @@ form > table tr td{
     			console.log(data);
     			console.log(data.address);
     			
-    			document.order_create_form.address.value=data.address;
+    			document.order_create_form.address1.value=data.address;
     			
             }
         }).open();
@@ -131,144 +125,80 @@ form > table tr td{
 	 * 주문
 	 */
 	function order_create_form_submit() {
-		if(document.order_create_form.address.value==''){
+		if(document.order_create_form.address1.value==''){
 			alert("배송지를 입력해주세요");
-			document.order_create_form.address.focus();
+			document.order_create_form.address1.focus();
 			return;
 		}
+		document.order_create_form.address.value = document.order_create_form.address1.value + document.order_create_form.address2.value;
 		document.order_create_form.method = 'POST';
 		document.order_create_form.action = 'order_create_action.jsp';
 		document.order_create_form.submit();
 	}
 </script>
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	
-	<!-- container start-->
-	<div id="container">
-		<!-- header start -->
-		<div id="header">
-			<!-- include_common_top.jsp start-->
-	
+<body>
+    <main class="main-content">
+        <h2 class="page-title">주문/결제</h2>
 
-			<!-- include_common_top.jsp end-->
-		</div>
-		<!-- header end -->
-		<!-- navigation start-->
-		<div id="navigation">
-			<!-- include_common_left.jsp start-->
+        <form class="order-form" name="order_create_form">
+			<input type="hidden" name="buyType" value="<%=buyType%>">
+			<input type="hidden" name="address">
+			<%for(String cart_no:cart_noStr_array){ %>
+				<input type="hidden" name="cart_no" value="<%=cart_no%>">
+			<% }%>        
+            <section class="order-section product-summary">
+                <h3 class="section-title">주문 상품</h3>
+<%
+for (OrderItem orderItem : order.getOrderItemList()) {
+%>                
+                <div class="product-item">
+                    <img src="images/링크버드 스피커.png" alt="링크버드 스피커">
+                    <div class="product-info-text">
+                        <h4><a href='product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>'><%=orderItem.getProduct().getP_name()%></a></h4>
+                        <p>수량: <%=orderItem.getOi_qty()%>개</p>
+                        <p class="price"><%=new DecimalFormat("#,###").format(orderItem.getOi_qty() * orderItem.getProduct().getP_price())%>원</p>
+                    </div>
+                </div>
+<%
+}
+%>
+                <div class="product-total">
+                    <span>총 상품 금액</span>
+                    <span class="total-price"><%=new DecimalFormat("#,###").format(order.getO_price())%>원</span>
+                </div>
+            </section>
 
+            <section class="order-section orderer-info">
+                <h3 class="section-title">주문자 정보</h3>
+                <div class="input-group">
+                    <label for="orderer-name">이름</label>
+                    <input type="text" id="orderer-name" name="orderer-name" value="<%=sUserId %>" readonly>
+                </div>
+                <div class="input-group">
+                    <label for="orderer-phone">연락처</label>
+                    <input type="tel" id="orderer-phone" name="orderer-phone" value="<%=loginUser.getPhone_no() %>" readonly>
+                </div>
+            </section>
 
-			<!-- include_common_left.jsp end-->
-		</div>
-		<!-- navigation end-->
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
+            <section class="order-section shipping-info">
+                <h3 class="section-title">배송 정보</h3>
+                <div class="input-group address-group">
+                    <label for="zip-code">주소</label>
+                    <!-- 
+                    <input type="text" id="zip-code" name="zip-code" placeholder="우편번호" required>
+                    -->
+                    <button type="button" class="btn-zip-search" onclick="sample4_execDaumPostcode()">우편번호 찾기</button>
+                    <input type="text" id="address1" name="address1" placeholder="기본 주소" required>
+                    <input type="text" id="address2" name="address2" placeholder="상세 주소 (건물명, 동/호수 등)" required>
+                </div>
+            </section>
+            <button type="submit" class="order-submit-button" onClick="javascript:order_create_form_submit();" "><%=new DecimalFormat("#,###").format(order.getO_price())%>원 결제하기</button>
+        </form>
+    </main>
 
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>쇼핑몰 -
-											주문/결제폼</b></td>
-								</tr>
-							</table> 
-							<!--form-->
-							<form  name="order_create_form">
-								<input type="hidden" name="buyType" value="<%=buyType%>">
-								<%for(String cart_no:cart_noStr_array){ %>
-									<input type="hidden" name="cart_no" value="<%=cart_no%>">
-								<% }%>
-								<table align=center width=80% border="0" cellpadding="0"
-									cellspacing="1" bgcolor="BBBBBB">
-									<caption style="text-align: left;">배송지정보</caption>
-									<tr>
-										<td width=112 height=26 align=left bgcolor="ffffff" class=t1>&nbsp;&nbsp;받으실 분</td>
-										
-										<td width=456 height=26 align=left bgcolor="ffffff" class=t1>test</td>
-										
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1></td>
-									</tr>
-									<tr>
-										<td width=112 height=26 align=left bgcolor="ffffff" class=t1>&nbsp;&nbsp;주소</td>
-										<td width=456 height=26 align=left bgcolor="ffffff" class=t1><input type="text" name="address" style="width:300px;margin-left:5px" onclick="sample4_execDaumPostcode()"><input type="button" onclick="sample4_execDaumPostcode()" value="우편번호 찾기"></td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>	</td>
-									</tr>
-								</table>
-								<br />
-
-								<table align=center width=80% border="0" cellpadding="0"
-									cellspacing="1" bgcolor="BBBBBB">
-									<caption style="text-align: left;">주문제품목록</caption>
-									<tr style="border: 0.1px solid">
-										<td width=290 height=25 bgcolor="E6ECDE" align=center class=t1>강아지
-											이름</td>
-										<td width=112 height=25 bgcolor="E6ECDE" align=center class=t1>수
-											량</td>
-										<td width=166 height=25 bgcolor="E6ECDE" align=center class=t1>가
-											격</td>
-										<td width=50 height=25 bgcolor="E6ECDE" align=center class=t1>비
-											고</td>
-									</tr>
-									<%
-									for (OrderItem orderItem : order.getOrderItemList()) {
-									%>
-									<!-- order item start -->
-									<tr>
-										<td width=290 height=26 align=center bgcolor="ffffff" class=t1>
-											<a
-											href='product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>'><%=orderItem.getProduct().getP_name()%></a>
-										</td>
-										<td width=112 height=26 align=center bgcolor="ffffff" class=t1><%=orderItem.getOi_qty()%></td>
-										<td width=166 height=26 align=center bgcolor="ffffff" class=t1>
-											<%=new DecimalFormat("#,###").format(orderItem.getOi_qty() * orderItem.getProduct().getP_price())%>
-										</td>
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1></td>
-									</tr>
-									<!-- cart item end -->
-									<%
-									}
-									%>
-									<tr>
-										<td width=640 colspan=4 height=26 bgcolor="ffffff" class=t1>
-											<p align=right style="padding-top: 10px">
-												<font color=#FF0000>총 주문 금액 : <%=new DecimalFormat("#,###").format(order.getO_price())%>
-													원
-												</font>
-											</p>
-										</td>
-									</tr>
-								</table>
-							</form> <br />
-							<table border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align=center>&nbsp;&nbsp; <a
-										href="javascript:order_create_form_submit();" class=m1>구매/결재하기</a>
-										&nbsp;&nbsp;<a href=product_list.jsp class=m1>계속 쇼핑하기</a>
-
-									</td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		<div id="footer">
-			<!-- include_common_bottom.jsp start-->
-
-
-			<!-- include_common_bottom.jsp end-->
-		</div>
-	</div>
-	<!--container end-->
+    <footer class="main-footer">
+        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
+    </footer>
 </body>
 </html>
