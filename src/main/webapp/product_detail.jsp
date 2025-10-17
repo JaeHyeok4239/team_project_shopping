@@ -179,9 +179,10 @@ for (Review r : reviews) {
 
       <div class="product-info">
         <h2 class="product-name"><%=product.getP_name()%></h2>
-        <div class="product-price">
-          <span class="discount-price"><%=product.getP_price()%></span>
-        </div>
+<div class="product-price">
+  <span class="discount-price"><%= new java.text.DecimalFormat("#,##0").format(product.getP_price()) %>원</span>
+</div>
+
 
         <div class="product-options">
           <div class="option-group">
@@ -209,11 +210,14 @@ for (Review r : reviews) {
               </select>
             </div>
             <div class="action-buttons">
-              <a href="javascript:add_cart_popup_window();" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
+             <button type="button" class="btn btn-primary" onclick="add_cart_popup_window()">
+  장바구니 담기(계속 쇼핑)
+</button>
               <input type="hidden" name="p_no" value="<%=product.getP_no()%>">
-              <input type="submit" value="장바구니 담기">
-              <input type="button" value="주문하기[주문폼]" onClick="order_create_form();">
-              <input type="button" value="상품리스트" onClick="productList();">
+<button type="submit" class="btn">장바구니 담기</button>
+<button type="button" class="btn btn-accent" onclick="order_create_form()">주문하기</button>
+<button type="button" class="btn btn-outline" onclick="productList()">상품리스트</button>
+
             </div>
           </form>
         </div>
