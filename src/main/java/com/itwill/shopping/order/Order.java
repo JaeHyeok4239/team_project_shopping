@@ -18,7 +18,7 @@ public class Order {
 	private String o_desc;
 	private Date o_date;
 	private int o_price;
-	private String o_address;
+	private String o_address="주소";
 	/*************FK****************/
 	private String user_id;
 	/***********List<OrderItem>****/

@@ -22,6 +22,9 @@ public class ReviewService {
 	public int reviewInsert(Review review) throws Exception{
 		return reviewDao.insertByReview(review);
 	}
+	public List<Review> reviewListByProductNo(int p_no) throws Exception {
+	    return reviewDao.selectByProductNo(p_no);
+	}
 	
 }
 

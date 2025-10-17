@@ -16,6 +16,8 @@ public interface ReviewDao {
 	//상품 번호로 리뷰 조회
 	//public Review findByNo(int re_no) throws Exception;
 	
+	public List<Review> selectByProductNo(int p_no) throws Exception;
+	
 	
 	
 	
