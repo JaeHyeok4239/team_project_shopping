@@ -15,15 +15,15 @@
 	pageEncoding="UTF-8"%>
 <%@ include file="login_check.jsp"%>
 <%
-
+/*
 if (request.getMethod().equalsIgnoreCase("GET")) {
-	response.sendRedirect("product_list.jsp?Cg_no=1");
+	response.sendRedirect("product_list.jsp");
 	return;
 }
-
+*/
 String buyType = request.getParameter("buyType");
 if (buyType == null){
-	response.sendRedirect("product_list.jsp?Cg_no=1");
+	response.sendRedirect("product_list.jsp");
 	return;
 }
 
@@ -102,7 +102,6 @@ session.setAttribute("order", order);
 <head>
 <title>쇼핑몰 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/order_style.css">
     <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
@@ -139,7 +138,6 @@ session.setAttribute("order", order);
 </script>
 </head>
 <body>
-<jsp:include page="header.jsp" />
     <main class="main-content">
         <h2 class="page-title">주문/결제</h2>
 
@@ -181,21 +179,26 @@ for (OrderItem orderItem : order.getOrderItemList()) {
                     <label for="orderer-phone">연락처</label>
                     <input type="tel" id="orderer-phone" name="orderer-phone" value="<%=loginUser.getPhone_no() %>" readonly>
                 </div>
-                 <div class="input-group">
-                    <label for="orderer-phone">주소</label>
-					<div class="input-group address-group">
-					    <input type="text" id="address1" name="address1" placeholder="기본 주소" onclick="sample4_execDaumPostcode();" required>
-					    <button type="button" class="btn-zip-search" onclick="sample4_execDaumPostcode()">우편번호 찾기</button>
-					</div>
-					<div class="input-group" style="margin-top:8px;">
-					    <input type="text" id="address2" name="address2" placeholder="상세 주소 (건물명, 동/호수 등)" required style="width:100%;">
-					</div>
-                </div>
             </section>
 
+            <section class="order-section shipping-info">
+                <h3 class="section-title">배송 정보</h3>
+                <div class="input-group address-group">
+                    <label for="zip-code">주소</label>
+                    <!-- 
+                    <input type="text" id="zip-code" name="zip-code" placeholder="우편번호" required>
+                    -->
+                    <button type="button" class="btn-zip-search" onclick="sample4_execDaumPostcode()">우편번호 찾기</button>
+                    <input type="text" id="address1" name="address1" placeholder="기본 주소" required>
+                    <input type="text" id="address2" name="address2" placeholder="상세 주소 (건물명, 동/호수 등)" required>
+                </div>
+            </section>
             <button type="submit" class="order-submit-button" onClick="javascript:order_create_form_submit();" "><%=new DecimalFormat("#,###").format(order.getO_price())%>원 결제하기</button>
         </form>
     </main>
-<jsp:include page="footer.jsp" />
+
+    <footer class="main-footer">
+        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
+    </footer>
 </body>
 </html>
