@@ -1,0 +1,485 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Montserrat', sans-serif;
+    background-color: #121212; /* 다크 모드 기본 배경색 */
+    color: #e0e0e0; /* 밝은 회색 텍스트 */
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 헤더 - 이전 페이지들과 통일 */
+.main-header {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    padding: 1rem 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #BB86FC; /* 시그니처 보라색 로고 */
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+.nav-links a,
+.user-actions a {
+    color: #a0a0a0;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.user-actions a:hover {
+    color: #BB86FC;
+}
+
+.user-actions a {
+    margin-left: 1.5rem;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    max-width: 800px; /* 주문 페이지는 중앙에 좁게 배치 */
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    text-align: center;
+    color: #61DAFB; /* 페이지 제목 강조색 */
+    margin-bottom: 3.5rem;
+    font-weight: 700;
+}
+
+.order-form {
+    background-color: #1a1a1a; /* 폼 전체 배경 */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    padding: 2.5rem;
+}
+
+.order-section {
+    background-color: #1e1e1e; /* 각 섹션 배경 */
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #BB86FC; /* 섹션 제목 보라색 */
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #333333; /* 구분선 */
+    text-align: left;
+}
+
+.sub-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    color: #61DAFB;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+
+/* 주문 상품 요약 */
+.product-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed #333333;
+}
+.product-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.product-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.product-info-text {
+    flex-grow: 1;
+    text-align: left;
+}
+.product-info-text h4 {
+    font-size: 1.1rem;
+    color: #f0f0f0;
+    margin-bottom: 0.3rem;
+}
+.product-info-text p {
+    font-size: 0.95rem;
+    color: #a0a0a0;
+}
+.product-info-text .price {
+    font-weight: bold;
+    color: #BB86FC;
+}
+.product-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333333;
+    margin-top: 1.5rem;
+}
+.product-total .total-price {
+    color: #61DAFB;
+}
+
+/* 인풋 그룹 스타일 */
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.input-group label {
+    display: block;
+    font-size: 1rem;
+    color: #cccccc;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+.input-group input[type="text"],
+.input-group input[type="tel"],
+.input-group input[type="email"],
+.input-group select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    appearance: none; /* select 화살표 기본 스타일 제거 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.input-group input[type="text"]:focus,
+.input-group input[type="tel"]:focus,
+.input-group input[type="email"]:focus,
+.input-group select:focus {
+    border-color: #BB86FC;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.3);
+}
+
+.input-group select {
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23cccccc%22%20d%3D%22M287%2069.9a14.6%2014.6%200%200%200-20.6%200L146.2%20189.2%2026.1%2069.9a14.6%2014.6%200%200%200-20.6%2020.6l130.8%20130.8a14.6%2014.6%200%200%200%2020.6%200l130.8-130.8a14.6%2014.6%200%200%200%200-20.6z%22%2F%3E%3C%2Fsvg%3E'); /* 사용자 정의 화살표 */
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 12px;
+    padding-right: 2.5rem; /* 화살표 겹치지 않게 */
+}
+
+
+/* 체크박스 그룹 */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 0.8rem;
+    accent-color: #61DAFB; /* 체크 색상 */
+    cursor: pointer;
+}
+.checkbox-group label {
+    color: #cccccc;
+    font-weight: normal;
+}
+
+
+/* 주소 그룹 */
+.address-group input {
+    margin-bottom: 0.8rem; /* 주소 필드 간 간격 */
+}
+.address-group input:last-of-type {
+    margin-bottom: 0;
+}
+.address-group button {
+    background-color: #444444;
+    color: #f0f0f0;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 1rem;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0; /* 줄바꿈 안되게 */
+}
+.address-group button:hover {
+    background-color: #555555;
+}
+.address-group input[type="text"][placeholder="우편번호"] {
+    width: calc(60% - 1.5rem); /* 우편번호 인풋 너비 조정 */
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+
+/* 결제 정보 요약 */
+.payment-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    color: #cccccc;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed #333333;
+}
+.payment-summary-row:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.payment-final-amount {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding-top: 1.5rem;
+    border-top: 1px solid #555555; /* 최종 결제 금액 위에 좀 더 진한 선 */
+    margin-top: 1.5rem;
+}
+.payment-final-amount .final-price {
+    color: #BB86FC; /* 최종 결제 금액 강조 */
+}
+
+
+/* 결제 수단 라디오 버튼 */
+.payment-method-group {
+    display: flex;
+    flex-wrap: wrap; /* 반응형을 위해 */
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.radio-card {
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 1.2rem;
+    flex: 1 1 calc(50% - 0.5rem); /* 2열로 배치 */
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.radio-card:hover {
+    border-color: #BB86FC;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.radio-card input[type="radio"] {
+    display: none; /* 실제 라디오 버튼 숨김 */
+}
+.radio-card span {
+    position: relative;
+    padding-left: 30px; /* 커스텀 체크박스 공간 */
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f0f0f0;
+}
+.radio-card span::before { /* 커스텀 라디오 버튼 스타일 */
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #666666;
+    border-radius: 50%;
+    background-color: #0a0a0a;
+    transition: all 0.2s ease;
+}
+.radio-card input[type="radio"]:checked + span::before {
+    border-color: #BB86FC;
+    background-color: #BB86FC; /* 선택 시 배경색 */
+}
+.radio-card input[type="radio"]:checked + span::after { /* 선택 시 안쪽 점 */
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #0a0a0a; /* 점 색상 */
+}
+.radio-card input[type="radio"]:checked {
+    border-color: #BB86FC;
+    box-shadow: 0 4px 10px rgba(187, 134, 252, 0.2);
+}
+
+
+/* 최종 동의 */
+.agreement-box {
+    margin-top: 3.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: flex-start; /* 텍스트가 여러 줄일 때 시작점에 맞춤 */
+    font-size: 0.95rem;
+    color: #cccccc;
+    text-align: left;
+}
+.agreement-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #61DAFB;
+    margin-right: 0.8rem;
+    flex-shrink: 0; /* 체크박스가 줄어들지 않도록 */
+}
+.agreement-box label a {
+    color: #61DAFB; /* 링크 색상 */
+    font-weight: bold;
+}
+.agreement-box label a:hover {
+    text-decoration: underline;
+    color: #00bcd4;
+}
+
+/* 최종 결제 버튼 */
+.order-submit-button {
+    width: 100%;
+    padding: 1.5rem;
+    background-color: #61DAFB; /* 결제 버튼은 시원한 아쿠아 블루 */
+    color: #121212; /* 글씨는 어둡게 */
+    border: none;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 5px 20px rgba(97, 218, 251, 0.4);
+}
+.order-submit-button:hover {
+    background-color: #00bcd4;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(97, 218, 251, 0.6);
+}
+
+
+/* 푸터 - 이전 페이지들과 통일 */
+.main-footer {
+    background-color: #1e1e1e;
+    color: #a0a0a0;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 5rem;
+    font-size: 0.9rem;
+}
+
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 0 1rem;
+    }
+
+    .order-form {
+        padding: 1.5rem;
+    }
+    
+    .page-title {
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .order-section {
+        padding: 1.5rem;
+    }
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .product-item {
+        flex-direction: column; /* 세로 정렬 */
+        align-items: flex-start;
+    }
+    .product-info-text {
+        width: 100%;
+    }
+
+    .address-group input[type="text"][placeholder="우편번호"] {
+        width: calc(100% - 1.5rem);
+        margin-right: 0;
+        margin-bottom: 0.8rem;
+    }
+    .address-group button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .payment-method-group .radio-card {
+        flex: 1 1 100%; /* 한 열로 배치 */
+    }
+
+    .order-submit-button {
+        font-size: 1.2rem;
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .navbar {
+        flex-direction: column;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    .main-header .logo, .main-header .nav-links, .main-header .user-actions {
+        margin-bottom: 0.5rem;
+    }
+    .main-header .nav-links li {
+        margin: 0 0.8rem;
+    }
+}
