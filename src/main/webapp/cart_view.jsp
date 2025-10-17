@@ -18,9 +18,10 @@
 <head>
 <title>쇼핑몰 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" href="css/main.css">
 <link rel=stylesheet href="css/styles.css" type="text/css">
 <link rel=stylesheet href="css/shop.css" type="text/css">
- 
+
 <style type="text/css" media="screen">
 </style>
 <script type="text/javascript">
@@ -47,6 +48,7 @@
 </head>
 <body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
 	marginwidth=0 marginheight=0>
+	<jsp:include page="header.jsp" />
 	<form name="cart_delete_form" style="margin:0">
 	</form>
 	<form name="cart_view_form" style="margin:0">
@@ -150,11 +152,8 @@
 			<!-- include_content.jsp end-->
 			<!-- content end -->
 		</div>
-		<!--wrapper end-->
-		<div id="footer">
 
-		</div>
 	</div>
-	<!--container end-->
+ <jsp:include page="footer.jsp" />
 </body>
 </html>

@@ -32,6 +32,7 @@ if (product == null) {
     <link rel="stylesheet" href="css/product_detail_style.css">
     <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="css/main.css">
 <script type="text/javascript">
 	function add_cart(){
 		if (<%=!isLogin%>) {
@@ -78,21 +79,10 @@ if (product == null) {
 	}
 </script>
 </head>
+
 <body>
-    <header class="main-header">
-        <nav class="navbar">
-            <h1 class="logo"><a href="#">DARK SHOP</a></h1>
-            <ul class="nav-links">
-                <li><a href="#">홈</a></li>
-                <li><a href="#">제품 목록</a></li>
-                <li><a href="#">문의</a></li>
-            </ul>
-            <div class="user-actions">
-                <a href="#">로그인</a>
-                <a href="#">장바구니</a>
-            </div>
-        </nav>
-    </header>
+<jsp:include page="header.jsp" />
+  
 	<form name="product_detail_form">
 		<input type="hidden" name="p_no" value="<%=product.getP_no()%>">
 		<input type="hidden" name="p_qty" value="1"> <input
@@ -156,8 +146,6 @@ if (product == null) {
         </div>
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
-    </footer>
+ <jsp:include page="footer.jsp" />
 </body>
 </html>
