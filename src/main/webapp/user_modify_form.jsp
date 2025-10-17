@@ -1,125 +1,80 @@
 <%@page import="com.itwill.shopping.user.User"%>
 <%@page import="com.itwill.shopping.user.UserService"%>
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-
-<%@ include file="login_check.jsp" %>  
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ include file="login_check.jsp" %>
 
 <%
-	UserService userService=new UserService();
-	User user=userService.findUser(sUserId);
-%>    
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+    UserService userService = new UserService();
+    User user = userService.findUser(sUserId);
+%>
+
+<!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<title>내정보 수정</title>
+<link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/user_modify.css">
-<title>내정보 관리</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
- 
 <script type="text/javascript">
-	function userModifyAction() {
-		document.f.action = "user_modify_action.jsp";
-		document.f.method='POST';
-		document.f.submit();
-	}
-
+    function userModifyAction() {
+        document.f.action = "user_modify_action.jsp";
+        document.f.method = "POST";
+        document.f.submit();
+    }
 </script>
-  <link rel="stylesheet" href="css/main.css">
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	<jsp:include page="header.jsp" />
-	<!-- container start-->
-	<div id="container">
-		<!-- header start -->
-		
-		<!-- header end -->
-		<!-- navigation start-->
-		
-		<!-- navigation end-->
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
 
-			<!-- include_content.jsp start-->
-			<div id="content">
+<body>
+    <jsp:include page="header.jsp" />
+ <div class="user-modify-page">
+    <main class="user-modify-container">
+        <section class="user-modify-card">
+            <h2>내 정보 수정</h2>
+            <p class="desc">회원님의 개인정보를 최신 상태로 유지하세요.</p>
 
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td>
-							<!--contents--> <br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>내정보 관리
-											- 내정보수정</b></td>
-								</tr>
-							</table> <!-- update Form  -->
-							<form name="f" method="post">
-								<table border="0" cellpadding="0" cellspacing="1" width="590"
-									bgcolor="BBBBBB">
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
-											아이디</td>
-										<td class="field">
-            								<input type="text" class="form-input readonly" value="<%=user.getUser_id()%>" >
-          								</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호</td>
-										 <td class="field">
-            								<input type="password" name="password" class="form-input" value="<%=user.getPassword()%>" >
-         								 </td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">비밀번호
-											확인</td>
-										<td class="field">
-         								   <input type="password" name="password2" class="form-input" value="<%=user.getPassword()%>">
-          								</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">이름</td>
-										<td>
-											<input type="text" name="name" class="form-input" value="<%=user.getName()%>" >
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">생년월일</td>
-										<td>
-											<input type="text" name="birth" class="form-input" value="<%=user.getBirth()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">전화번호</td>
-										<td>
-											 <input type="text" name="phone_no" class="form-input" value="<%=user.getPhone_no()%>">
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">
-											성별</td>
-										<td>
-											<input type="text" name="gender" class="form-input" value="<%=user.getGender()%>" >
-										</td>
-									</tr>
-								</table>
-								<div class="btn-row">
-        							<button type="submit" class="btn-primary">내정보수정</button>
-      							</div>
-							</form> <br>
-						</td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		
-	</div>
-	<!--container end-->
-	
+            <form name="f" method="post" action="user_modify_action.jsp" class="modify-form">
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" class="form-input readonly" value="<%=user.getUser_id()%>" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" name="password" class="form-input" value="<%=user.getPassword()%>">
+                </div>
+
+                <div class="form-group">
+                    <label>비밀번호 확인</label>
+                    <input type="password" name="password2" class="form-input" value="<%=user.getPassword()%>">
+                </div>
+
+                <div class="form-group">
+                    <label>이름</label>
+                    <input type="text" name="name" class="form-input" value="<%=user.getName()%>">
+                </div>
+
+                <div class="form-group">
+                    <label>생년월일</label>
+                    <input type="text" name="birth" class="form-input" value="<%=user.getBirth()%>">
+                </div>
+
+                <div class="form-group">
+                    <label>전화번호</label>
+                    <input type="text" name="phone_no" class="form-input" value="<%=user.getPhone_no()%>">
+                </div>
+
+                <div class="form-group">
+                    <label>성별</label>
+                    <input type="text" name="gender" class="form-input" value="<%=user.getGender()%>">
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn-primary">내정보 수정하기</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+    <jsp:include page="footer.jsp" />
 </body>
 </html>

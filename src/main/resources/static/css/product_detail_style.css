@@ -116,7 +116,9 @@ ul {
 
 .thumbnail {
 
+
 	background: #fff;
+
     width:100%;
     height: 100%;
     object-fit: cover;
@@ -273,7 +275,8 @@ ul {
     padding: 2rem;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-    width: -webkit-fill-available;
+        width: 70%;
+        margin: 0 auto;
 }
 
 .product-description div {
@@ -293,18 +296,21 @@ ul {
 	
 }
 .images_box_detail img{
-	 width: 100%;
-	
 
-    width: -webkit-fill-available;
+
+   width: -webkit-fill-available;
     margin: 0 auto;
     
    
 }
+
+
+
 .images_box_detail img{
     width: 100%;
    
 }
+
 .product-description p,
 .product-description ul {
     font-size: 1.05rem;
