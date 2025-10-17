@@ -38,14 +38,14 @@
     <h2>인기 상품</h2>
     <div class="product-list">
         <div class="product-card" onclick="location.href='#'">
-            <img src="https://cdn.sony.com/image/sony-wh-1000xm4.jpg" alt="WH-1000XM4">
+            <img src="images/헤드셋1.png" alt="WH-1000XM4">
             <div class="product-info">
                 <div class="product-title">WH-1000XM4 무선 노이즈 캔슬링 헤드폰</div>
                 <div class="product-price">₩398,000</div>
             </div>
         </div>
         <div class="product-card" onclick="location.href='#'">
-            <img src="https://cdn.sony.com/image/sony-a7c.jpg" alt="Alpha 7C">
+            <img src="images/카메라1.png" alt="Alpha 7C">
             <div class="product-info">
                 <div class="product-title">Alpha 7C 미러리스 카메라</div>
                 <div class="product-price">₩2,800,000</div>
