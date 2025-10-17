@@ -10,6 +10,7 @@
     	String cart_noStr=request.getParameter("cart_no");
     	String cart_qtyStr=request.getParameter("cart_qty");
     	CartService cartService=new CartService();
+    	
     	if(cart_qtyStr.equals("0")){
     		cartService.deleteCartItemByCartNo(Integer.parseInt(cart_noStr));
     	}else{
