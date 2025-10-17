@@ -103,6 +103,8 @@ for (Review r : reviews) {
   <link rel="stylesheet" href="css/review_nav_dark.css"><%-- 없으면 생략해도 동작 --%>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 
+ 
+
   <script type="text/javascript">
     // JSP/JS 혼용 최소화
     var IS_LOGIN = <%= isLogin ? "true" : "false" %>;
@@ -273,7 +275,7 @@ for (Review r : reviews) {
             </div>
           </div>
 
-       <div class="rv-list" id="rvList">
+        <div class="rv-list" id="rvList">
   <% if (total == 0) { %>
     <div class="rv-empty">아직 등록된 리뷰가 없습니다.</div>
   <% } else {
@@ -378,7 +380,9 @@ for (Review r : reviews) {
       <div class="rv-actions">
         <form method="post" action="review_helpful_action.jsp" class="help-form">
           <input type="hidden" name="re_no" value="<%=reNo%>"/>
-          </form>
+          <button type="submit" class="help">도움이 돼요</button>
+        </form>
+        <a class="report" href="review_report.jsp?re_no=<%=reNo%>">신고</a>
       </div>
     </article>
 

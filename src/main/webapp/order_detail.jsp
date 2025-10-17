@@ -8,163 +8,108 @@
 
 <%
 
-	String o_noStr=request.getParameter("o_no");
-	if(o_noStr==null|| o_noStr.equals("")){
-		response.sendRedirect("order_list.jsp");
-		return;
-	}
-	
-	OrderService orderService=new OrderService();
-	Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
+    String o_noStr=request.getParameter("o_no");
+    if(o_noStr==null|| o_noStr.equals("")){
+        response.sendRedirect("order_list.jsp");
+        return;
+    }
+    
+    OrderService orderService=new OrderService();
+    Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
+    if(order==null) {
+        response.sendRedirect("product_list.jsp");
+        return;
+    }
 %>     
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<title>쇼핑몰 관리</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css">
- 
-<style type="text/css" media="screen">
-/*
-form > table tr td{
-	border: 0.1px solid black;
-}
-*/
-</style>
-<script type="text/javascript">
-	
-</script>
+<meta charset="UTF-8" />
+<title>쇼핑몰 관리 - 주문 상세 내역</title>
+<link rel="stylesheet" href="css/dark_order_detail.css" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	<!-- container start-->
-	<div id="container">
-		<!-- header start -->
-		<div id="header">
-			<!-- include_common_top.jsp start-->
-		    
-			<!-- include_common_top.jsp end-->
-		</div>
-		<!-- header end -->
-		<!-- navigation start-->
-		<div id="navigation">
-			<!-- include_common_left.jsp start-->
-			
-			<!-- include_common_left.jsp end-->
-		</div>
-		<!-- navigation end-->
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
+<body>
+    <main class="main-content">
+        <h2 class="page-title">주문 상세 내역</h2>
+        <form name="f" method="post" action="order_delete_action.jsp">
+            <input type="hidden" name="o_no" value="<%=order.getO_no()%>" />
+            <div class="order-detail-wrapper">
+                <!-- 주문 정보 요약 -->
+                <section class="detail-section order-info-summary">
+                    <div class="summary-item">
+                        <span class="label">주문 번호</span>
+                        <span class="value order-number"><%=order.getO_no()%></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">주문일자</span>
+                        <span class="value">
+                            <%=new SimpleDateFormat("yyyy.MM.dd").format(order.getO_date())%>
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">주문 상태</span>
+                        <span class="value order-status status-shipping">배송 완료</span>
+                    </div>
+                </section>
 
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>쇼핑몰 -
-											주문상세조회</b></td>
-								</tr>
-							</table> <!--form-->
-							<form name="f" method="post" action="order_delete_action.jsp">
-								<input type="hidden" name="o_no" value="<%=order.getO_no()%>">
-								<table align="center" width="80%"  border="0" cellpadding="0" cellspacing="1"  bgcolor="BBBBBB" >
-									<caption style="text-align: left;">주문상세정보</caption>
-									<tr>
-										<td width=290 height=25 bgcolor="E6ECDE" align=center class=t1><font
-											>주문번호</font></td>
-										<td width=112 height=25 bgcolor="E6ECDE" align=center class=t1><font
-											>주문일</font></td>
-										<td width=166 height=25 bgcolor="E6ECDE" align=center class=t1><font
-											>주문자</font></td>
-										<td width=50 height=25 bgcolor="E6ECDE" align=center class=t1><font
-											>비 고</font></td>
-									</tr>
-									
-									
-									<tr>
-										<td width=290 height=26 align=center bgcolor="ffffff" class=t1><%=order.getO_no()%></td>
-										<td width=112 height=26 align=center bgcolor="ffffff" class=t1><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%></td>
-										<td width=166 height=26 align=center bgcolor="ffffff" class=t1><%=order.getUserid()%></td>
-										
-										<td width=50 height=26 align=center bgcolor="ffffff" class=t1>
-												<input type="submit" value="삭제">
-										</td>
-									</tr>
-								</table>
-									
-								<br/>	
-								<table align=center  width=80% border="0" cellpadding="0" cellspacing="1"  bgcolor="BBBBBB" >
-									<caption style="text-align: left;">주문제품목록</caption>
-									<tr style="border: 0.1px solid">
-										<td width=290 height=25 align=center bgcolor="E6ECDE" class=t1>강아지 이름</td>
-										<td width=112 height=25 align=center bgcolor="E6ECDE" class=t1>수 량</td>
-										<td width=166 height=25  align=center bgcolor="E6ECDE" class=t1>가 격</td>
-										<td width=50 height=25  align=center bgcolor="E6ECDE" class=t1>비 고</td>
-									</tr>
-									
-									<!-- orer item start -->
-									<%
-									int tot_price=0;
-																for(OrderItem orderItem:order.getOrderItemList()) {
-																tot_price+=orderItem.getOi_qty()*orderItem.getProduct().getP_price();
-									%>
-									<tr>
-										<td width=290 height=26 align=center  bgcolor="ffffff" class=t1>
-										<a href='product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>'>
-										<%=orderItem.getProduct().getP_name()%></a>
-										</td>
-										
-										<td width=112 height=26 align=center  bgcolor="ffffff" class=t1>
-										<%=orderItem.getOi_qty()%>
-										</td>
-										
-										<td width=166 height=26 align=center bgcolor="ffffff" class=t1>
-										<%=new DecimalFormat("#,###").format(orderItem.getOi_qty()*orderItem.getProduct().getP_price())%>
-										</td>
-										<td width=50 height=26 align=center class=t1 bgcolor="ffffff"></td>
-									</tr>
-									<%}%>
-									<!-- cart item end -->
-									<tr>
-										<td width=640 colspan=4 height=26  bgcolor="ffffff" class=t1>
-										
-											<p align=right style="padding-top: 10px">
-												<font color=#FF0000>총 주문 금액 : <%=new DecimalFormat("#,###.0").format(tot_price)%> 원
-												</font>
-											</p>
-										</td>
-									</tr>
-								</table>
-							</form> <br />
-							<table border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align=center> 
-										&nbsp;&nbsp;<a href=order_list.jsp
-										class=m1>주문목록</a>
-										&nbsp;&nbsp;<a href=product_list.jsp
-										class=m1>계속 쇼핑하기</a>
+                <!-- 주문 상품 정보 -->
+                <section class="detail-section product-list">
+                    <h3 class="section-title">주문 상품 정보</h3>
+                    <%
+                        int tot_price=0;
+                        for(OrderItem orderItem:order.getOrderItemList()) {
+                            tot_price+=orderItem.getOi_qty()*orderItem.getProduct().getP_price();
+                    %>
+                    <div class="product-item">
+                        <!-- 다크 테마에 맞는 고화질 아이콘 or 이미지로 교체 -->
+                        <img src="images/product_dark_placeholder.png" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
+                        <div class="product-details-text">
+                            <h4><a href="product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>"><%=orderItem.getProduct().getP_name()%></a></h4>
+                            <p class="product-qty-price">
+                                수량: <%=orderItem.getOi_qty()%>개 / 가격: <%=new DecimalFormat("#,###").format(orderItem.getOi_qty()*orderItem.getProduct().getP_price())%>원
+                            </p>
+                        </div>
+                    </div>
+                    <% } %>
+                </section>
 
-									</td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		<div id="footer">
-			<!-- include_common_bottom.jsp start-->
-		
-			<!-- include_common_bottom.jsp end-->
-		</div>
-	</div>
-	<!--container end-->
+                <!-- 배송 정보 -->
+                <section class="detail-section shipping-info">
+                    <h3 class="section-title">배송 정보</h3>
+                    <div class="info-row">
+                        <span class="label">받는 사람</span>
+                        <span class="value"><%=order.getUserid()%></span>
+                    </div>
+                    <div class="info-row address-row">
+                        <span class="label">주소</span>
+                        <span class="value"><%=order.getO_address() %></span>
+                    </div>
+                </section>
+
+                <!-- 결제 정보 -->
+                <section class="detail-section payment-info">
+                    <h3 class="section-title">결제 정보</h3>
+                    <div class="info-row">
+                        <span class="label">총 상품 금액</span>
+                        <span class="value"><%=new DecimalFormat("#,###").format(tot_price)%> 원</span>
+                    </div>
+                </section>
+
+                <!-- 삭제 버튼 -->
+                <div class="order-buttons">
+    <form name="f" method="post" action="order_delete_action.jsp" style="display: inline;">
+        <input type="hidden" name="o_no" value="<%=order.getO_no()%>" />
+        <button type="submit" class="btn btn-delete">주문 삭제</button>
+    </form>
+    
+    <a href="order_list.jsp" class="btn btn-secondary">주문 목록</a>
+    <a href="product_list.jsp?Cg_no=1" class="btn btn-primary">계속 쇼핑하기</a>
+</div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
+    </footer>
 </body>
 </html>

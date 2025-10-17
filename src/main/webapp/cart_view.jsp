@@ -31,8 +31,11 @@
             document.cart_view_form.submit();
         }
     </script>
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+
+<jsp:include page="header.jsp" />
     <form name="cart_delete_form" style="display:none;"></form>
     <form name="cart_view_form" style="display:none;">
         <input type="hidden" name="buyType">
@@ -200,12 +203,13 @@
 
 
         <div class="footer-buttons">
-            <a href="product_list.jsp" class="btn btn-outline">계속 쇼핑하기</a>
+            <a href="product_list.jsp?Cg_no=1" class="btn btn-outline">계속 쇼핑하기</a>
             <% if (cartList.size() > 0) { %>
                 <a href="javascript:cart_view_form_order_submit();" class="btn">총 <%=cartList.size()%>개 주문하기</a>
                 <a href="javascript:cart_delete_action();" class="btn btn-outline">장바구니 비우기</a>
             <% } %>
         </div>
     </div>
+    <jsp:include page="footer.jsp" />
 </body>
 </html>
