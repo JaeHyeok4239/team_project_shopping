@@ -12,7 +12,7 @@
     <div class="logo">SONY</div>
     <nav>
         <ul>
-            <li><a href="main.jsp">홈</a></li>
+            <li><a href="shopping_main.jsp">홈</a></li>
 
             <!-- ▼ 제품 드롭다운 -->
             <li class="dropdown">
