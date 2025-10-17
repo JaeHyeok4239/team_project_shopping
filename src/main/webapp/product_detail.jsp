@@ -93,7 +93,7 @@ if (product == null) {
         <div class="product-detail-wrapper">
             <div class="product-image-gallery">
                 <div class="thumbnail-images">
-                    <img src="https://via.placeholder.com/100x100/404040/F0F0F0?text=썸네일1" alt="썸네일 1" class="thumbnail active">
+                    <img src="images/<%= product.getP_image()%>" alt="썸네일 1" class="thumbnail active">
                 </div>
             </div>
 
@@ -139,11 +139,13 @@ if (product == null) {
 				</div>
                 
             </form>
-                <div class="product-description">
-                    <h3>상품 상세 설명</h3>
-                    <p><%=product.getP_desc()%> </p>
-                </div>
+              
             </div>
+              <div class="product-description">
+                    <div>상품 상세 설명</div>
+                    <div class="images_box_detail"><img src="images/<%= product.getP_desc()%>" alt="썸네일 1" >
+                 </div>
+                </div>
         </div>
     </main>
 

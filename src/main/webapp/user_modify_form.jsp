@@ -6,10 +6,7 @@
 <%@ include file="login_check.jsp" %>
 
 <%
-	if(request.getMethod().equalsIgnoreCase("GET")){
-		response.sendRedirect("shopping_main.jsp");
-		return;
-	}
+
 	UserService userService=new UserService();
 	User user=userService.findUser(sUserId);
 %>    
@@ -28,9 +25,11 @@
 	}
 
 </script>
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
 	marginwidth=0 marginheight=0>
+	<jsp:include page="header.jsp" />
 	<!-- container start-->
 	<div id="container">
 		<!-- header start -->
@@ -125,5 +124,6 @@
 		
 	</div>
 	<!--container end-->
+	<jsp:include page="footer.jsp" />
 </body>
 </html>
