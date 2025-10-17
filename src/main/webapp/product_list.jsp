@@ -73,7 +73,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
           <article class="card">
             <div class="thumb">
              <a href="product_detail.jsp?p_no=<%=product.getP_no()%>">
-             <img width="88px" height="65px" src="image/<%= product.getP_image()%>" border="0">
+             <img width="88px" height="65px" src="images/<%= product.getP_image()%>" border="0">
              </a>
             </div>
             <div class="meta">
