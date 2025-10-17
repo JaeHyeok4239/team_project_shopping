@@ -16,6 +16,7 @@
 
 <%
 
+
 if (sUserId == null) {
     response.sendRedirect("user_login_form.jsp");
     return;
