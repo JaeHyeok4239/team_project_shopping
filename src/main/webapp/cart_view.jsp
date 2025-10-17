@@ -8,12 +8,13 @@
 <%
     CartService cartService = new CartService();
     List<Cart> cartList = cartService.getCartItemByUserId(sUserId);
+    int tot_price = 0; // 선언 한 번만
 %>
 
 <!DOCTYPE html>
 <html>
 <head>
-<<<<<<< HEAD
+
 <title>장바구니</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <link rel=stylesheet href="css/styles.css" type="text/css">
@@ -137,7 +138,7 @@
 		document.cart_delete_form.action='cart_delete_action.jsp';
 		document.cart_delete_form.submit();
 	}
-=======
+
     <title>다크모드 쇼핑몰 - 장바구니</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/dark-cart.css" />
@@ -147,7 +148,7 @@
             document.cart_delete_form.action = 'cart_delete_action.jsp';
             document.cart_delete_form.submit();
         }
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
+
 
         function cart_view_form_order_submit() {
             document.cart_view_form.method = 'POST';
@@ -158,15 +159,15 @@
     </script>
 </head>
 <body>
-<<<<<<< HEAD
-=======
+
+
     <form name="cart_delete_form" style="display:none;"></form>
     <form name="cart_view_form" style="display:none;">
         <input type="hidden" name="buyType">
     </form>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
-<<<<<<< HEAD
+
+
   <!-- 상단 헤더 -->
   <header class="topbar">
     <div class="wrap">
@@ -174,18 +175,18 @@
       <nav class="crumb">HOME / CART</nav>
     </div>
   </header>
-=======
+
     <div id="container">
         <h2>🛒 장바구니</h2>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
-<<<<<<< HEAD
+
+
   <!-- 전체 비우기/주문 폼 (PRG용) -->
   <form id="clearForm" action="cart_delete_action.jsp" method="post"></form>
   <form id="orderForm" action="order_create_form.jsp" method="post">
     <input type="hidden" name="buyType" value="cart">
   </form>
-=======
+
         <table class="cart-table">
             <thead>
                 <tr>
@@ -198,7 +199,6 @@
             </thead>
             <tbody>
             <% 
-                int tot_price = 0;
                 for (Cart cart : cartList) {
                     int itemPrice = cart.getProduct().getP_price() * cart.getC_qty();
                     tot_price += itemPrice;
@@ -223,6 +223,7 @@
 >>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   <main class="wrap">
     <!-- 페이지 헤더 -->
     <section class="page-head">
@@ -238,9 +239,12 @@
     </section>
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
         <div class="totals">
             총 주문 금액: <%=new DecimalFormat("#,##0").format(tot_price)%> 원
         </div>
+<<<<<<< HEAD
 =======
 			<!-- include_content.jsp start-->
 			<div id="content">
@@ -330,6 +334,8 @@
 		<!--wrapper end-->
 		<div id="footer">
 >>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
+>>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
+=======
 >>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
 
 <<<<<<< HEAD
