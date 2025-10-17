@@ -129,14 +129,14 @@ if (product == null) {
                   </select>                          
                     </div>
                 </div>
-                <div class="action-buttons">
-                              <a href="javascript:add_cart_popup_window(this.parentElement);" title="장바구니담기[계속쇼핑팝업]">장바구니담기[계속쇼핑팝업]</a>
-               <input type="hidden" name=p_no value="<%=product.getP_no()%>">               
-                     <input type="button" value="주문하기[주문폼]"
-                              onClick="order_create_form();">
-                    <input type="button" value="상품리스트" onClick="productList();">
-              
-                </div>
+				<div class="action-buttons">
+					<input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
+				    <button type="button" class="btn-add-to-cart" onclick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
+				    
+				    <button type="button" class="btn-buy-now" onclick="order_create_form();">주문하기</button>
+				    
+				    <button type="button" class="btn-wishlist" onclick="productList();">상품 리스트</button>
+				</div>
                 
             </form>
                 <div class="product-description">
