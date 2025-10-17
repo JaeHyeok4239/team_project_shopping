@@ -1,0 +1,120 @@
+  /* ========== 공통 초기화 ========== */
+  * { margin:0; padding:0; box-sizing: border-box; }
+
+  /* ========== 다크 테마 바탕 ========== */
+  body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000;               /* 완전 블랙 */
+    color: #e0e0e0;                       /* 본문 글자 */
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ========== 테이블 폼 ========== */
+  .form-table {
+    width: 100%;
+    margin : 0 auto;
+    max-width : 420px;
+  }
+  
+
+  .form-table tr + tr td { border-top: 1px solid #222; }
+
+  .form-table td {
+    padding: .85rem 1rem;
+    vertical-align: middle;
+    font-size: .95rem;
+  }
+
+  .form-table td.label {
+    width: 150px;
+    color: #cfcfcf;
+    background: #181818;                   /* 라벨 영역 살짝 구분 */
+    white-space: nowrap;
+  }
+
+  .form-table td.field { background: #121212; }
+
+  /* ========== 인풋 공통 ========== */
+  .form-input {
+    width: 100%;
+    max-width: 280px;                      /* 너무 길게 안 늘어나게 */
+    padding: .7rem 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    font-size: .95rem;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .form-input::placeholder { color:#888; }
+
+  .form-input:focus {
+    outline: none;
+    border-color: #8800EE;
+    box-shadow: 0 0 0 3px rgba(136,0,238,.3);
+  }
+
+  /* 읽기전용(아이디) */
+  .readonly {
+    opacity: .85;
+    background: #0e0e0e;
+    color: #cfcfcf;
+  }
+
+  /* ========== 버튼 ========== */
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    width : 100%;
+    margin-top : 1.8rem;
+    max-width : 420px;
+  }
+
+  .btn-primary {
+    width: 220px;
+    padding: .95rem 1rem;
+    background: #ffff80;                  /* 동일한 포인트 */
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color .25s ease, box-shadow .25s ease, transform .05s ease;
+  }
+  .btn-primary:hover {
+    background: #f0f06a;
+    box-shadow: 0 0 15px rgba(136,0,238,.5);
+  }
+  .btn-primary:active { width : 220px; margin : 0; }
+
+  /* ========== 상단/하단 여백 반응형 보정 ========== */
+  @media (max-width: 520px) {
+    .form-table td { padding: .7rem .8rem; }
+    .form-table td.label { width: 110px; }
+    .form-input { max-width: 100%; }
+  }
+  
+/* 1) 예전 테이블 전체 배경(회색) 제거 */
+table[bgcolor="BBBBBB"]      { background-color: transparent !important; }
+
+/* 2) 라벨 셀(연녹색/회색) → 다크 톤으로 */
+td[bgcolor="E6ECDE"]         { background-color: #181818 !important; color: #cfcfcf !important; }
+
+/* 3) 입력 셀(하양) → 다크 톤으로 */
+td[bgcolor="ffffff"], td[bgcolor="FFFFFF"] { background-color: #121212 !important; color: #f0f0f0 !important; }
+
+/* 4) 혹시 다른 곳에 남아있는 bgcolor도 모두 무력화 */
+table[bgcolor], tr[bgcolor], td[bgcolor] { background-color: transparent !important; }
+
+/* 5) 우리 폼 테이블의 기본 바탕 재지정(덮어쓰기) */
+.form-table { background-color: #111 !important; }
+.form-table td.label { background-color: #181818 !important; color:#cfcfcf !important; }
+.form-table td.field { background-color: #121212 !important; color:#f0f0f0 !important; }
+
+
+/* 6) 입력 폰트 가독성 보정 */
+.form-input { color:#f0f0f0 !important; }
+.form-input::placeholder { color:#888 !important; }
