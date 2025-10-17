@@ -17,9 +17,9 @@
 		password=request.getParameter("password");
 		UserService userService=new UserService();
 		User loginUser = userService.login(userId, password);
-		session.setAttribute("sUserId", userId);
+		session.setAttribute("sUserId", loginUser.getUser_id());
 		session.setAttribute("sUser", loginUser);
-		response.sendRedirect("shopping_main.jsp");
+		response.sendRedirect(request.getContextPath() + "/shopping_main.jsp");
 		
 	}catch(UserNotFoundException e){
 		/*********************case3[forward]****************/

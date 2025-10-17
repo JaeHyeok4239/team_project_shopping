@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ include file="login_check.jspf" %>      
+<%@ include file="login_check.jsp" %>      
 <%
 	session.invalidate();
 	response.sendRedirect("shopping_main.jsp");
