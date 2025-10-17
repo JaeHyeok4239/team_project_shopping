@@ -1,0 +1,93 @@
+/* 기본 바디 스타일 */
+body {
+  background-color: #121212 !important;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0; padding: 0;
+}
+
+/* 링크 색상 */
+a {
+  color: #82aaff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* 컨테이너와 레이아웃 스타일 */
+.container, .layout, main {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+/* 카드 스타일 */
+.card {
+  background-color: #272727;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+}
+
+/* 썸네일 이미지 */
+.thumb img {
+  border-radius: 4px;
+  width: 88px;
+  height: 65px;
+  object-fit: cover;
+  margin-right: 16px;
+}
+
+/* 메타 정보 */
+.meta {
+  flex-grow: 1;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 0.9em;
+  color: #bbbbbb;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-weight: bold;
+  color: #ffa726;
+  margin-bottom: 12px;
+}
+
+/* 버튼 영역 */
+.actions button {
+  background-color: #3a3a3a;
+  border: none;
+  padding: 8px 12px;
+  margin-right: 8px;
+  border-radius: 4px;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.actions button.primary {
+  background-color: #ff7043;
+}
+
+.actions button.primary:hover {
+  background-color: #ff5722;
+}
+
+.actions button.secondary:hover {
+  background-color: #5a5a5a;
+}

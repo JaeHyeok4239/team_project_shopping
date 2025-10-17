@@ -29,7 +29,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sony Store</title>
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
-  <link rel="stylesheet" href="css/sony_camera.css" type="text/css">
+  <link rel="stylesheet" href="css/product_list.css" type="text/css">
   <link rel="stylesheet" href="css/main.css">
  	
 </head>
@@ -37,10 +37,7 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
 <body>
 <jsp:include page="header.jsp" />
   <div class="container">
-  
     <div class="layout">
-
-
       <main>
         <section class="products" id="productGrid">
           <!-- 반복되는 카드: 실제로는 서버/JS로 동적 생성 -->
@@ -73,6 +70,8 @@ List<Product> findbyFK = productService.findbyFK(Integer.parseInt(cg_no1));
       </main>
     </div>
   </div>
+
+<jsp:include page="footer.jsp" />
 
 </body>
 </html>
