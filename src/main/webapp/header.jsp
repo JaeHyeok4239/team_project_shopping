@@ -9,14 +9,14 @@
 %>
 
 <header>
-    <div class="logo">SONY</div>
+    <div class="logo"><a href="shopping_main.jsp"><img width="88px" height="65px" src="https://store.sony.co.kr/static/media/logo.cae2c042.svg" border="0"></a></div>
     <nav>
         <ul>
             <li><a href="shopping_main.jsp">홈</a></li>
 
             <!-- ▼ 제품 드롭다운 -->
             <li class="dropdown">
-                <a href="#">제품</a>
+                <div>제품</div>
                 <ul class="dropdown-menu">
                     <% for(Category category : categoryList){ %>
                         <li>
@@ -27,10 +27,8 @@
                     <% } %>
                 </ul>
             </li>
-
-            <li><a href="#">지원</a></li>
-            <li><a href="#">이벤트</a></li>
-            <li><a href="#">고객센터</a></li>
+            <li><a href="#">고객게시판</a></li>
         </ul>
+   		<div></div>
     </nav>
 </header>

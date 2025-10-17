@@ -16,8 +16,9 @@ List<Order> orderList = orderService.orderList(sUserId);
 <head>
 <title>쇼핑몰 관리</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css">
+    <link rel="stylesheet" href="css/order_list_style.css">
+    <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
  
 <style type="text/css" media="screen">
 </style>
@@ -29,99 +30,58 @@ List<Order> orderList = orderService.orderList(sUserId);
 	}
 </script>
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-<form name="order_delete_all_form" style="margin: 0">
-</form>	
-	<!-- container start-->
-	<div id="container">
-		<!-- header start -->
-		<div id="header">
-			<!-- include_common_top.jsp start-->
-
-			<!-- include_common_top.jsp end-->
-		</div>
-		<!-- header end -->
-		<!-- navigation start-->
-		<div id="navigation">
-			<!-- include_common_left.jsp start-->
-
-			<!-- include_common_left.jsp end-->
-		</div>
-		<!-- navigation end-->
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
-
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>쇼핑몰 -
-											주문 목록</b></td>
-								</tr>
-							</table> <!--form-->
-							<form name="f" method="post">
-								<table align=center width=80%  border="0" cellpadding="0"
-									cellspacing="1" bgcolor="BBBBBB">
-									<tr>
-										<td width=145 height=25 bgcolor="E6ECDE" align=center class=t1><font>주문번호</font></td>
-										<td width=145 height=25 bgcolor="E6ECDE" align=center class=t1><font>주문이름</font></td>
-										<td width=112 height=25 bgcolor="E6ECDE" align=center class=t1><font>주문날짜</font></td>
-										<td width=136 height=25 bgcolor="E6ECDE" align=center class=t1><font>주문가격</font></td>
-										<td width=80 height=25 bgcolor="E6ECDE" align=center class=t1><font></font></td>
-									</tr>
-
-									<!-- order start -->
-									<%
-									for (Order order : orderList) {
-									%>
-									<tr>
-										<td width=145 height=26 align=center bgcolor="ffffff" class=t1><%=order.getO_no()%></td>
-										<td width=145 height=26 align=center bgcolor="ffffff" class=t1><%=order.getO_desc()%></td>
-										<td width=112 height=26 align=center bgcolor="ffffff" class=t1><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%></td>
-										<td width=136 height=26 align=center bgcolor="ffffff" class=t1><%=new DecimalFormat("#,###").format(order.getO_price())%></td>
-										<td width=80 height=26 align=center bgcolor="ffffff" class=t1><a
-											href="order_detail.jsp?o_no=<%=order.getO_no()%>" class=m1>주문상세</a></td>
-									</tr>
-									<%
-									}
-									%>
-									<!-- order end -->
+<body>
 
 
+    <main class="main-content">
+        <h2 class="page-title">주문 내역</h2>
+		<form name="f" method="post">
+        <div class="order-list-container">
+<%
+for (Order order : orderList) {
+%>
+            <!-- 주문 카드 1 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">주문번호: <%=order.getO_no()%></span>
+                    <span class="order-date"><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%> 주문</span>
+                </div>
+                <div class="order-details-summary">
+                <!-- 
+                    <img src="https://via.placeholder.com/100x100/404040/F0F0F0?text=제품1" alt="블랙 펄 이어링">
+                  -->
+                    <div class="product-summary-text">
+                        <h4><%=order.getO_desc()%></h4>
+                        <p class="order-total-price">총 <%=new DecimalFormat("#,###").format(order.getO_price())%>원</p>
+                    </div>
+                    <div class="order-status-actions">
+                        <span class="order-status status-shipping">주문완료</span>
+                        <button class="btn-detail-view" ><a href="order_detail.jsp?o_no=<%=order.getO_no()%>">주문 상세 보기</a></button>
+                    </div>
+                </div>
+            </div>
+<%	
+}
+%>     
 
+			</form>
+<%
+	if(orderList==null){
+%>
+            <!-- 주문 내역이 없을 경우 메시지 -->
+            <div class="no-orders" style="display: block;">
+                <p>아직 주문 내역이 없습니다. 새로운 아이템을 발견해보세요!</p>
+                <a href="product_list.jsp" class="btn-shop-now">쇼핑하러 가기</a>
+            </div>
+<%		
+	}
+%>        
 
-								</table>
-							</form> <br />
-							<table border="0" cellpadding="0" cellspacing="1" width="590">
-								<tr>
-									<td align=center>&nbsp;&nbsp;
-									<a href=product_list.jsp
-										class=m1>계속 구경하기</a>
-									<a href='javascript:order_delete_all_action();'
-										class=m1>주문전체삭제</a>
-									</td>
-									
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		<div id="footer">
-			<!-- include_common_bottom.jsp start-->
-	
-			<!-- include_common_bottom.jsp end-->
-		</div>
-	</div>
-	<!--container end-->
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 DARK SHOP. All rights reserved.</p>
+    </footer>
 </body>
 </html>

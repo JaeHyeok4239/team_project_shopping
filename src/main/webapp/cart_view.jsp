@@ -31,8 +31,11 @@
             document.cart_view_form.submit();
         }
     </script>
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+
+<jsp:include page="header.jsp" />
     <form name="cart_delete_form" style="display:none;"></form>
     <form name="cart_view_form" style="display:none;">
         <input type="hidden" name="buyType">
@@ -62,7 +65,15 @@
                     <td class="cart-item-name">
                         <a href="product_detail.jsp?p_no=<%=cart.getProduct().getP_no()%>"><%=cart.getProduct().getP_name()%></a>
                     </td>
-                    <td><%=cart.getC_qty()%></td>
+                   <td>
+   					 <form action="cart_update_item_action.jsp" method="post" class="qty-form">
+      				  <input type="hidden" name="cart_no" value="<%=cart.getC_no()%>">
+       				 <button type="submit" name="cart_qty" value="<%=cart.getC_qty() - 1 %>" class="qty-btn">-</button>
+      				  <span class="qty-value"><%=cart.getC_qty()%></span>
+       				 <button type="submit" name="cart_qty" value="<%=cart.getC_qty() + 1 %>" class="qty-btn">+</button>
+    				</form>
+				</td>
+
                     <td><%=new DecimalFormat("#,##0").format(itemPrice)%> 원</td>
                     <td>
                         <form action="cart_delete_item_action.jsp" method="post" style="margin:0;">
@@ -80,12 +91,13 @@
         </div>
 
         <div class="footer-buttons">
-            <a href="product_list.jsp" class="btn btn-outline">계속 쇼핑하기</a>
+            <a href="product_list.jsp?Cg_no=1" class="btn btn-outline">계속 쇼핑하기</a>
             <% if (cartList.size() > 0) { %>
                 <a href="javascript:cart_view_form_order_submit();" class="btn">총 <%=cartList.size()%>개 주문하기</a>
                 <a href="javascript:cart_delete_action();" class="btn btn-outline">장바구니 비우기</a>
             <% } %>
         </div>
     </div>
+    <jsp:include page="footer.jsp" />
 </body>
 </html>
