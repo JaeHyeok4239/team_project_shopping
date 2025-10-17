@@ -48,7 +48,7 @@ if (session.getAttribute("sUserId") != null) {
  			var top = Math.ceil(( window.screen.height)/3); 
  			console.log(left);
  			console.log(top);
- 			var cartWin = window.open("about:blank","cartForm","width=500px,height=600px,top="+top+",left="+left+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+ 			var cartWin = window.open("about:blank","cartForm","width=500px,height=500px,top="+top+",left="+left+",location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
  			f.action = 'cart_add_action_popup_window.jsp';
  			f.target = 'cartForm';
  			f.method = 'POST';

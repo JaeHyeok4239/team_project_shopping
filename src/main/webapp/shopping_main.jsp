@@ -37,7 +37,7 @@ List<Category> categoryList = categoryService.categoryList();
 <section class="categories">
 	<% for (Category category : categoryList) { %>
     	<div class="category-card" onclick="location.href='<%=request.getContextPath()%>/product_list.jsp?category.getCg_no()%>'">
-        	<img src="images/헤드셋2.png" alt="<%=category.getCg_name() %>">
+        	<img src="images/<%=category.getCg_name() %>.png" alt="<%=category.getCg_name() %>">
         	<h3><%=category.getCg_name() %></h3>
     	</div>
    
