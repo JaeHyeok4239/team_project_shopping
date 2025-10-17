@@ -9,110 +9,64 @@
 	
 %>    
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<html lang="ko">
 <head>
-<title>내정보</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css">
- 
-<script type="text/javascript">
-	
-	function userModify() {
-		document.f.action = "user_modify_form.jsp";
-		document.f.method = "POST";
-		document.f.submit();
-	}
-	function userRemove() {
-		if (confirm("정말 삭제하시겠습니까?")) {
-			document.f.action = "user_remove_action.jsp";
-			document.f.method='POST';
-			document.f.submit();
-		}
-	}
-</script>
+<meta charset="UTF-8">
+<title>내 정보</title>
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/user_view.css">
+<script>
+function userModify() {
+    document.f.action = "user_modify_form.jsp";
+    document.f.submit();
+}
+function userRemove() {
+    if (confirm("정말 삭제하시겠습니까?")) {
+        document.f.action = "user_remove_action.jsp";
+        document.f.submit();
+    }
+}
+</script>
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
+<body>
 <jsp:include page="header.jsp" />
-	<div id="container">
 
-		<div id="wrapper">
-			<!-- content start -->
+<main class="user-container">
+    <section class="user-card">
+        <h2>내 정보</h2>
 
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td>
-							<!--contents--> <br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp;<b>내정보 관리
-											- 내정보보기</b></td>
-								</tr>
-							</table> <!-- view Form  -->
-							<form name="f" method="post">
-								<table border="0" cellpadding="0" cellspacing="1" width="590"
-									bgcolor="BBBBBB">
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
-											아이디</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10">
-											<%=user.getUser_id()%>
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">이름</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10">
-											<%=user.getName()%>
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">생년월일
-											</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10">
-											<%=user.getBirth()%>
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">전화번호
-											</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10">
-											<%=user.getPhone_no()%>
-										</td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">성별
-											</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10">
-											<%=user.getGender()%>
-										</td>
-									</tr>
-								</table>
-							</form> <br />
-							<table border="0" cellpadding="0" cellspacing="1">
-								<tr>
-									<td align=center>
-									<input type="button" value="내정보수정" onClick="userModify()">&nbsp; 
-									<input type="button" value="탈퇴" onClick="userRemove()">&nbsp;
-									</td>
-								</tr>
-							</table>
-						</td>
-					</tr>
-				</table>
-			</div>
-			
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		
-	</div>
-	<!--container end-->
-	<jsp:include page="footer.jsp" />
+        <form name="f" method="post" class="user-form">
+            <dl class="user-info">
+                <div class="info-row">
+                    <dt>아이디</dt>
+                    <dd><%= user.getUser_id() %></dd>
+                </div>
+                <div class="info-row">
+                    <dt>이름</dt>
+                    <dd><%= user.getName() %></dd>
+                </div>
+                <div class="info-row">
+                    <dt>생년월일</dt>
+                    <dd><%= user.getBirth() %></dd>
+                </div>
+                <div class="info-row">
+                    <dt>전화번호</dt>
+                    <dd><%= user.getPhone_no() %></dd>
+                </div>
+                <div class="info-row">
+                    <dt>성별</dt>
+                    <dd><%= user.getGender() %></dd>
+                </div>
+            </dl>
+
+            <div class="btn-group">
+                <button type="button" class="btn primary" onclick="userModify()">내정보 수정</button>
+                <button type="button" class="btn danger" onclick="userRemove()">회원 탈퇴</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<jsp:include page="footer.jsp" />
 </body>
 </html>
