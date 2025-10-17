@@ -56,16 +56,16 @@ public class ReviewDaoImplMybatis implements ReviewDao{
 		sqlSession.close();
 		return reviewList;
 	}
-/*
+
 	@Override
-	public List<Review> findByProduct(int p_no) throws Exception {
+	public List<Review> selectByProductNo(int p_no) throws Exception {
 		SqlSession sqlSession = sqlSessionFactory.openSession(true);
 		ReviewMapper reviewMapper = sqlSession.getMapper(ReviewMapper.class);
-		List<Review> reviewList = reviewMapper.findByProduct(p_no);
+		List<Review> reviewList = reviewMapper.selectByProductNo(p_no);
 		sqlSession.close();
 		return reviewList;
 	}
-
+/*
 	@Override
 	public Review findByNo(int re_no) throws Exception {
 		SqlSession sqlSession = sqlSessionFactory.openSession(true);
