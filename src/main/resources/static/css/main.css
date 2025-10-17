@@ -359,12 +359,12 @@ nav ul li div {
 .dropdown:hover .dropdown-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-45.7%) translateY(0);
+    transform: translateX(-50%) translateY(0);
 }
 
 /* hover 해제 시 자연스럽게 사라짐 */
 .dropdown:not(:hover) .dropdown-menu {
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-45.7%) translateY(-10px);
+    transform: translateX(-50%) translateY(-10px);
 }
