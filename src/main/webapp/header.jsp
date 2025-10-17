@@ -29,6 +29,13 @@
             </li>
             <li><a href="#">고객게시판</a></li>
         </ul>
-   		<div></div>
+   	
     </nav>
+    	<div class="login_cart">
+   			<ul>
+   			<li><a href="user_login_form.jsp">로그인</a></li>
+   			<li><a href="cart_view.jsp">장바구니</a></li>
+   			</ul>		
+   		</div>
+
 </header>
