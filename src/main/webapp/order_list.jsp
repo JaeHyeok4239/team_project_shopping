@@ -76,7 +76,7 @@ for (Order order : orderList) {
 
 			</form>
 <%
-	if(orderList==null){
+	if(orderList==null || orderList.size()==0){
 %>
             <!-- 주문 내역이 없을 경우 메시지 -->
             <div class="no-orders" style="display: block;">

@@ -77,6 +77,14 @@ if (product == null) {
    function productList() {
       location.href = 'product_list.jsp?Cg_no=1';
    }
+   
+   function changeValue(){
+	   var price = <%=product.getP_price()%>;
+	   if(price==null|| price== "" || price==undefined)
+		   price = 0;
+	   var selectedQty = document.add_cart_form.cart_qty.value;
+		document.all.price.innerHTML = price * selectedQty;   
+   }
 </script>
 </head>
 
@@ -100,7 +108,7 @@ if (product == null) {
             <div class="product-info">
                 <h2 class="product-name"><%=product.getP_name()%></h2>
                 <div class="product-price">
-                    <span class="discount-price"><%=product.getP_price()%></span>
+                    <span class="discount-price" id="price"><%=product.getP_price()%></span>
                 </div>
 
                 <div class="product-options">
@@ -115,7 +123,7 @@ if (product == null) {
                     <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">                    
                     <div class="option-group">
                         <label for="quantity-input">수량:</label>
-                  <select name="cart_qty">
+                  <select name="cart_qty" onChange="javaScript:changeValue();">
                      <option value="1">1
                      <option value="2">2
                      <option value="3">3
