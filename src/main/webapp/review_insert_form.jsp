@@ -14,7 +14,7 @@
 </head>
 <body>
 <form action="review_insert_action.jsp"method="post">
-	번호 : <input type="text" name="re_no"><br>
+	번호 : <input type="hidden" name="re_no"><br>
 	이름 : <input type="text" name="re_name"><br>
 	내용 : <input type="text" name="re_content"><br>
 	별점 : <input type="text" name="re_rating"><br>
