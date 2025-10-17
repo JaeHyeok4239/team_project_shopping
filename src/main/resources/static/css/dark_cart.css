@@ -1,0 +1,94 @@
+/* 다크 테마용 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap');
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  font-family: 'Noto Sans', sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+a {
+  color: #0070f0;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+#container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1e1e1e;
+  margin-bottom: 30px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+th {
+  background-color: #2a2a2a;
+  color: #cccccc;
+  font-weight: bold;
+}
+
+td img {
+  width: 50px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.btn {
+  background-color: #0070f0;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #0058c7;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid #666;
+  color: #ccc;
+}
+
+.btn-outline:hover {
+  border-color: #aaa;
+  color: #fff;
+}
+
+.footer-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.total-price {
+  text-align: right;
+  font-size: 18px;
+  color: #f44336;
+  padding: 10px 0;
+}

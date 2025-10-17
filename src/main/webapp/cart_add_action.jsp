@@ -12,7 +12,7 @@
        	2.장바구니에 제품을담고 cart_view.jsp로redirection
        	*/
        	try{
-       	String cart_qtyStr=request.getParameter("c_qty");
+       	String cart_qtyStr=request.getParameter("cart_qty");
        	String p_noStr=request.getParameter("p_no");
        	CartService cartService=new CartService();
        	cartService.addCart(sUserId,Integer.parseInt(p_noStr),Integer.parseInt(cart_qtyStr));

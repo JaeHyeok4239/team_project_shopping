@@ -7,8 +7,8 @@
     		response.sendRedirect("product_list.jsp");
     		return;
     	}
-    	String cart_noStr=request.getParameter("c_no");
-    	String cart_qtyStr=request.getParameter("c_qty");
+    	String cart_noStr=request.getParameter("cart_no");
+    	String cart_qtyStr=request.getParameter("cart_qty");
     	CartService cartService=new CartService();
     	if(cart_qtyStr.equals("0")){
     		cartService.deleteCartItemByCartNo(Integer.parseInt(cart_noStr));
