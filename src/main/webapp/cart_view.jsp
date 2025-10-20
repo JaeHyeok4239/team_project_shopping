@@ -40,6 +40,10 @@
   a {
     color: #66b3ff; /* 링크는 살짝 푸른색으로 */
   }
+  .footer-buttons{
+  margin: 0 0 100px;
+  }
+  
 </style>
     
 </head>
