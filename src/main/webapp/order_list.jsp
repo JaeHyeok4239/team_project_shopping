@@ -9,7 +9,8 @@
 <%@ include file="login_check.jsp"%>
 <%
 OrderService orderService = new OrderService();
-List<Order> orderList = orderService.orderList(sUserId);
+//List<Order> orderList = orderService.orderList(sUserId);
+List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
 %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -48,6 +49,8 @@ List<Order> orderList = orderService.orderList(sUserId);
 		<form name="f" method="post">
         <div class="order-list-container">
 <%
+int i=0;
+	
 for (Order order : orderList) {
 %>
             <!-- 주문 카드 1 -->
@@ -57,9 +60,7 @@ for (Order order : orderList) {
                     <span class="order-date"><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%> 주문</span>
                 </div>
                 <div class="order-details-summary">
-                <!-- 
-                    <img src="https://via.placeholder.com/100x100/404040/F0F0F0?text=제품1" alt="블랙 펄 이어링">
-                  -->
+                    <img src="images/<%=orderList.get(i).getOrderItemList().getFirst().getProduct().getP_image()%>" alt="<%=orderList.get(i).getOrderItemList().getFirst().getProduct().getP_name()%>" >
                     <div class="product-summary-text">
                         <h4><%=order.getO_desc()%></h4>
                         <p class="order-total-price">총 <%=new DecimalFormat("#,###").format(order.getO_price())%>원</p>
@@ -71,7 +72,9 @@ for (Order order : orderList) {
                     </div>
                 </div>
             </div>
-<%	
+
+<%
+i++;
 }
 %>     
 
