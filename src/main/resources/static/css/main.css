@@ -253,7 +253,9 @@ nav ul li div {
 .login_cart ul{
    list-style: none;
     display: flex;
-
+    align-items : center;
+    justify-content : flex-end;
+	gap : 18px;
     position: relative;
 }
 .login_cart ul li {
@@ -261,9 +263,10 @@ nav ul li div {
 }
 .login_cart ul li a {
     color: white;
-    font-size: 12px;
-    padding: 5px 10px;
-    display: block;
+    font-size: 16px;
+    padding: 0px 10px;
+    line-height : 60px;
+    display: inline-block;
 }
 
 /* ▼▼ 드롭다운 메뉴 (Mega Menu 스타일 완성 버전) ▼▼ */
@@ -290,15 +293,20 @@ nav ul li div {
     border-top: 1px solid rgba(255,255,255,0.08);
 }
 
+
+
 /* hover 시 표시 */
 .dropdown:hover .dropdown-menu {
     display: grid;
 }
 
+
+
 /* 카테고리 아이템 */
 .dropdown-menu li {
     list-style: none;
 }
+
 .dropdown-menu li a {
     display: block;
     color: #e0e0e0;
@@ -309,6 +317,9 @@ nav ul li div {
     border-bottom: 1px solid rgba(255,255,255,0.05);
     text-align: center;
 }
+
+
+
 .dropdown-menu li a:hover {
     color: #0b84ff;
     border-bottom: 1px solid #0b84ff;
