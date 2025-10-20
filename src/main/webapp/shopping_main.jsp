@@ -46,7 +46,7 @@ List<Category> categoryList = categoryService.categoryList();
 </section>
 
 <section class="products-section">
-    <h2>인기 상품</h2>
+    <h2>전체 상품</h2>
     
     <div class="product-list">
     <%

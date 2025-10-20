@@ -6,7 +6,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 body {
-    background-color: #f5f5f7;
+     background-color: #121212;
     color: #1a1a1a;
     line-height: 1.6;
 }
@@ -49,28 +49,31 @@ nav ul li a {
 
 /* 메인 배너 */
 .main-banner {
-    background: url('https://www.sony.com/image/sony-banner.jpg') no-repeat center center/cover;
-    height: 450px;
+    background: url('../images/BK.jpg') no-repeat center center/cover;
+    height: 500px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     text-align: center;
-    padding: 0 20px;
     position: relative;
 }
+
 .main-banner::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.5); /* 어둡게 처리 */
     z-index: 1;
 }
+
 .main-banner-content {
     position: relative;
     z-index: 2;
     max-width: 700px;
+    padding: 0 20px;
 }
+
 .main-banner h1 {
     font-size: 48px;
     font-weight: 700;
@@ -81,6 +84,7 @@ nav ul li a {
     font-size: 20px;
     margin-bottom: 25px;
 }
+
 .btn-primary {
     background-color: #0072ce;
     color: white;
@@ -217,6 +221,18 @@ footer {
     .product-card {
         flex: 1 1 100%;
         max-width: 100%;
+    }
+    .main-banner h1 {
+        font-size: 32px;
+    }
+    .main-banner p {
+        font-size: 16px;
+    }
+}
+@media (max-width: 768px) {
+    .main-banner {
+        height: 350px;
+        background-position: center;
     }
     .main-banner h1 {
         font-size: 32px;
