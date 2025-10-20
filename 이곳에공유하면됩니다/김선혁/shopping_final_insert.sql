@@ -12,7 +12,7 @@ INSERT INTO category VALUES (category_cg_no_SEQ.nextval, '카메라');
 INSERT INTO category VALUES (category_cg_no_SEQ.nextval, '오디오');
 
 --product
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'PlayStation 5', 699000, 'ps5.jpg', '최신형 콘솔 게임기', 100, 1);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'PlayStation 5', 699000, 'ps5.png', 'ps5.jpg', 100, 1);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'WH-1000XM5', 449000, 'xm5.jpg', '노이즈 캔슬링 무선 헤드폰', 200, 1);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'Alpha 7 IV', 2990000, 'a7iv.jpg', '풀프레임 미러리스 카메라', 50, 1);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'BRAVIA OLED TV 55"', 1790000, 'bravia.jpg', '55인치 OLED 스마트 TV', 30, 1);

@@ -6,9 +6,12 @@ insert into userinfo(user_id,password,name,birth,phone_no,gender) values('tjdtjq
 
 
 insert into category values(category_cg_no_SEQ.NEXTVAL,'카메라');
-insert into category values(category_cg_no_SEQ.NEXTVAL,'악세사리');
-insert into category values(category_cg_no_SEQ.NEXTVAL,'게이밍');
+insert into category values(category_cg_no_SEQ.NEXTVAL,'비디오 카메라');
+insert into category values(category_cg_no_SEQ.NEXTVAL,'렌즈');
 insert into category values(category_cg_no_SEQ.NEXTVAL,'오디오');
+insert into category values(category_cg_no_SEQ.NEXTVAL,'게이밍');
+insert into category values(category_cg_no_SEQ.NEXTVAL,'레온 포켓');
+insert into category values(category_cg_no_SEQ.NEXTVAL,'액세서리');
 
 
 insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'빨강1','노랑1','파랑1','초록1',NULL);
