@@ -34,10 +34,16 @@ header {
 }
 header .logo {
     font-size: 24px;
-    font-weight: bold;
-    color: white;
+    font-weight: bold;   
     letter-spacing: 3px;
 }
+header .logo a{color: white !important;  font-size: 20px;    font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "MORF" 15,
+    "SHLN" 50;}
 nav ul {
     list-style: none;
     display: flex;

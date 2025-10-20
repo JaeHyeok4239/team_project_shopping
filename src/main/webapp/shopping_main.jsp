@@ -19,7 +19,7 @@ List<Category> categoryList = categoryService.categoryList();
 
 <head>
     <meta charset="UTF-8">
-    <title>Sony Store - 메인</title>
+    <title>ELECTRONIC GOODS - 메인</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -29,7 +29,7 @@ List<Category> categoryList = categoryService.categoryList();
 <section class="main-banner">
     <div class="main-banner-content">
         <h1>Experience Innovation</h1>
-        <p>최신 Sony 제품으로 당신의 일상을 특별하게 만들어보세요.</p>
+        <p>최신 ELECTRONIC GOODS 제품으로 당신의 일상을 특별하게 만들어보세요.</p>
         <button class="btn-primary" onclick="location.href='product_list.jsp?Cg_no=1'">지금 쇼핑하기</button>
     </div>
 </section>

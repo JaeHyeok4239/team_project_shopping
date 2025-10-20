@@ -8,7 +8,7 @@
 
   <!-- 하단 정보 -->
   <div class="footer-bottom">
-    <p>&copy; 2025 Sony Corporation. All rights reserved.</p>
+    <p>&copy; 2025 ELECTRONIC GOODS Corporation. All rights reserved.</p>
     <p>서울특별시 강남구 테헤란로 123 | 사업자등록번호: 123-45-67890 | 고객센터: 1234-5678</p>
   </div>
 

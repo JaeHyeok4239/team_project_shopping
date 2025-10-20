@@ -31,7 +31,7 @@ if (session.getAttribute("sUserId") != null) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sony Store</title>
+  <title>ELECTRONIC GOODS Store</title>
   <meta name="description" content="Sony 스타일의 카메라 제품 목록 페이지 - HTML/CSS 모형" />
   <link rel="stylesheet" href="css/product_list.css" type="text/css">
   <link rel="stylesheet" href="css/main.css">
@@ -78,7 +78,7 @@ if (session.getAttribute("sUserId") != null) {
                 } else if (category.getCg_name().equals("TV")) {
                     out.print("화면을 넘어선 몰입감, Sony 디스플레이 기술.");
                 } else {
-                    out.print("최신 Sony 제품을 만나보세요.");
+                    out.print("최신 ELECTRONIC GOODS 제품을 만나보세요.");
                 }
             %>
         </p>
