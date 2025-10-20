@@ -44,6 +44,11 @@ if(fuser==null)fuser = new User("","","","","","");
 			document.f.password.focus();
 			return;
 		}
+		if(document.f.password.value.length < 8) {
+			alert("비밀번호는 8자리 이상 입력해야 합니다.");
+			document.f.password.focus();
+			return;
+		}
 		if (document.f.password2.value == "") {
 			alert("비밀번호확인을 입력하십시요.");
 			f.password2.focus();

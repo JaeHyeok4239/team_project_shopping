@@ -128,7 +128,7 @@ if (session.getAttribute("sUserId") != null) {
     </div>
   </div>
 
-
+<jsp:include page="footer.jsp" />
 
 </body>
 </html>
