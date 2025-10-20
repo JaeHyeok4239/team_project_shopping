@@ -11,6 +11,7 @@ body {
   color: #e6e6e6;
   line-height: 1.6;
   overflow-x: hidden;
+  padding-top: 80px; /* 헤더 높이만큼 아래로 내림 */
 }
 /* 링크 */
 a {
@@ -35,6 +36,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    height: 110px;
 }
 
 header .logo {
