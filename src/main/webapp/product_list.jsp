@@ -103,7 +103,6 @@ if (session.getAttribute("sUserId") != null) {
             </div>
             <div class="meta">
               <div class="title"><%=product.getP_name()%></div>
-              <div class="subtitle"><%=product.getP_desc()%></div>
               <div class="price">₩ <%=new DecimalFormat("#,##0").format(product.getP_price())%></div>
             </div>
             <div class="actions">
