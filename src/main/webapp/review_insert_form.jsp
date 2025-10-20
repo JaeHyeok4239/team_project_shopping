@@ -30,6 +30,7 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 <head>
 <meta charset="UTF-8">
 <title>주문한 상품 리뷰</title>
+<link rel="stylesheet" href="css/main.css">
 <style>
     body { background-color: #121212; color: #eee; font-family: Arial, sans-serif; }
     .product-review-form {
@@ -64,8 +65,8 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 </style>
 </head>
 <body>
-
-<h2><%=order.getO_no()%> 리뷰 작성</h2>
+<jsp:include page="header.jsp" />
+<h2><%=order.getO_no()%>번 주문 리뷰 작성</h2>
 
 
 <%for (OrderItem orderItem : orderItemList){
@@ -99,6 +100,8 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 <%} %>
 
 
+<jsp:include page="footer.jsp" />
 
 </body>
+
 </html>
