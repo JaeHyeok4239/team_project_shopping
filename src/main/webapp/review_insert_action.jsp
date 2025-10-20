@@ -119,6 +119,8 @@ try {
 </head>
 <body>
 
+
+
     <div class="review-result-container">
      <h2><%= isSuccess ? "리뷰 등록 완료!" : "리뷰 등록 실패" %></h2>
         

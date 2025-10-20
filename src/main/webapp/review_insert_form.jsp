@@ -22,6 +22,8 @@ Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
 
 List<OrderItem> orderItemList = order.getOrderItemList();
 
+  
+
 
 %>
 
