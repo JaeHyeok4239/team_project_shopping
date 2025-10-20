@@ -23,8 +23,12 @@ a:hover {
 }
 
 /* 헤더 */
+/* 헤더 수정 */
 header {
-    position: relative;
+    position: fixed; /* ← 상단에 고정시켜 기준점 명확히 */
+    top: 0;
+    left: 0;
+    width: 100%;
     z-index: 1000;
     background-color: #000000;
     padding: 15px 30px;
@@ -32,6 +36,7 @@ header {
     align-items: center;
     justify-content: space-between;
 }
+
 header .logo {
     font-size: 24px;
     font-weight: bold;   
@@ -68,14 +73,9 @@ nav ul li a {
   text-align: center;
   position: relative;
   overflow: hidden;
+  padding-top: 80px;
 }
 
-.main-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 60%);
-}
 
 .main-banner-content h1 {
   font-size: 3rem;
@@ -291,128 +291,228 @@ nav ul li div {
     display: inline-block;
 }
 
-/* ▼▼ 드롭다운 메뉴 (Mega Menu 스타일 완성 버전) ▼▼ */
+/* ▼ 메가메뉴: 화면 전체 가득 + 중앙 기준 정확히 맞춤 ▼ */
 .dropdown {
-    position: static; /* nav 내부 기준을 제거 — header 전체 기준으로 */
+  position: relative;
 }
 
+
 .dropdown-menu {
-    position: absolute;
-  top: 100%;
+  position: absolute;
+  top: 100%; /* 제품 메뉴 바로 아래 */
   left: 50%;
-  transform: translateX(-50%) translateY(-10px); /* 정확히 중앙 */
-  width: calc(100vw - 60px);
+  transform: translateX(-50%) translateY(-10px);
+  width: 100vw; /* 전체 화면 폭 */
   background-color: #1b1b1b;
-  padding: 40px 80px;
+  padding: 50px 120px;
   border-radius: 0;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.7);
   z-index: 999;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 25px 40px;
+  gap: 30px 60px;
   opacity: 0;
   visibility: hidden;
   transition: all 0.35s ease;
   border-top: 1px solid rgba(255,255,255,0.08);
 }
 
-/* hover 시 밑줄 제거하고 색상만 변경 */
-nav ul li a:hover {
-  color: #00b7ff; /* 소니 블루톤 */
-  background-color: transparent;
-  text-decoration: none; /* 밑줄 제거 */
-}
-
-/* hover 시 표시 */
+/* hover 시 자연스럽게 펼쳐짐 */
 .dropdown:hover .dropdown-menu {
-     opacity: 1;
+  opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
+
+/* hover 해제 시 부드럽게 사라짐 */
 .dropdown:not(:hover) .dropdown-menu {
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-10px);
 }
 
-
-/* 카테고리 아이템 */
-.dropdown-menu li {
-    list-style: none;
-}
-
+/* 드롭다운 메뉴 항목 */
 .dropdown-menu li a {
-    display: block;
-    color: #e0e0e0;
-    font-size: 16px;
-    font-weight: 500;
-    padding: 10px 0;
-    transition: all 0.2s ease;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    text-align: center;
-     border: none; /* 밑줄 제거 */
+  display: block;
+  color: #e0e0e0;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  text-align: center;
+  transition: all 0.25s ease;
 }
-
-
-
 .dropdown-menu li a:hover {
-    color: #0b84ff;
-    border-bottom: 1px solid #0b84ff;
-    text-decoration: none; /* 밑줄 제거 */
-}
-
-/* 등장 애니메이션 */
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(-8px);}
-    to {opacity: 1; transform: translateY(0);}
+  color: #00b7ff;
+  border-bottom: 1px solid #00b7ff;
 }
 
 /* 반응형 */
 @media (max-width: 1024px) {
-    .dropdown-menu {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        padding: 30px 40px;
-        width: 100vw;
-    }
+  .dropdown-menu {
+    padding: 40px 60px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
 }
 @media (max-width: 600px) {
-    .dropdown-menu {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-        padding: 20px;
-        width: 100vw;
-    }
+  .dropdown-menu {
+    padding: 30px 30px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
 }
 
-/* ▼▼ 드롭다운 메뉴 자연스러운 아래로 슬라이드 ▼▼ */
+/* ─────────────── 기본 설정 ─────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Noto Sans KR", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #0e0e0e 0%, #1a1a1a 100%);
+  color: #e6e6e6;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-top: 80px; /* 헤더 높이만큼 콘텐츠 아래로 */
+}
+
+/* 링크 */
+a {
+  color: #8ab4f8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover { color: #d2e3fc; }
+
+/* 헤더 */
+header {
+  position: fixed; /* 상단 고정 */
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #000000;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header .logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+header .logo a {
+  color: white !important;
+  font-size: 20px;
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 50;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+nav ul li {
+  font-weight: 600;
+  position: relative;
+}
+nav ul li a, nav ul li div {
+  color: white;
+  font-size: 16px;
+  padding: 10px 15px;
+  display: block;
+}
+
+/* 로그인/장바구니 */
+.login_cart ul{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.login_cart ul li a {
+  color: white;
+  font-size: 12px;
+  line-height: 60px;
+  display: inline-block;
+}
+
+/* ─────────────── 메가 메뉴 ─────────────── */
 .dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(-10px);
-    width: 100vw;
-    background-color: #1b1b1b;
-    padding: 40px 100px;
-    border-radius: 0;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 25px 40px;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.35s ease;
+  position: fixed; /* 뷰포트 기준 */
+  top: auto;
+  left: 0;
+  width: 100vw; /* 화면 전체 폭 */
+  background-color: #1b1b1b;
+  padding: 50px 120px;
+  box-shadow: 0 8px 35px rgba(0,0,0,0.7);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 30px 60px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  z-index: 999;
+  box-sizing: border-box;
 }
 
-/* hover 시 부드럽게 아래로 펼쳐짐 */
+/* hover 시 펼치기 */
 .dropdown:hover .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  animation: fadeIn 0.3s ease forwards;
 }
 
-/* hover 해제 시 자연스럽게 사라짐 */
+/* hover 해제 시 사라짐 */
 .dropdown:not(:hover) .dropdown-menu {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(-50%) translateY(-10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
 }
+
+/* 드롭다운 항목 */
+.dropdown-menu li {
+  list-style: none;
+}
+.dropdown-menu li a {
+  display: block;
+  color: #e0e0e0;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  text-align: center;
+  transition: all 0.25s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.dropdown-menu li a:hover {
+  color: #00b7ff;
+  border-bottom: 1px solid #00b7ff;
+}
+
+/* 등장 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+  .dropdown-menu {
+    padding: 40px 60px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .dropdown-menu {
+    padding: 30px 30px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
