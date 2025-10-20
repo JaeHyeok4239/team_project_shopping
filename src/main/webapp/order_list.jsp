@@ -54,6 +54,20 @@ List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
 	    	
 	    }
 	}
+	function chekedAllOrNot(masterCheckbox) {
+	    const checked = masterCheckbox.checked;
+	    const checkboxes = document.querySelectorAll('.order-checkbox');
+	    checkboxes.forEach(cb => {
+	        cb.checked = checked;
+	    });
+	}
+
+	/*
+	document.getElementById('select-all').addEventListener('change', function() {
+
+	});	
+	*/
+	
 </script>
 </head>
 <body>
@@ -62,27 +76,22 @@ List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
     <main class="main-content">
         <h2 class="page-title">주문 내역</h2>
             <!-- 주문 전체삭제 버튼 -->
-            <!-- 
-    <div class="order-delete-all-wrapper" style="text-align: right; margin-bottom: 1.5rem;">
-    		<form name="order_delete_checked_form" style="margin: 0">
-    		</form>
-    		<button type="submit" class="btn-delete-checked" onClick="javaScript:order_delete_checked_action();">선택 주문 삭제</button>
-    		<form name="order_delete_all_form" style="margin: 0"></form>
-            <button type="submit" class="btn-delete-all" onClick="javaScript:order_delete_all_action();">전체 주문 삭제</button>
 
-    </div>
-    -->
-            <div class="order-delete-buttons">
-            <form name="order_delete_checked_form">
-                <button type="button" class="btn-delete-all" onclick="order_delete_checked_action();">선택 주문 삭제
-                </button>
-            </form>
-            <form name="order_delete_all_form">
-                <button type="button" class="btn-delete-all" onclick="order_delete_all_action();">전체 주문 삭제</button>
-            </form>
-        </div>
+<div class="order-delete-buttons">
+    <form name="order_delete_checked_form">
+      <button type="button" class="btn-delete-all" onclick="order_delete_checked_action();">선택 주문 삭제</button>
+    </form>
+    <form name="order_delete_all_form">
+      <button type="button" class="btn-delete-all" onclick="order_delete_all_action();">전체 주문 삭제</button>
+    </form>
+  </div>
 		<form name="f" method="post">
         <div class="order-list-container">
+        <div class="order-checkbox-wrapper">
+  			<input type="checkbox" id="select_all_checkbox" name="select_all_checkbox" onChange="chekedAllOrNot(this)">
+  			<label for="select-all">전체선택</label>
+		</div>
+		</div>
 <%
 int i=0;
 	

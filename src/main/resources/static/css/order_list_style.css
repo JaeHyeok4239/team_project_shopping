@@ -333,3 +333,14 @@ ul {
 .btn-delete-checked .icon‑trash {
     margin-right: 0.6rem;
 }
+/* 체크박스와 레이블을 수평으로 정렬 */
+.order-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* 체크박스와 레이블 사이에 간격 추가 */
+.order-checkbox-wrapper input[type="checkbox"] {
+  margin-right: 5px;
+}
