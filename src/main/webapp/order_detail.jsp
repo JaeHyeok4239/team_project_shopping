@@ -65,9 +65,9 @@
                             tot_price+=orderItem.getOi_qty()*orderItem.getProduct().getP_price();
                     %>
                     <div class="product-item">
-
+<!-- 
                         <img src="<%=request.getContextPath()%>/images/<%=orderItem.getProduct().getP_image()%>" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
-
+ -->
                         <img src="images/<%=orderItem.getProduct().getP_image()%>" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
                         
                         <div class="product-details-text">
