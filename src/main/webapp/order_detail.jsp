@@ -53,9 +53,6 @@ if (order == null) {
 							class="value order-status status-shipping">배송 완료</span>
 					</div>
 				</section>
-
-<<<<<<< HEAD
-=======
                 <!-- 주문 상품 정보 -->
                 <section class="detail-section product-list">
                     <h3 class="section-title">주문 상품 정보</h3>
@@ -79,39 +76,6 @@ if (order == null) {
                     </div>
                     <% } %>
                 </section>
->>>>>>> branch 'master' of https://github.com/2025-07-JAVA-DEVELOPER-162/team_project_shopping.git
-
-				<!-- 주문 상품 정보 -->
-				<section class="detail-section product-list">
-					<h3 class="section-title">주문 상품 정보</h3>
-					<%
-					int tot_price = 0;
-					for (OrderItem orderItem : order.getOrderItemList()) {
-						tot_price += orderItem.getOi_qty() * orderItem.getProduct().getP_price();
-					%>
-					<div class="product-item">
-						<img
-							src="<%=request.getContextPath()%>/images/<%=orderItem.getProduct().getP_image()%>"
-							alt="<%=orderItem.getProduct().getP_name()%>" class="product-img"
-							onerror="this.src='<%=request.getContextPath()%>/images/no-image.png'">
-						<div class="product-details-text">
-							<h4>
-								<a
-									href="product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>"><%=orderItem.getProduct().getP_name()%></a>
-							</h4>
-							<p class="product-qty-price">
-								수량:
-								<%=orderItem.getOi_qty()%>개 / 가격:
-								<%=new DecimalFormat("#,###").format(orderItem.getOi_qty() * orderItem.getProduct().getP_price())%>원
-							</p>
-						</div>
-					</div>
-					<%
-					}
-					%>
-				</section>
-
-        
 				<!-- 배송 정보 -->
 				<section class="detail-section shipping-info">
 					<h3 class="section-title">배송 정보</h3>
