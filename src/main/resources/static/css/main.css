@@ -309,7 +309,12 @@ nav ul li div {
     border-top: 1px solid rgba(255,255,255,0.08);
 }
 
-
+/* hover 시 밑줄 제거하고 색상만 변경 */
+nav ul li a:hover {
+  color: #00b7ff; /* 소니 블루톤 */
+  background-color: transparent;
+  text-decoration: none; /* 밑줄 제거 */
+}
 
 /* hover 시 표시 */
 .dropdown:hover .dropdown-menu {
@@ -332,6 +337,7 @@ nav ul li div {
     transition: all 0.2s ease;
     border-bottom: 1px solid rgba(255,255,255,0.05);
     text-align: center;
+     border: none; /* 밑줄 제거 */
 }
 
 
@@ -339,6 +345,7 @@ nav ul li div {
 .dropdown-menu li a:hover {
     color: #0b84ff;
     border-bottom: 1px solid #0b84ff;
+    text-decoration: none; /* 밑줄 제거 */
 }
 
 /* 등장 애니메이션 */
