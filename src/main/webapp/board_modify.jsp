@@ -24,14 +24,16 @@
 		pageno = request.getParameter("pageno");
 	}
 %>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<title>게시판</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link rel=stylesheet href="css/styles.css" type="text/css">
-<link rel=stylesheet href="css/shop.css" type="text/css"> 
- 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 수정</title>
+    <link rel="stylesheet" href="css/board_replay_write.css">
+    <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
 <script type="text/javascript">
 	function boardUpdate() {
 		if (f.title.value == "") {
@@ -58,104 +60,38 @@
 		f.action = "board_list.jsp";
 		f.submit();
 	}
-</script>
+</script>    
 </head>
-<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0
-	marginwidth=0 marginheight=0>
-	<!-- container start-->
-	<div id="container">
-		
-		<!-- wrapper start -->
-		<div id="wrapper">
-			<!-- content start -->
-			<!-- include_content.jsp start-->
-			<div id="content">
-				<table border=0 cellpadding=0 cellspacing=0>
-					<tr>
-						<td><br />
-							<table style="padding-left: 10px" border=0 cellpadding=0
-								cellspacing=0>
-								<tr>
-									<td bgcolor="f4f4f4" height="22">&nbsp;&nbsp; <b>게시판 -
-											게시판 수정</b>
-									</td>
-								</tr>
-							</table> <br> <!-- modify Form  -->
-							<form name="f" method="post">
-								<input type="hidden" name="pageno" value="<%=pageno%>" /> <input
-									type="hidden" name="boardno" value="<%=board.getBoardNo()%>" />
-								<table border="0" cellpadding="0" cellspacing="1" width="590"
-									bgcolor="BBBBBB">
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">제목</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150"
-											name="title" value="<%=board.getTitle()%>"></td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">작성자</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><input type="text" style="width: 150"
-											name="writer" value="<%=board.getWriter()%>"></td>
-									</tr>
-									<tr>
-										<td width=100 align=center bgcolor="E6ECDE" height="22">내용</td>
-										<td width=490 bgcolor="ffffff" style="padding-left: 10px"
-											align="left"><textarea name="content"
-												style="width: 350px" rows="14"><%=board.getContent().replace("\n", ">>").trim()%></textarea></td>
-									</tr>
+<body>
+    <jsp:include page="header.jsp" />
 
+    <main class="main-content">
+        <h2 class="page-title">게시글 수정</h2>
 
-								</table>
-							</form> <!-- 
-							<form name="f" method="post">
-				
-		        	
-					<table border="0" cellpadding="0" cellspacing="1" width="590"
-						bgcolor="BBBBBB">
-						<tr>
-							<td width=100 align=center bgcolor="E6ECDE" height="22">제목</td>
-							<td width=490 bgcolor="ffffff" style="padding-left: 10">
-							<input
-								value="[RE]<%=board.getTitle()%>" 
-								type="text" style="width: 150" name="title"></td>
-						</tr>
-						<tr>
-							<td width=100 align=center bgcolor="E6ECDE" height="22">작성자</td>
-							<td width=490 bgcolor="ffffff" style="padding-left: 10">
-							<input
-								value=""
-								type="text" style="width: 150" name="writer"></td>
-						</tr>
-						<tr>
-							<td width=100 align=center bgcolor="E6ECDE" height="22">내용</td>
-							<td width=490 bgcolor="ffffff" style="padding-left: 10">
-							<textarea
-									name="content" style="width:480" rows="15"></textarea>
-							</td>
-						</tr>
-						
-						
-					</table>
-				</form> 
-							 --> <br>
+        <div class="reply-container">
+			<form name="f" method="post" class="reply-form">
+				<input type="hidden" name="pageno" value="<%=pageno%>" /> 
+				<input type="hidden" name="boardno" value="<%=board.getBoardNo()%>" />            
+                <div class="input-group">
+                    <label for="subject">제목</label>
+                    <input type="text" id="title" name="title" placeholder="답글 제목을 입력하세요" value="<%=board.getTitle()%>" required>
+                </div>            
+                <div class="input-group">
+                    <label for="author">작성자</label>
+                    <input type="text" id="writer" name="writer" placeholder="닉네임을 입력하세요" value="<%=board.getWriter()%>" required>
+                </div>
+                <div class="input-group">
+                    <label for="content">내용</label>
+                    <textarea id="content" name="content" rows="10" placeholder="답글 내용을 입력하세요." required><%=board.getContent().replace("\n", ">>").trim()%></textarea>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn-submit" onClick="boardUpdate()">등록</button>
+                    <button type="button" class="btn-cancel" onClick="boardList()">목록</button>
+                </div>
+            </form>
+        </div>
+    </main>
 
-							<table width=590 border=0 cellpadding=0 cellspacing=0>
-								<tr>
-									<td align=center><input type="button" value="수정"
-										onClick="boardUpdate()"> &nbsp; <input type="button"
-										value="리스트" onClick="boardList()"></td>
-								</tr>
-							</table></td>
-					</tr>
-				</table>
-			</div>
-			<!-- include_content.jsp end-->
-			<!-- content end -->
-		</div>
-		<!--wrapper end-->
-		
-	</div>
-	<!--container end-->
+    <jsp:include page="footer.jsp" />
 </body>
 </html>

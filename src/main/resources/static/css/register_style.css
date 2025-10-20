@@ -134,3 +134,15 @@ body {
     color: #5dc6ff; /* 호버 시 밝아지는 스카이 블루 */
     text-decoration: underline;
 }
+/* 아이디 중복 검사 버튼 스타일 */
+.id-check-button {
+    background-color: #007bff; /* 주 버튼 색상에 맞춰 조정 */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 14px; /* 메인 버튼보다 약간 작게 */
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* 호버 효과 */
+    white-space: nowrap; /* 텍스트가 줄바꿈되지 않도록 */
+}

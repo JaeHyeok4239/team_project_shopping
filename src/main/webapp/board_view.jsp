@@ -34,13 +34,14 @@
     <meta charset="UTF-8">
     <title>게시판 - 글 내용</title>
     <link rel="stylesheet" href="css/board_view.css">
+    <link rel="stylesheet" href="css/main.css">
     <script language="JavaScript">
         function boardCreate() {
             f.action = "board_write.jsp";
             f.submit();
         }
 
-        function boardReplyCreate() {
+        function boardReplyCreate() { 	
             document.f.action = "board_reply_write.jsp";
             document.f.method = 'POST';
             document.f.submit();
@@ -65,6 +66,7 @@
     </script>
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <div class="container">
         <div class="wrapper">
             <div class="content">
@@ -72,8 +74,8 @@
 
                 <form name="f" method="post">
                     <!-- 게시물 정보 표시 -->
-                    <input type="hidden" name="boardno" value="1">
-                    <input type="hidden" name="pageno" value="1">
+                    <input type="hidden" name="boardno" value="<%= boardno %>">
+                    <input type="hidden" name="pageno" value="<%= pageno %>">
                     
                     <table class="board-table">
                         <tr>
@@ -102,5 +104,6 @@
             </div>
         </div>
     </div>
+<jsp:include page="footer.jsp" />
 </body>
 </html>

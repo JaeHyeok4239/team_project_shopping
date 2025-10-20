@@ -20,7 +20,7 @@
 		}
 		
 		if (board.getDepth() > 0) {
-			title.append("<img border='0' src='image/re.gif'/>");
+			title.append("<img border='0' src='images/re.gif'/>");
 		}
 		
 		title.append(t.replace(" ", "&nbsp;"));
@@ -46,6 +46,7 @@ BoardListPageMakerDto boardListPage
 <title>게시판</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <link rel=stylesheet href="css/board_list.css" type="text/css"> 
+<link rel="stylesheet" href="css/main.css">
 <script type="text/javascript">
 	function boardCreate() {
 		location.href = "board_write.jsp";
@@ -53,6 +54,7 @@ BoardListPageMakerDto boardListPage
 </script>
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <!-- container start -->
     <div class="container">
         
@@ -146,5 +148,6 @@ BoardListPageMakerDto boardListPage
 
     </div>
     <!-- container end -->
+    <jsp:include page="footer.jsp" />
 </body>
 </html>
