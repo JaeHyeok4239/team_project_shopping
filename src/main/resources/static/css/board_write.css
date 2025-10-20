@@ -24,7 +24,7 @@ a:hover {
 /* 컨테이너 */
 .container {
     max-width: 800px;
-    margin: 0 auto  500px;
+   margin: 200px auto  500px;
 }
 
 /* wrapper */

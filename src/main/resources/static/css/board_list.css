@@ -25,7 +25,7 @@ a:hover {
 .container {
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto  500px;
+    margin: 200px auto  500px;
     padding: 20px;
 }
 
@@ -80,6 +80,7 @@ a:hover {
 
 .board-table td {
     background-color: #222;
+     color: #fff;
 }
 
 .board-table td a {
