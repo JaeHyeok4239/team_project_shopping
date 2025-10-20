@@ -7,12 +7,7 @@
 <%@page import="com.itwill.shopping.product.Product"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
-
-
 <%@ include file="login_check.jsp" %>
-
-
 
 <%
 
@@ -21,16 +16,12 @@ if (sUserId == null) {
     response.sendRedirect("user_login_form.jsp");
     return;
 }
-
+String o_noStr = request.getParameter("o_no");
 OrderService orderService = new OrderService();
-List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
+Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
 
-if(orderList == null || orderList.isEmpty()) {
-%>
-    <p>주문 내역이 없습니다.</p>
-<%
-    return;
-}
+List<OrderItem> orderItemList = order.getOrderItemList();
+
 
 %>
 
@@ -38,7 +29,8 @@ if(orderList == null || orderList.isEmpty()) {
 <html>
 <head>
 <meta charset="UTF-8">
-<title>주문 상품별 리뷰 작성</title>
+<title>주문한 상품 리뷰</title>
+<link rel="stylesheet" href="css/main.css">
 <style>
     body { background-color: #121212; color: #eee; font-family: Arial, sans-serif; }
     .product-review-form {
@@ -46,6 +38,12 @@ if(orderList == null || orderList.isEmpty()) {
         padding: 15px;
         margin-bottom: 20px;
         border-radius: 8px;
+        width: 50%;
+   		margin: 200px auto 500px;
+    }
+    .product-review-form h2{
+    	text-align: center;
+    	margin: 30px auto 50px;
     }
     label { display: block; margin-top: 8px; font-weight: bold; }
     input[type=text], textarea, select {
@@ -73,31 +71,18 @@ if(orderList == null || orderList.isEmpty()) {
 </style>
 </head>
 <body>
+<jsp:include page="header.jsp" />
 
-<h2>주문한 상품별 리뷰 작성</h2>
 
-<%
-for(Order order : orderList) {
-	
-    List<OrderItem> orderItemList =  order.getOrderItemList();
- // 디버깅 출력 코드 삽입 시작
-    out.println("orderItemList size: " + (orderItemList != null ? orderItemList.size() : "null") + "<br>");
 
-    if(orderItemList == null || orderItemList.isEmpty()) {
-        continue; // 아이템 없으면 다음 주문으로
-    }
-    
-    	for(OrderItem  orderItem : orderItemList ){
-    	Product product = orderItem.getProduct();	
-    	 // 제품 이름 출력 (디버깅)
-        out.println("product: " + (product != null ? product.getP_name() : "null") + "<br>");
-    	
-    if(product == null) continue;
-    	
-%>
-
+<%for (OrderItem orderItem : orderItemList){
+		Product product =orderItem.getProduct();
+		if(product == null)
+			out.println("주문하신 상품이 존재하지 않습니다.");
+	%>
 <div class="product-review-form">
-    <h3><%= product.getP_name() %></h3>
+<h2 ><%=order.getO_no()%>번 주문 리뷰 작성</h2>
+    <h3><%=product.getP_name()  %></h3>
     <form action="review_insert_action.jsp" method="post">
         <input type="hidden" name="p_no" value="<%= product.getP_no() %>">
         
@@ -119,11 +104,11 @@ for(Order order : orderList) {
         <input type="submit" value="리뷰 등록">
     </form>
 </div>
+<%} %>
 
-<%
-    	}
-    	} // end for
-%>
+
+<jsp:include page="footer.jsp" />
 
 </body>
+
 </html>

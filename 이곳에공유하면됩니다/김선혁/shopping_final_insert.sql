@@ -69,4 +69,6 @@ INSERT INTO delivery VALUES (delivery_d_no_SEQ.nextval, TO_DATE('2025-10-08', 'Y
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Jisoo Kim', '플스5 진짜 좋아요. 빠른 배송 감사합니다!', 5, 1);
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Minho Lee', 'XM5 헤드폰 정말 만족스럽습니다.', 5, 2);
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Sora Choi', 'A7 IV는 전문가용으로 최고네요.', 4, 3);
+INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Sora Choa', 'A7 IV는 뭐 이딴게 다있어.', 4, 1);
+
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Donghyun Park', 'BRAVIA OLED 화질 끝내줍니다!', 5, 4);
