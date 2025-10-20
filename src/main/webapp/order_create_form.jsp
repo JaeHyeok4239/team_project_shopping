@@ -155,7 +155,7 @@ session.setAttribute("order", order);
 for (OrderItem orderItem : order.getOrderItemList()) {
 %>                
                 <div class="product-item">
-                    <img src="images/링크버드 스피커.png" alt="링크버드 스피커">
+                    <img src="images/<%=orderItem.getProduct().getP_image()%>" alt="링크버드 스피커">
                     <div class="product-info-text">
                         <h4><a href='product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>'><%=orderItem.getProduct().getP_name()%></a></h4>
                         <p>수량: <%=orderItem.getOi_qty()%>개</p>

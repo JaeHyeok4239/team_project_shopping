@@ -53,6 +53,7 @@ if (order == null) {
 					</div>
 				</section>
 
+
 				<!-- 주문 상품 정보 -->
 				<section class="detail-section product-list">
 					<h3 class="section-title">주문 상품 정보</h3>
@@ -83,6 +84,7 @@ if (order == null) {
 					%>
 				</section>
 
+        
 				<!-- 배송 정보 -->
 				<section class="detail-section shipping-info">
 					<h3 class="section-title">배송 정보</h3>

@@ -456,6 +456,7 @@ for (Review r : reviews) {
                     <div>상품 상세 설명</div>
                     <div class="images_box_detail"><img src="images/<%= product.getP_desc()%>" alt="썸네일 1" >
                  </div>
+                  </div>
                  <jsp:include page="footer.jsp" />
 </body>
 </html>
