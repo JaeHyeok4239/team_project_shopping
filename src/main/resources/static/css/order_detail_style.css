@@ -171,7 +171,7 @@ ul {
     gap: 1.5rem;
     margin-bottom: 1.5rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px dashed #333333;
+    border-bottom: 1px dashed #333333;    
 }
 .product-item:last-of-type {
     border-bottom: none;
@@ -222,6 +222,7 @@ ul {
     background-color: #555555;
     transform: translateY(-2px);
 }
+
 
 /* 정보 로우 (주문자, 배송, 결제 정보) */
 .info-row {

@@ -124,7 +124,7 @@ a:hover {
     height: 80px; /* 이미지 크기 */
     object-fit: contain;  /* 이미지 비율 유지 */
     border-radius: 8px;
-    background-color: #222;
+    background-color: #fff;
     box-shadow: 0 0 8px #000;
 }
 
