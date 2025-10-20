@@ -38,6 +38,12 @@ List<OrderItem> orderItemList = order.getOrderItemList();
         padding: 15px;
         margin-bottom: 20px;
         border-radius: 8px;
+        width: 50%;
+   		margin: 200px auto 500px;
+    }
+    .product-review-form h2{
+    	text-align: center;
+    	margin: 30px auto 50px;
     }
     label { display: block; margin-top: 8px; font-weight: bold; }
     input[type=text], textarea, select {
@@ -66,7 +72,7 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 </head>
 <body>
 <jsp:include page="header.jsp" />
-<h2><%=order.getO_no()%>번 주문 리뷰 작성</h2>
+
 
 
 <%for (OrderItem orderItem : orderItemList){
@@ -75,6 +81,7 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 			out.println("주문하신 상품이 존재하지 않습니다.");
 	%>
 <div class="product-review-form">
+<h2 ><%=order.getO_no()%>번 주문 리뷰 작성</h2>
     <h3><%=product.getP_name()  %></h3>
     <form action="review_insert_action.jsp" method="post">
         <input type="hidden" name="p_no" value="<%= product.getP_no() %>">
