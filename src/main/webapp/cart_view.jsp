@@ -71,7 +71,7 @@
                     tot_price += itemPrice;
             %>
                 <tr>
-                    <td><img class="cart-img" src="image/<%=cart.getProduct().getP_image()%>" alt="Product Image"></td>
+                    <td><img class="cart-img" src="images/<%=cart.getProduct().getP_image()%>" alt="Product Image"></td>
                     <td class="cart-item-name">
                         <a href="product_detail.jsp?p_no=<%=cart.getProduct().getP_no()%>"><%=cart.getProduct().getP_name()%></a>
                     </td>

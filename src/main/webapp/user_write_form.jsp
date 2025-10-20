@@ -85,8 +85,14 @@ if(fuser==null)fuser = new User("","","","","","");
 	}
 	
 	function openIdCheck(){
+		    var width = 400;
+		    var height = 320;
+		    var left = (window.screen.width / 2) - (width / 2);
+		    var top = (window.screen.height / 2) - (height / 2);
+
 		
-		let idCheckWindow = window.open("user_id_check_form.jsp","checkForm","width=430,height=200,resizable = no,location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+		//let idCheckWindow = window.open("user_id_check_form.jsp","checkForm","width=430,height=200,resizable = no,location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
+		let idCheckWindow = window.open("user_id_check_form.jsp","checkForm","width=" + width + ",height=" + height + ",resizable = no,location=no, directories=no, status=no, menubar=no, scrollbars=no,copyhistory=no");
 	}
 </script>
 </head>
@@ -97,7 +103,7 @@ if(fuser==null)fuser = new User("","","","","","");
             <div class="input-group">
                 <label for="username">아이디</label>
                 <input type="text"  onclick="openIdCheck();" style="width: 150px" name="user_id" value="" readonly="readonly">&nbsp;&nbsp;
-				<input type="button"  onclick="openIdCheck();" value="아이디중복검사">
+				<input type="button"  class="id-check-button" onclick="openIdCheck();" value="아이디중복검사">
 				<font color="red"><%=msg%></font>
             </div>
             <div class="input-group">
