@@ -50,7 +50,7 @@ public interface OrderMapper {
 	 * 주문+주문아이템 전체(특정사용자)
 	 */
 	@ResultMap("orderResultMap")
-	@Select("select * from orders o join order_item oi on o.o_no=oi.o_no  join  product p on oi.p_no=p.p_no where  o.user_id = #{userid}")
+	@Select("select * from orders o join order_item oi on o.o_no=oi.o_no  join  product p on oi.p_no=p.p_no where  o.user_id = #{userid}  order by oi.oi_no asc")
 	List<Order> findOrderWithOrderItemByUserId(String sUserId) throws Exception;
 
 	
