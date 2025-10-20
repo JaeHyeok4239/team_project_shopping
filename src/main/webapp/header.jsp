@@ -44,6 +44,7 @@
 
                     		
                     <li><a href="<%=request.getContextPath()%>/user_modify_form.jsp">내정보</a></li>
+
    					<li><a href="<%=request.getContextPath()%>/user_logout_action.jsp">로그아웃</a></li>
    			<%
    				}
