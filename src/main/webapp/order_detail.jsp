@@ -6,6 +6,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
+
 <%
 
     String o_noStr=request.getParameter("o_no");
@@ -64,7 +65,7 @@
                             tot_price+=orderItem.getOi_qty()*orderItem.getProduct().getP_price();
                     %>
                     <div class="product-item">
-                        <img src="images/product_dark_placeholder.png" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
+                        <img src="<%=request.getContextPath()%>/images/<%=orderItem.getProduct().getP_image()%>" alt="<%=orderItem.getProduct().getP_name()%>" class="product-img" />
                         <div class="product-details-text">
                             <h4><a href="product_detail.jsp?p_no=<%=orderItem.getProduct().getP_no()%>"><%=orderItem.getProduct().getP_name()%></a></h4>
                             <p class="product-qty-price">
