@@ -69,4 +69,75 @@ INSERT INTO delivery VALUES (delivery_d_no_SEQ.nextval, TO_DATE('2025-10-08', 'Y
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Jisoo Kim', '플스5 진짜 좋아요. 빠른 배송 감사합니다!', 5, 1);
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Minho Lee', 'XM5 헤드폰 정말 만족스럽습니다.', 5, 2);
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Sora Choi', 'A7 IV는 전문가용으로 최고네요.', 4, 3);
+INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Sora Choa', 'A7 IV는 뭐 이딴게 다있어.', 4, 1);
+
 INSERT INTO review VALUES (review_re_no_SEQ.nextval, 'Donghyun Park', 'BRAVIA OLED 화질 끝내줍니다!', 5, 4);
+
+
+
+
+-- 네온포켓
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 프로', 299000, '레온 포켓 프로.png', '레온 포켓 프로.jpg', 100, 6);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 5', 199000, '레온 포켓 5.png', '레온 포켓 5.jpg', 100, 6);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 5 넥벤드 Small', 20000, '레온 포켓 5 넥벤드 Small.png', '레온 포켓 5 넥벤드 Small.jpg', 100, 6);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 프로 넥벤드', 20000, '레온 포켓 프로 넥벤드.png', '레온 포켓 프로 넥벤드.jpg', 100, 6);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 프로 케이스', 30000, '레온 포켓 프로 케이스.png', '레온 포켓 프로 케이스.jpg', 100, 6);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '레온 포켓 5 케이스', 30000, '레온 포켓 5 케이스.png', '레온 포켓 5 케이스.jpg', 100, 6);
+
+--엑세서리
+
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U30/B', 39000, 'LCS-U30/B.png', 'LCS-U30/B.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-FV70A', 99000, 'NP-FV70A.png', 'NP-FV70A.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-SL20/B', 49000, 'LCS-SL20/B.png', 'LCS-SL20/B.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U11', 19000, 'LCS-U11.png', 'LCS-U11.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U21', 29000, 'LCS-U21.png', 'LCS-U21.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-GZ1M', 29000, 'ECM-GZ1M.png', 'ECM-GZ1M.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ACC-TRBX', 89000, 'ACC-TRBX.png', 'ACC-TRBX.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ACC-TRDCX', 75000, 'ACC-TRDCX.png', 'ACC-TRDCX.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-FW50', 75000, 'NP-FW50.png', 'NP-FW50.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ACC-TRW', 109000, 'ACC-TRW.png', 'ACC-TRW.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-FV100A', 179000, 'NP-FV100A.png', 'NP-FV100A.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'CLM-FHD5', 679000, 'CLM-FHD5.png', 'CLM-FHD5.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-BX1', 65000, 'NP-BX1.png', 'NP-BX1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M64', 79000, 'SF-M64.png', 'SF-M64.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M128', 129000, 'SF-M128.png', 'SF-M128.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'BC-TRW', 55000, 'BC-TRW.png', 'BC-TRW.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LSC-SL10', 29000, 'LSC-SL10.png', 'LSC-SL10.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'BC-TRX', 65000, 'BC-TRX.png', 'BC-TRX.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'BC-TRV', 75000, 'BC-TRV.png', 'BC-TRV.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'MRW-S1', 79900, 'MRW-S1.png', 'MRW-S1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-FZ100', 85000, 'NP-FZ100.png', 'NP-FZ100.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'BC-QZ1', 99000, 'BC-QZ1.png', 'BC-QZ1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NPA-MQZ1K', 469000, 'NPA-MQZ1K.png', 'NPA-MQZ1K.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'PCK-LG1', 36000, 'PCK-LG1.png', 'PCK-LG1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VG-C3EM', 399000, 'VG-C3EM.png', 'VG-C3EM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-G64T', 209000, 'SF-G64T.png', 'SF-G64T.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-G128T', 289000, 'SF-G128T.png', 'SF-G128T.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VG-C4EM', 449000, 'VG-C4EM.png', 'VG-C4EM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-B1M', 429000, 'ECM-B1M.png', 'ECM-B1M.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-E256', 179000, 'SF-E256.png', 'SF-E256.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M256', 189000, 'SF-M256.png', 'SF-M256.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'XLR-K3M', 699000, 'XLR-K3M.png', 'XLR-K3M.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M64T', 99000, 'SF-M64T.png', 'SF-M64T.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M128T', 149000, 'SF-M128T.png', 'SF-M128T.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'SF-M256T', 229000, 'SF-M256T.png', 'SF-M256T.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'MRW-G1', 137900, 'MRW-G1.png', 'MRW-G1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LA-EA5', 299000, 'LA-EA5.png', 'LA-EA5.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-LV1', 32000, 'ECM-LV1.png', 'ECM-LV1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-W2BT', 269000, 'ECM-W2BT.png', 'ECM-W2BT.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'PCK-LG2', 39000, 'PCK-LG2.png', 'PCK-LG2.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'HVL-F60RM2', 649000, 'HVL-F60RM2.png', 'HVL-F60RM2.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-55MPAM', 79000, 'VF-55MPAM.png', 'VF-55MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-62MPAM', 89000, 'VF-62MPAM.png', 'VF-62MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-49MPAM', 69000, 'VF-49MPAM.png', 'VF-49MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-67MPAM', 99000, 'VF-67MPAM.png', 'VF-67MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-72MPAM', 109000, 'VF-72MPAM.png', 'VF-72MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-77MPAM', 119000, 'VF-77MPAM.png', 'VF-77MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'VF-82MPAM', 159000, 'VF-82MPAM.png', 'VF-82MPAM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'UWP-D21', 850000, 'UWP-D21.png', 'UWP-D21.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'UWP-D27', 2200000, 'UWP-D27.png', 'UWP-D27.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-G1', 179000, 'ECM-G1.png', 'ECM-G1.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '셀프수리키트 2470GMZ', 7000, '셀프수리키트 2470GMZ.png', '셀프수리키트 2470GMZ.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, '셀프수리키트 2470GMF', 7000, '셀프수리키트 2470GMF.png', '셀프수리키트 2470GMF.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-B1EM', 8000, 'ALC-B1EM.png', 'ALC-B1EM.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F405S', 12000, 'ALC-F405S.png', 'ALC-F405S.jpg', 100, 7);
