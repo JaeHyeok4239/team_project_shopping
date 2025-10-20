@@ -11,7 +11,7 @@ import com.itwill.shopping.review.Review;
 public interface ReviewMapper {
 	
 	
-	@Insert("insert into review(re_no,re_name,re_content,re_rating,p_no) values(#{re_no},#{re_name},#{re_content},#{re_rating},#{p_no})")
+	@Insert("insert into review(re_no,re_name,re_content,re_rating,p_no) values(review_re_no_seq.NEXTVAL,#{re_name},#{re_content},#{re_rating},#{p_no})")
 	public int insertByReview(Review review);
 	
 	

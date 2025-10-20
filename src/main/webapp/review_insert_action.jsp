@@ -2,18 +2,17 @@
 <%@page import="com.itwill.shopping.review.ReviewService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-
+<%@ include file="login_check.jsp" %>
 <%
 ReviewService reviewService = new ReviewService();
 
 int rowCountInsert = 0;
 int p_no = 0; // product 번호 저장용
 
-try {
-    String re_noStr = request.getParameter("re_no");
-    int re_no = Integer.parseInt(re_noStr);
 
-    String re_name = request.getParameter("re_name");
+try {
+
+   	String re_name = (String) session.getAttribute("sUserId");
     String re_content = request.getParameter("re_content");
 
     String re_ratingStr = request.getParameter("re_rating");
@@ -23,7 +22,7 @@ try {
     p_no = Integer.parseInt(p_noStr);
 
     rowCountInsert = reviewService.reviewInsert(
-        new Review(re_no, re_name, re_content, re_rating, p_no)
+        new Review(0, re_name, re_content, re_rating, p_no)
     );
 
 } catch(Exception e) {

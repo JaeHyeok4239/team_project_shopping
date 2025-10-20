@@ -7,12 +7,7 @@
 <%@page import="com.itwill.shopping.product.Product"%>
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
-
-
 <%@ include file="login_check.jsp" %>
-
-
 
 <%
 
@@ -21,19 +16,12 @@ if (sUserId == null) {
     response.sendRedirect("user_login_form.jsp");
     return;
 }
+String o_noStr = request.getParameter("o_no");
+OrderService orderService = new OrderService();
+Order order = orderService.orderWithOrderItem(Integer.parseInt(o_noStr));
 
-String p_noStr = request.getParameter("p_no");
-if(p_noStr == null){
-	response.sendRedirect("order_list.jsp");
-}
-int p_no = Integer.parseInt(p_noStr);
+List<OrderItem> orderItemList = order.getOrderItemList();
 
-ProductService productService = new ProductService();
-Product product = productService.productDetail(p_no);
-
-if(product == null){
-	response.sendRedirect("order_list.jsp");
-}
 
 %>
 
@@ -77,12 +65,16 @@ if(product == null){
 </head>
 <body>
 
-<h2><%=product.getP_name() %> 리뷰 작성</h2>
+<h2><%=order.getO_no()%> 리뷰 작성</h2>
 
 
-
+<%for (OrderItem orderItem : orderItemList){
+		Product product =orderItem.getProduct();
+		if(product == null)
+			out.println("주문하신 상품이 존재하지 않습니다.");
+	%>
 <div class="product-review-form">
-    <h3><%= product.getP_name() %></h3>
+    <h3><%=product.getP_name()  %></h3>
     <form action="review_insert_action.jsp" method="post">
         <input type="hidden" name="p_no" value="<%= product.getP_no() %>">
         
@@ -104,6 +96,7 @@ if(product == null){
         <input type="submit" value="리뷰 등록">
     </form>
 </div>
+<%} %>
 
 
 
