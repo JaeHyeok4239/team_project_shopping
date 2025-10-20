@@ -24,6 +24,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>답글 작성</title>
     <link rel="stylesheet" href="css/board_replay_write.css">
+    <link rel="stylesheet" href="css/main.css">
     <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <script type="text/javascript">
@@ -55,6 +56,7 @@
 </script>
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <main class="main-content">
         <h2 class="page-title">답글 작성</h2>
         <div class="reply-container">
@@ -80,5 +82,6 @@
             </form>
         </div>
     </main>
+<jsp:include page="footer.jsp" />
 </body>
 </html>

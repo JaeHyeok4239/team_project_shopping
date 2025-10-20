@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="css/board_replay_write.css">
     <!-- 구글 폰트를 사용하면 좀 더 세련된 느낌을 줄 수 있어요! (선택사항) -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
 <script type="text/javascript">
 	function boardUpdate() {
 		if (f.title.value == "") {
@@ -62,7 +63,7 @@
 </script>    
 </head>
 <body>
-    </header>
+    <jsp:include page="header.jsp" />
 
     <main class="main-content">
         <h2 class="page-title">게시글 수정</h2>
@@ -91,8 +92,6 @@
         </div>
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2025 DARK BOARD. All rights reserved.</p>
-    </footer>
+    <jsp:include page="footer.jsp" />
 </body>
 </html>

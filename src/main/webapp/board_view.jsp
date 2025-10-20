@@ -34,6 +34,7 @@
     <meta charset="UTF-8">
     <title>게시판 - 글 내용</title>
     <link rel="stylesheet" href="css/board_view.css">
+    <link rel="stylesheet" href="css/main.css">
     <script language="JavaScript">
         function boardCreate() {
             f.action = "board_write.jsp";
@@ -65,6 +66,7 @@
     </script>
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <div class="container">
         <div class="wrapper">
             <div class="content">
@@ -102,5 +104,6 @@
             </div>
         </div>
     </div>
+<jsp:include page="footer.jsp" />
 </body>
 </html>

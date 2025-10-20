@@ -6,8 +6,10 @@
     <title>게시판 - 글쓰기</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <link rel="stylesheet" href="css/board_write.css" type="text/css">
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+<jsp:include page="header.jsp" />
     <!-- container start -->
     <div class="container">
         <!-- wrapper start -->
@@ -80,5 +82,6 @@
             f.submit();
         }
     </script>
+    <jsp:include page="footer.jsp" />
 </body>
 </html>

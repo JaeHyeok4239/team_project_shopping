@@ -7,7 +7,7 @@
 
 body {
     font-family: 'Roboto', 'Montserrat', sans-serif;
-    background-color: #121212; /* 다크 모드 기본 배경색 */
+    background-color: #121212 !important; /* 다크 모드 기본 배경색 */
     color: #e0e0e0; /* 밝은 회색 텍스트 */
     line-height: 1.6;
 }
