@@ -205,7 +205,9 @@ for (Review r : reviews) {
                      <option value="10">10
                   </select>                          
                     </div>
-                </div>
+                  
+                    
+        </div>
             <div class="action-buttons">
                <input type="hidden" name=p_no value="<%=product.getP_no()%>"> 
                 <button type="button" class="btn-add-to-cart" onClick="javascript:add_cart_popup_window(this.parentElement);">장바구니 담기</button>
@@ -214,15 +216,8 @@ for (Review r : reviews) {
                 
                 <button type="button" class="btn-wishlist" onClick="productList();">상품 리스트</button>
             </div>
-                
-            </form>
-              
-            </div>
-
-             
-            </div>
-        </div>
-    </main>
+           </form>
+       </main>
 
 
         <!-- ===================== 리뷰 섹션 ===================== -->
@@ -395,9 +390,6 @@ for (Review r : reviews) {
         </section>
         <!-- =================== /리뷰 섹션 =================== -->
 
-      </div>
-    </div>
-  </main>
 
 
   <script type="text/javascript">
