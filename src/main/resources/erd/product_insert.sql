@@ -16,3 +16,4 @@ insert into PRODUCT values(product_p_no_SEQ.NEXTVAL,'MDR-M1', 329000, 'MDR-M1.pn
 insert into PRODUCT values(product_p_no_SEQ.NEXTVAL,'WF-C510', 79000, 'WF-C510.png','WF-C510.jpg', 1000,4);
 insert into PRODUCT values(product_p_no_SEQ.NEXTVAL,'ULT WEAR', 229000, 'ULT WEAR.png','WF-C510.jpg', 1000,4);
 insert into PRODUCT values(product_p_no_SEQ.NEXTVAL,'ULT FIELD 1', 229000, 'ULT FIELD 1.png','WF-C510.jpg', 1000,4);
+COMMIT
