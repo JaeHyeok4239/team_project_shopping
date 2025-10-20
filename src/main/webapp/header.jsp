@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+   pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="com.itwill.shopping.category.CategoryService"%>
 <%@page import="com.itwill.shopping.category.Category"%>
@@ -29,42 +29,40 @@
             </li>
             <li><a href="board_list.jsp">고객게시판</a></li>
         </ul>
-   	
+      
     </nav>
-    	<div class="login_cart">
-   			<ul>
-   			<%
-   				String sUserId = (String)session.getAttribute("sUserId");
-   				if(sUserId == null) {
-   			%>
-   					<li><a href="<%=request.getContextPath()%>/user_login_form.jsp">로그인</a></li>
-   			<%
-   				} else {
-   			%>
+       <div class="login_cart">
+            <ul>
+            <%
+               String sUserId = (String)session.getAttribute("sUserId");
+               if(sUserId == null) {
+            %>
+                  <li><a href="<%=request.getContextPath()%>/user_login_form.jsp">로그인</a></li>
+            <%
+               } else {
+            %>            
+                  <li><a href="<%=request.getContextPath()%>/user_view.jsp">내정보</a></li>
 
-                    		
-                    <li><a href="<%=request.getContextPath()%>/user_modify_form.jsp">내정보</a></li>
-
-   					<li><a href="<%=request.getContextPath()%>/user_logout_action.jsp">로그아웃</a></li>
-   			<%
-   				}
-   			%>
-   			
-   			<% if (sUserId == null) { %>
-   					<li><a href="<%=request.getContextPath()%>/user_login_form.jsp?redirect=<%= java.net.URLEncoder.encode(request.getContextPath() +"/cart_view.jsp","UTF-8") %>">
-   					장바구니</a>
-   					</li>
-   			<%
-   				} else {
-   			%>
-   				<li><a href = "<%=request.getContextPath()%>/cart_view.jsp">장바구니</a>
-   				</li>
-   				
-   				<li><a href = "<%=request.getContextPath()%>/order_list.jsp">주문내역</a>
-   				</li>
-   			<% } %>
-   			
-   			</ul>		
-   		</div>
+                  <li><a href="<%=request.getContextPath()%>/user_logout_action.jsp">로그아웃</a></li>
+            <%
+               }
+            %>
+            
+            <% if (sUserId == null) { %>
+                  <li><a href="<%=request.getContextPath()%>/user_login_form.jsp?redirect=<%= java.net.URLEncoder.encode(request.getContextPath() +"/cart_view.jsp","UTF-8") %>">
+                  장바구니</a>
+                  </li>
+            <%
+               } else {
+            %>
+               <li><a href = "<%=request.getContextPath()%>/cart_view.jsp">장바구니</a>
+               </li>
+               
+               <li><a href = "<%=request.getContextPath()%>/order_list.jsp">주문내역</a>
+               </li>
+            <% } %>
+            
+            </ul>      
+         </div>
 
 </header>
