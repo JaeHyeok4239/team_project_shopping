@@ -7,11 +7,12 @@ INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'MRW-G3', 219000, 'MRW-G3.
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-778', 1490000, 'ECM-778.png', 'ECM-778.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LHP-1', 219000, 'LHP-1.png', 'LHP-1.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'TG-2', 349000, 'TG-2.png', 'TG-2.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-RXL', 299000, 'LCS-RXL.png', 'LCS-RXL.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-SH181', 99000, 'ALC-SH181.png', 'ALC-SH181.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-SH184', 60000, 'ALC-SH184.png', 'ALC-SH184.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'RMT-VP2', 105000, 'RMT-VP2.png', 'RMT-VP2.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'GP-VPT3', 179000, 'GP-VPT3.png', 'GP-VPT3.jpg', 100, 7);
+
+
+commit;
+
+/*INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'GP-VPT3', 179000, 'GP-VPT3.png', 'GP-VPT3.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'HVL-F28RMA', 299000, 'HVL-F28RMA.png', 'HVL-F28RMA.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-SH182', 78000, 'ALC-SH182.png', 'ALC-SH182.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'HVL-F46RMA', 469000, 'HVL-F46RMA.png', 'HVL-F46RMA.jpg', 100, 7);
@@ -71,9 +72,9 @@ INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F67S', 15000, 'ALC-F6
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F62S', 13000, 'ALC-F62S.png', 'ALC-F62S.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F55S', 13000, 'ALC-F55S.png', 'ALC-F55S.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F49S', 12000, 'ALC-F49S.png', 'ALC-F49S.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U30/B', 39000, 'LCS-U30/B.png', 'LCS-U30/B.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U30AB', 39000, 'LCS-U30AB.png', 'LCS-U30AB.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'NP-FV70A', 99000, 'NP-FV70A.png', 'NP-FV70A.jpg', 100, 7);
-INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-SL20/B', 49000, 'LCS-SL20/B.png', 'LCS-SL20/B.jpg', 100, 7);
+INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-SL20AB', 49000, 'LCS-SL20AB.png', 'LCS-SL20AB.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U11', 19000, 'LCS-U11.png', 'LCS-U11.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'LCS-U21', 29000, 'LCS-U21.png', 'LCS-U21.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ECM-GZ1M', 29000, 'ECM-GZ1M.png', 'ECM-GZ1M.jpg', 100, 7);
@@ -128,7 +129,7 @@ INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-B1EM', 8000, 'ALC-B1E
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F405S', 12000, 'ALC-F405S.png', 'ALC-F405S.jpg', 100, 7);
 
 commit;
-
+*/
 
 
 
