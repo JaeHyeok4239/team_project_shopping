@@ -41,12 +41,14 @@ List<OrderItem> orderItemList = order.getOrderItemList();
         margin-bottom: 20px;
         border-radius: 8px;
         width: 50%;
-        margin: 200px auto 500px;
+   		margin: 200px auto 500px;
     }
-    .product-review-form h2 {
-        text-align: center;
-        margin: 30px auto 50px;
+    .product-review-form h2{
+    	text-align: center;
+    	margin: 30px auto 50px;
+       
     }
+   
     label { display: block; margin-top: 8px; font-weight: bold; }
     input[type=text], textarea, select {
         width: 100%;
@@ -120,5 +122,6 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 <jsp:include page="footer.jsp" />
 
 </body>
+
 
 </html>
