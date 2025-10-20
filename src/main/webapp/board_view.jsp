@@ -40,7 +40,7 @@
             f.submit();
         }
 
-        function boardReplyCreate() {
+        function boardReplyCreate() { 	
             document.f.action = "board_reply_write.jsp";
             document.f.method = 'POST';
             document.f.submit();
@@ -72,8 +72,8 @@
 
                 <form name="f" method="post">
                     <!-- 게시물 정보 표시 -->
-                    <input type="hidden" name="boardno" value="1">
-                    <input type="hidden" name="pageno" value="1">
+                    <input type="hidden" name="boardno" value="<%= boardno %>">
+                    <input type="hidden" name="pageno" value="<%= pageno %>">
                     
                     <table class="board-table">
                         <tr>

@@ -20,7 +20,7 @@
 		}
 		
 		if (board.getDepth() > 0) {
-			title.append("<img border='0' src='image/re.gif'/>");
+			title.append("<img border='0' src='images/re.gif'/>");
 		}
 		
 		title.append(t.replace(" ", "&nbsp;"));
