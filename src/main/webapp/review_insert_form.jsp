@@ -32,41 +32,47 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 <title>주문한 상품 리뷰</title>
 <link rel="stylesheet" href="css/main.css">
 <style>
-    body { background-color: #121212; color: #eee; font-family: Arial, sans-serif; }
+   body { background-color: #121212; color: #eee; font-family: Arial, sans-serif; }
     .product-review-form {
         background-color: #1f1f1f;
         padding: 15px;
         margin-bottom: 20px;
         border-radius: 8px;
         width: 50%;
-   		margin: 200px auto 500px;
+        margin: 200px auto 500px;
     }
-    .product-review-form h2{
-    	text-align: center;
-    	margin: 30px auto 50px;
+    .product-review-form h2 {
+        text-align: center;
+        margin: 30px auto 50px;
     }
     label { display: block; margin-top: 8px; font-weight: bold; }
     input[type=text], textarea, select {
         width: 100%;
         padding: 6px;
-        margin-top: 4px;
+        margin: 10px auto;
         background-color: #2a2a2a;
         border: 1px solid #444;
         border-radius: 4px;
         color: #eee;
     }
+    /* ✅ 버튼 중앙 정렬 */
+    .submit-container {
+         text-align: center;
+        margin-top: 25px;
+    }
     input[type=submit] {
-        margin-top: 10px;
-        padding: 8px 16px;
+       width: 100%;
+        padding: 10px 30px;
         background-color: #007acc;
         border: none;
         border-radius: 4px;
         color: white;
         cursor: pointer;
+        transition: background-color 0.2s ease;
     }
     input[type=submit]:hover {
         background-color: #005fa3;
-        
+        transform: translateY(-2px);
     }
 </style>
 </head>
@@ -101,7 +107,9 @@ List<OrderItem> orderItemList = order.getOrderItemList();
             <option value="1">1점</option>
         </select>
         
-        <input type="submit" value="리뷰 등록">
+      <div class="submit-container">
+            <input type="submit" value="리뷰 등록">
+        </div>
     </form>
 </div>
 <%} %>
