@@ -41,7 +41,12 @@
    			<%
    				} else {
    			%>
-   					<li><a href="<%=request.getContextPath()%>/user_modify_form.jsp">내정보</a></li>
+   					<li class="dropdown">
+                		<div>내정보</div>
+                    		
+                    		<li><a href="<%=request.getContextPath()%>/user_modify_form.jsp">내정보</a></li>
+                    		
+            				</li>
    					<li><a href="<%=request.getContextPath()%>/user_logout_action.jsp">로그아웃</a></li>
    			<%
    				}
@@ -55,6 +60,9 @@
    				} else {
    			%>
    				<li><a href = "<%=request.getContextPath()%>/cart_view.jsp">장바구니</a>
+   				</li>
+   				
+   				<li><a href = "<%=request.getContextPath()%>/order_list.jsp">주문내역</a>
    				</li>
    			<% } %>
    			
