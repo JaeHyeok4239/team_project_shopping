@@ -127,7 +127,7 @@ INSERT INTO product VALUES (product_p_no_SEQ.nextval, '셀프수리키트 2470GM
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-B1EM', 8000, 'ALC-B1EM.png', 'ALC-B1EM.jpg', 100, 7);
 INSERT INTO product VALUES (product_p_no_SEQ.nextval, 'ALC-F405S', 12000, 'ALC-F405S.png', 'ALC-F405S.jpg', 100, 7);
 
-
+commit;
 
 
 
