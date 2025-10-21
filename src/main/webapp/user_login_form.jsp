@@ -20,6 +20,9 @@ User fuser=(User)request.getAttribute("fuser");
 if(fuser==null){
    fuser=new User("","","","","","");
 }
+
+String returnUrl = request.getParameter("returnUrl");
+if(returnUrl == null) returnUrl = "";
 /************************************************/
 %>
 
@@ -60,6 +63,8 @@ if(fuser==null){
     <div class="login-container">
         <h2 class="login-title">로그인</h2>
         <form class="login-form" name="f" method="post">
+        	<input type = "hidden" name = "returnUrl" value = "<%=returnUrl%>">
+        	
             <div class="input-group">
                 <label for="email">아이디 또는 이메일</label>
                 <input type="text" id="user_id" name="user_id" value="<%=fuser.getUser_id()%>" placeholder="아이디 또는 이메일을 입력하세요">
