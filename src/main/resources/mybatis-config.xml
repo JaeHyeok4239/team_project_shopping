@@ -35,6 +35,10 @@
 		<mapper class="com.itwill.shopping.mapper.ReviewMapper"/>
 		<mapper class="com.itwill.shopping.mapper.CategoryMapper"/>
 		<mapper class="com.itwill.shopping.mapper.BoardMapper"/>
+
+		<mapper class="com.itwill.shopping.mapper.ProductOptionMapper"/>
+
+		<mapper class="com.itwill.shopping.mapper.DeliveryMapper"/>
 	</mappers>
 </configuration>
 
