@@ -27,7 +27,8 @@ CREATE TABLE delivery_info(
 	private String di_place;
 	private String di_name;
 	private String di_phone;
-	private String di_address;
+	private String di_address1;
+	private String di_address2;
 	private String di_comment;
 	private int o_no;
 	
