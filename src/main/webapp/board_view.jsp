@@ -1,6 +1,21 @@
 <%@page import="com.itwill.shopping.board.*"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@page import="java.net.URLEncoder" %>
+
+<%
+	String sUserId = (String)session.getAttribute("sUserId");
+	
+	if(sUserId == null) {
+		String qs = request.getQueryString();
+		String current = request.getRequestURI() + (qs != null ? ("?" + qs) : "");
+		
+		response.sendRedirect(
+				request.getContextPath() + "/user_login_form.jsp?returnUrl=" + URLEncoder.encode(current, "UTF-8")
+		);
+		return;
+	}
+%>
 
 <%
     Integer boardno = null;
@@ -96,8 +111,6 @@
                 </form>
                 
                 <%
-                	String sUserId = (String) session.getAttribute("sUserId");
-                	
                 	boolean isOwner = (sUserId != null) && sUserId.equals(board.getWriter());
                 %>
 
