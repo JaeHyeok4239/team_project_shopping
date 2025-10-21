@@ -7,7 +7,9 @@
     pageEncoding="UTF-8"%>
 <%
 	if(request.getMethod().equalsIgnoreCase("GET")){
-		response.sendRedirect("user_login_form.jsp");
+		String ret = request.getParameter("returnUrl");
+		if(ret == null) ret = "";
+		response.sendRedirect("user_login_form.jsp?returnUrl=" + URLEncoder.encode(ret, "UTF-8"));
 		return;
 	}
 	String userId=null;
@@ -15,11 +17,19 @@
 	try{
 		userId=request.getParameter("user_id");
 		password=request.getParameter("password");
+		String returnUrl = request.getParameter("returnUrl");
 		UserService userService=new UserService();
 		User loginUser = userService.login(userId, password);
 		session.setAttribute("sUserId", loginUser.getUser_id());
 		session.setAttribute("sUser", loginUser);
-		response.sendRedirect(request.getContextPath() + "/shopping_main.jsp");
+		
+		if(returnUrl != null && !returnUrl.isEmpty()) {
+			response.sendRedirect(returnUrl);
+		} else {
+			response.sendRedirect(request.getContextPath() + "/shopping_main.jsp");
+		}
+		
+		
 		
 	}catch(UserNotFoundException e){
 		/*********************case3[forward]****************/

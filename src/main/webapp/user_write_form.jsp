@@ -85,9 +85,7 @@ if(fuser==null)fuser = new User("","","","","","");
 		document.f.submit();
 	}
 
-	function userMain() {
-		location.href='user_main.jsp';
-	}
+	
 	
 	function openIdCheck(){
 		    var width = 400;

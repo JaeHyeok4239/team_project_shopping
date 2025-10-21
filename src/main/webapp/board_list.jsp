@@ -5,6 +5,7 @@
 <%@page import="com.itwill.shopping.board.Board"%>
 <%@page import="com.itwill.shopping.board.BoardService"%>
 <%@page import="com.itwill.shopping.board.PageInputDto"%>
+
 <%!public String getTitleString(Board board) {
 		StringBuilder title = new StringBuilder(128);
 		String t = board.getTitle();
@@ -138,8 +139,16 @@ BoardListPageMakerDto boardListPage
 										 <%}%>                
                 </div>
                 <!-- 게시물 생성 버튼 -->
+                <%
+                	boolean isLogin = (session.getAttribute("sUserId") != null);
+                %>
+                
                 <div class="board-create-btn">
-                    <button onclick="boardCreate();">게시물 생성</button>
+                	<%if(isLogin) { %>
+                    	<button onclick="location.href='board_write.jsp'">게시물 생성</button>
+                    <%} else { %>
+                    	<button onclick="location.href='user_login_form.jsp?returnUrl=' + encodeURIComponent('board_write.jsp')">게시물 생성</button>
+                    <%} %>
                 </div>
             </div>
             <!-- content end -->
