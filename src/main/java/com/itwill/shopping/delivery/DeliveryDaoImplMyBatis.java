@@ -6,7 +6,6 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
 import com.itwill.shopping.mapper.DeliveryMapper;
-import com.itwill.shopping.order.Order;
 
 public class DeliveryDaoImplMyBatis implements DeliveryDao{
 
@@ -24,6 +23,43 @@ public class DeliveryDaoImplMyBatis implements DeliveryDao{
 		Delivery delivery=deliveryMapper.findDeliveryByOrderNo(o_no);
 		sqlSession.close();
 		return delivery;
+	}
+
+	public DeliveryInfo insertDeliveryInfo(DeliveryInfo deliveryInfo) throws Exception {
+		SqlSession sqlSession= sqlSessionFactory.openSession(false);
+		DeliveryMapper deliveryMapper=sqlSession.getMapper(DeliveryMapper.class);
+		deliveryMapper.insertDeliveryInfo(deliveryInfo);
+		sqlSession.commit();
+		sqlSession.close();
+		return deliveryInfo;
+	}
+	
+	@Override
+	public int insertDelivery(Delivery delivery) throws Exception {
+		SqlSession sqlSession= sqlSessionFactory.openSession(false);
+		DeliveryMapper deliveryMapper=sqlSession.getMapper(DeliveryMapper.class);
+		deliveryMapper.insertDelivery(delivery);
+		sqlSession.commit();
+		sqlSession.close();
+		return 0;
+	}
+
+	@Override
+	public int updateDelivery(Delivery delivery) throws Exception {
+		SqlSession sqlSession= sqlSessionFactory.openSession(true);
+		DeliveryMapper deliveryMapper=sqlSession.getMapper(DeliveryMapper.class);
+		int rowCount=deliveryMapper.updateDelivery(delivery);
+		sqlSession.close();
+		return rowCount;
+	}
+
+	@Override
+	public int updateDeliveryInfo(DeliveryInfo deliveryInfo) throws Exception {
+		SqlSession sqlSession= sqlSessionFactory.openSession(true);
+		DeliveryMapper deliveryMapper=sqlSession.getMapper(DeliveryMapper.class);
+		int rowCount=deliveryMapper.updateDeliveryInfo(deliveryInfo);
+		sqlSession.close();
+		return rowCount;
 	}
 
 }

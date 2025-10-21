@@ -85,7 +85,8 @@ CREATE TABLE delivery_info(
 		di_phone                      		VARCHAR2(100)		 NULL ,
 		di_address1                    		VARCHAR2(200)		 NULL ,
         di_address2                    		VARCHAR2(200)		 NULL ,
-		di_comment                    		VARCHAR2(1000)		 NULL 
+		di_comment                    		VARCHAR2(1000)		 NULL ,
+        user_id                       		VARCHAR2(100)		 NULL
 );
 
 DROP SEQUENCE delivery_info_di_no_SEQ;
