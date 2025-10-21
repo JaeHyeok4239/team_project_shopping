@@ -3,6 +3,8 @@
 <%@page import="com.itwill.shopping.product.ProductService"%>
 <%@page import="com.itwill.shopping.review.Review"%>
 <%@page import="com.itwill.shopping.review.ReviewService"%>
+<%@page import="com.itwill.shopping.product_option.ProductOption"%>
+<%@page import="com.itwill.shopping.product_option.ProductOptionService"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 <%-- ===== 유틸 ===== --%>
@@ -92,7 +94,15 @@ for (Review r : reviews) {
   if (thumbList.size()>=8) break;
 }
 %>
-
+<% 
+ProductOptionService productOptionService = new ProductOptionService();
+ProductOption productOption = null;
+try {
+  productOption = productOptionService.productDetail(product.getP_no());
+} catch (Exception e) {
+  productOption = null;
+}
+%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -191,6 +201,28 @@ for (Review r : reviews) {
                 </div>
                     <form name="add_cart_form" method="post" onsubmit="return add_cart();" action="cart_add_action.jsp">                    
                     <div class="option-group">
+                  
+					  <label for="color-select">색상:</label>
+					  <select name="p_option" id="color-select" required>
+					    <option value="">색상을 선택하세요</option>
+					    <% if (productOption != null) { 
+					         if (productOption.getOp1() != null && !productOption.getOp1().isEmpty()) { %>
+					           <option value="<%= esc(productOption.getOp1()) %>"><%= esc(productOption.getOp1()) %></option>
+					    <%   } 
+					         if (productOption.getOp2() != null && !productOption.getOp2().isEmpty()) { %>
+					           <option value="<%= esc(productOption.getOp2()) %>"><%= esc(productOption.getOp2()) %></option>
+					    <%   } 
+					         if (productOption.getOp3() != null && !productOption.getOp3().isEmpty()) { %>
+					           <option value="<%= esc(productOption.getOp3()) %>"><%= esc(productOption.getOp3()) %></option>
+					    <%   } 
+					         if (productOption.getOp4() != null && !productOption.getOp4().isEmpty()) { %>
+					           <option value="<%= esc(productOption.getOp4()) %>"><%= esc(productOption.getOp4()) %></option>
+					    <%   } 
+					       } else { %>
+					       <option disabled>옵션 정보 없음</option>
+					    <% } %>
+					  </select>
+						<input type="hidden" name="selected_option" value="<%=productOption. %>">
                         <label for="quantity-input">수량:</label>
                   <select name="cart_qty" onChange="javaScript:changeValue();">
                      <option value="1">1
