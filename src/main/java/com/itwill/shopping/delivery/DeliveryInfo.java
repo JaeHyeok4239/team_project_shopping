@@ -19,8 +19,10 @@ CREATE TABLE delivery_info(
 		di_place                      		VARCHAR2(200)		 NULL ,
 		di_name                       		VARCHAR2(100)		 NULL ,
 		di_phone                      		VARCHAR2(100)		 NULL ,
-		di_address                    		VARCHAR2(200)		 NULL ,
-		di_comment                    		VARCHAR2(1000)		 NULL 
+		di_address1                    		VARCHAR2(200)		 NULL ,
+        di_address2                    		VARCHAR2(200)		 NULL ,
+		di_comment                    		VARCHAR2(1000)		 NULL ,
+        user_id                       		VARCHAR2(100)		 NULL
 );
  */
 	private int di_no;
@@ -31,6 +33,7 @@ CREATE TABLE delivery_info(
 	private String di_address2;
 	private String di_comment;
 	private int o_no;
+	private String user_id;
 	
-	private Order order;
+	private Order order ;
 }
