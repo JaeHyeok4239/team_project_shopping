@@ -5,6 +5,7 @@
 <%@page import="com.itwill.shopping.board.Board"%>
 <%@page import="com.itwill.shopping.board.BoardService"%>
 <%@page import="com.itwill.shopping.board.PageInputDto"%>
+
 <%!public String getTitleString(Board board) {
 		StringBuilder title = new StringBuilder(128);
 		String t = board.getTitle();
@@ -139,6 +140,7 @@ BoardListPageMakerDto boardListPage
                 </div>
                 <!-- 게시물 생성 버튼 -->
                 <div class="board-create-btn">
+                
                     <button onclick="boardCreate();">게시물 생성</button>
                 </div>
             </div>
