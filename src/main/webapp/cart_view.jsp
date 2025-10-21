@@ -14,7 +14,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>다크모드 쇼핑몰 - 장바구니</title>
+    <title>장바구니</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/dark-cart.css" />
     <script type="text/javascript">

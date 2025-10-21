@@ -25,7 +25,7 @@ if (order == null) {
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<title>쇼핑몰 관리 - 주문 상세 내역</title>
+<title>주문 상세 내역</title>
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/dark_order_detail.css" />
 <link

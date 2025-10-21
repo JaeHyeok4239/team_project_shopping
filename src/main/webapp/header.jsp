@@ -30,7 +30,7 @@
                 </ul>
             </li>
             
-            <li><a href="board_list.jsp">고객게시판</a></li>
+            <li><a href="board_list.jsp">QNA 게시판</a></li>
         </ul>
       
     </nav>
