@@ -94,11 +94,23 @@
                         </tr>
                     </table>
                 </form>
+                
+                <%
+                	String sUserId = (String) session.getAttribute("sUserId");
+                	
+                	boolean isOwner = (sUserId != null) && sUserId.equals(board.getWriter());
+                %>
 
                 <div class="form-buttons">
                     <input type="button" value="답글쓰기" onClick="boardReplyCreate()">
-                    <input type="button" value="수정" onClick="boardUpdate()">
-                    <input type="button" value="삭제" onClick="boardRemove()">
+                    <%if (isOwner) {
+                    	
+                    %>
+                    <input type = "button" value = "수정" onClick = "boardUpdate()">
+                    <input type = "button" value = "삭제" onClick = "boardRemove()">
+                    <%
+                    }
+                    %>
                     <input type="button" value="목록" onClick="boardList()">
                 </div>
             </div>
