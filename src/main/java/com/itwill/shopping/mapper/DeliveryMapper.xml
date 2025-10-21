@@ -9,5 +9,5 @@
 				<id column="o_no" property="o_no"/>
 			</association>
 		</collection>	
-	</resultMap>
+	</resultMap>	
 </mapper>
