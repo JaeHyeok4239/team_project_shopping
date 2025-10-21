@@ -21,7 +21,6 @@ ul {
     list-style: none;
 }
 
-
 /* 헤더 - 이전 페이지들과 통일 */
 .main-header {
     background-color: #1e1e1e;
@@ -71,7 +70,7 @@ ul {
 
 /* 메인 컨텐츠 */
 .main-content {
-    max-width: 900px; /* 주문 목록은 좀 더 넓게 */
+    max-width: 900px;
     margin: 3rem auto;
     padding: 0 2rem;
 }
@@ -127,7 +126,7 @@ ul {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    flex-wrap: wrap; /* 작은 화면에서 줄바꿈 */
+    flex-wrap: wrap;
 }
 
 .order-details-summary img {
@@ -136,12 +135,12 @@ ul {
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    flex-shrink: 0; /* 이미지 크기 유지 */
-        background: #fff;
+    flex-shrink: 0;
+    background: #fff;
 }
 
 .product-summary-text {
-    flex-grow: 1; /* 남은 공간 차지 */
+    flex-grow: 1;
     text-align: left;
 }
 
@@ -160,9 +159,9 @@ ul {
 .order-status-actions {
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* 오른쪽 정렬 */
+    align-items: flex-end;
     gap: 0.8rem;
-    min-width: 120px; /* 버튼과 상태 최소 너비 */
+    min-width: 120px;
 }
 
 .order-status {
@@ -173,17 +172,17 @@ ul {
 }
 
 .status-shipping {
-    background-color: #BB86FC; /* 보라색 */
+    background-color: #BB86FC;
     color: #121212;
 }
 
 .status-completed {
-    background-color: #61DAFB; /* 아쿠아 블루 */
+    background-color: #61DAFB;
     color: #121212;
 }
 
 .status-canceled {
-    background-color: #CF6679; /* 붉은색 */
+    background-color: #CF6679;
     color: #121212;
 }
 
@@ -202,17 +201,17 @@ ul {
     text-decoration: none;
 }
 .btn-detail-view a {
-   display: block; /* inline -> block 변경 */
+   display: block;
     width: 100%;
     height: 100%;
     cursor: pointer;
     text-align: center;
-    line-height: 45px; /* 버튼 높이와 맞추기, 텍스트 수직 중앙 정렬 */
+    line-height: 45px;
     color: white;
     text-decoration: none;
 }
 .btn-detail-view:hover {
-     background-color: #555555;
+    background-color: #555555;
     transform: translateY(-2px);
 }
 
@@ -236,7 +235,6 @@ ul {
     background-color: #9c27b0;
 }
 
-
 /* 푸터 - 이전 페이지들과 통일 */
 .main-footer {
     background-color: #1e1e1e;
@@ -246,7 +244,6 @@ ul {
     margin-top: 5rem;
     font-size: 0.9rem;
 }
-
 
 /* 반응형 디자인 */
 @media (max-width: 768px) {
@@ -262,49 +259,47 @@ ul {
     .order-list-container {
         padding: 1.5rem;
     }
-    
+
     .order-card {
         padding: 1.2rem;
     }
 
     .order-header {
-        flex-direction: column; /* 작은 화면에서 세로 정렬 */
+        flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
     }
 
     .order-details-summary {
-        flex-direction: column; /* 작은 화면에서 세로 정렬 */
+        flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
     }
     .order-status-actions {
-        width: 100%; /* 상태 및 버튼 전체 너비 */
-        align-items: flex-start; /* 왼쪽 정렬 */
+        width: 100%;
+        align-items: flex-start;
         margin-top: 1rem;
     }
     .btn-detail-view {
-        width: 100%; /* 버튼 전체 너비 */
+        width: 100%;
     }
 }
 
-@media (max-width: 480px) {
-    .main-header .navbar {
-        flex-direction: column;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-    }
-    .main-header .logo, .main-header .nav-links, .main-header .user-actions {
-        margin-bottom: 0.5rem;
-    }
-    .main-header .nav-links li {
-        margin: 0 0.8rem;
-    }
+/* 버튼 영역: 삭제 버튼 두 개 한 줄 배치 */
+.order-delete-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
+
+.order-delete-buttons form {
+    display: inline-block;
+}
+
 /* 주문 전체삭제 버튼 스타일 */
 .btn-delete-all {
-    display: inline-block;
-    background-color: #CF6679; /* 붉은 계열로 경고 느낌 */
+    background-color: #CF6679;
     color: #121212;
     font-weight: 700;
     padding: 0.8rem 1.8rem;
@@ -313,11 +308,39 @@ ul {
     border: none;
     font-size: 1rem;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    text-align: center;
-    margin-bottom: 1.5rem; /* 버튼 아래 여백 */
+}
+.btn-delete-all:hover {
+    background-color: #b94a5a;
+    transform: translateY(-2px);
 }
 
-.btn-delete-all:hover {
-    background-color: #b94a5a; /* 좀 더 진한 붉은색 */
+/* 선택 주문 삭제 버튼 스타일 */
+.btn {
+    /* 이미 기본 버튼 베이스로 선언되어 있음 */
+}
+.btn-delete-checked {
+    background-color: #CF6679;
+    color: #121212;
+}
+.btn-delete-checked:hover {
+    background-color: #b94a5a;
     transform: translateY(-2px);
+}
+.btn-delete-checked:active {
+    background-color: #a03548;
+    transform: translateY(0);
+}
+.btn-delete-checked .icon‑trash {
+    margin-right: 0.6rem;
+}
+/* 체크박스와 레이블을 수평으로 정렬 */
+.order-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* 체크박스와 레이블 사이에 간격 추가 */
+.order-checkbox-wrapper input[type="checkbox"] {
+  margin-right: 5px;
 }

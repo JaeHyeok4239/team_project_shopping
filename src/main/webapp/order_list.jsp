@@ -33,6 +33,41 @@ List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
 		document.order_delete_all_form.method='POST';
 		document.order_delete_all_form.submit();
 	}
+	
+	function order_delete_checked_action(){
+	    // 체크된 체크박스만 선택
+	    const checkedBoxes = document.querySelectorAll('input.order-checkbox:checked');
+	    // 체크된 값들을 수집
+	    const selectedValues = Array.from(checkedBoxes).map(cb => cb.value);
+	    
+	    if (selectedValues.length === 0) {
+	      alert('삭제할 항목을 하나 이상 선택해주세요.');
+	      return;
+	    }
+	    else{
+	    	for(var i=0; i<selectedValues.length; i++){
+	    		document.order_delete_checked_form.innerHTML = document.order_delete_checked_form.innerHTML + "<input type='hidden' name='o_no' id='o_no' value='" +selectedValues[i]+"'>";
+	    	}
+			document.order_delete_checked_form.action='order_delete_checked_action.jsp';
+			document.order_delete_checked_form.method='POST';
+			document.order_delete_checked_form.submit();
+	    	
+	    }
+	}
+	function chekedAllOrNot(masterCheckbox) {
+	    const checked = masterCheckbox.checked;
+	    const checkboxes = document.querySelectorAll('.order-checkbox');
+	    checkboxes.forEach(cb => {
+	        cb.checked = checked;
+	    });
+	}
+
+	/*
+	document.getElementById('select-all').addEventListener('change', function() {
+
+	});	
+	*/
+	
 </script>
 </head>
 <body>
@@ -41,21 +76,31 @@ List<Order> orderList = orderService.orderWithOrderItemList(sUserId);
     <main class="main-content">
         <h2 class="page-title">주문 내역</h2>
             <!-- 주문 전체삭제 버튼 -->
-    <div class="order-delete-all-wrapper" style="text-align: right; margin-bottom: 1.5rem;">
-    		<form name="order_delete_all_form" style="margin: 0"></form>	
-            <button type="submit" class="btn-delete-all" onClick="javaScript:order_delete_all_action();">전체 주문 삭제</button>
 
-    </div>
+<div class="order-delete-buttons">
+    <form name="order_delete_checked_form">
+      <button type="button" class="btn-delete-all" onclick="order_delete_checked_action();">선택 주문 삭제</button>
+    </form>
+    <form name="order_delete_all_form">
+      <button type="button" class="btn-delete-all" onclick="order_delete_all_action();">전체 주문 삭제</button>
+    </form>
+  </div>
 		<form name="f" method="post">
         <div class="order-list-container">
+        <div class="order-checkbox-wrapper">
+  			<input type="checkbox" id="select_all_checkbox" name="select_all_checkbox" onChange="chekedAllOrNot(this)">
+  			<label for="select-all">전체선택</label>
+		</div>
+		</div>
 <%
 int i=0;
 	
 for (Order order : orderList) {
 %>
             <!-- 주문 카드 1 -->
-            <div class="order-card">
+            <div class="order-card">         	
                 <div class="order-header">
+                	<input type="checkbox" class="order-checkbox" value="<%=order.getO_no()%>" /> <!-- 주문번호 10 -->
                     <span class="order-number">주문번호: <%=order.getO_no()%></span>
                     <span class="order-date"><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%> 주문</span>
                 </div>

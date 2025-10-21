@@ -7,9 +7,11 @@
     CategoryService categoryService  = new CategoryService();
     List<Category> categoryList = categoryService.categoryList();
 %>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <header>
-    <div class="logo"><a href="shopping_main.jsp"><img width="88px" height="65px" src="https://store.sony.co.kr/static/media/logo.cae2c042.svg" border="0"></a></div>
+    <div class="logo"><a href="shopping_main.jsp"><img width="100px" height="auto" src="images/Electronic Goods.png" border="0"></a></div>
     <nav>
         <ul>
             <li><a href="<%=request.getContextPath()%>/shopping_main.jsp">홈</a></li>
