@@ -139,9 +139,16 @@ BoardListPageMakerDto boardListPage
 										 <%}%>                
                 </div>
                 <!-- 게시물 생성 버튼 -->
-                <div class="board-create-btn">
+                <%
+                	boolean isLogin = (session.getAttribute("sUserId") != null);
+                %>
                 
-                    <button onclick="boardCreate();">게시물 생성</button>
+                <div class="board-create-btn">
+                	<%if(isLogin) { %>
+                    	<button onclick="location.href='board_write.jsp'">게시물 생성</button>
+                    <%} else { %>
+                    	<button onclick="location.href='user_login_form.jsp?returnUrl=' + encodeURIComponent('board_write.jsp')">게시물 생성</button>
+                    <%} %>
                 </div>
             </div>
             <!-- content end -->
