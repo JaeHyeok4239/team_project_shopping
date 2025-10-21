@@ -44,7 +44,7 @@ BoardListPageMakerDto boardListPage
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-<title>게시판</title>
+<title>QNA</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <link rel=stylesheet href="css/board_list.css" type="text/css"> 
 <link rel="stylesheet" href="css/main.css">
@@ -64,7 +64,7 @@ BoardListPageMakerDto boardListPage
             <!-- content start -->
             <div class="content">
                 <div class="board-info">
-                    <b>게시판 리스트</b>
+                    <b>QNA & 공지사항</b>
                     <div class="board-stats">
                         ♠ 총 <span class="count"><%=boardListPage.pageMaker.getTotCount()%></span> 건 | 현재페이지 <span class="current-page"><%=boardListPage.pageMaker.getCurPage()%></span> / <span class="total-pages"><%=boardListPage.pageMaker.getTotPage()%></span>
                     </div>

@@ -14,7 +14,7 @@ insert into category values(category_cg_no_SEQ.NEXTVAL,'레온 포켓');
 insert into category values(category_cg_no_SEQ.NEXTVAL,'액세서리');
 
 
-insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'빨강1','노랑1','파랑1','초록1',NULL);
+insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'블랙','화이트','레드','블루',NULL);
 insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'빨강2','노랑2','파랑2','초록2',NULL);
 insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'빨강3','노랑3','파랑3','초록3',NULL);
 insert into PRODUCT_OPTION values(product_option_p_option_SEQ.NEXTVAL,'빨강4','노랑4','파랑4','초록4',NULL);

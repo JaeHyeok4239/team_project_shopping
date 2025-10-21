@@ -200,12 +200,16 @@ String formattedPrice = df.format(product.getP_price());
 
 	function changeValue() {
 		var price =
-<%=product.getP_price()%>
-	;
-		if (price == null || price == "" || price == undefined)
-			price = 0;
-		var selectedQty = document.add_cart_form.cart_qty.value;
-		document.all.price.innerHTML = price * selectedQty;
+			<%=product.getP_price()%>;
+		if (price == null || price == "" || price == undefined) price = 0;
+			
+		var selectedQty = Number(document.add_cart_form.cart_qty.value);
+		
+		 total = price * selectedQty;
+		
+		 formatted = total.toLocaleString('ko-KR');
+		
+		document.getElementById("price").innerHTML = formatted + "원";
 	}
 	function selectColor(color, element) {
 	    // 모든 색상칩 초기화
@@ -245,11 +249,6 @@ String formattedPrice = df.format(product.getP_price());
 						class="thumbnail active">
 				</div>
 			</div>
-
-
-
-
-
 
 			<div class="product-info">
 				<h2 class="product-name"><%=product.getP_name()%></h2>
