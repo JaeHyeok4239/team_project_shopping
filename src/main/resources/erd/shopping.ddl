@@ -83,7 +83,8 @@ CREATE TABLE delivery_info(
 		di_place                      		VARCHAR2(200)		 NULL ,
 		di_name                       		VARCHAR2(100)		 NULL ,
 		di_phone                      		VARCHAR2(100)		 NULL ,
-		di_address                    		VARCHAR2(200)		 NULL ,
+		di_address1                    		VARCHAR2(200)		 NULL ,
+        di_address2                    		VARCHAR2(200)		 NULL ,
 		di_comment                    		VARCHAR2(1000)		 NULL 
 );
 

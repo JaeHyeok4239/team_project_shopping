@@ -100,7 +100,7 @@ for (Order order : orderList) {
             <!-- 주문 카드 1 -->
             <div class="order-card">         	
                 <div class="order-header">
-                	<input type="checkbox" class="order-checkbox" value="<%=order.getO_no()%>" /> <!-- 주문번호 10 -->
+                	<input type="checkbox" class="order-checkbox" value="<%=order.getO_no()%>" /> <!-- 주문번호 <%=order.getO_no()%> -->
                     <span class="order-number">주문번호: <%=order.getO_no()%></span>
                     <span class="order-date"><%=new SimpleDateFormat("yyyy/MM/dd").format(order.getO_date())%> 주문</span>
                 </div>
